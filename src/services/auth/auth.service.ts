@@ -1,0 +1,83 @@
+import { authApi } from "../../apis";
+import { Usuario } from "../../interfaces";
+
+
+
+
+export interface LoginResponse {
+    usuario: Usuario;
+    menu:    any[];
+    token:   string;
+}
+
+
+
+export class AuthService {
+
+
+
+    static actualizarPassword = async (valor:any): Promise<any> => {
+        try {
+            const { data } = await authApi.put<any>('/update/password', valor);
+            return data;
+        } catch (error: any) {
+            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            throw new Error(errores);
+        }
+    }
+
+
+
+
+    static login = async (correo:string, password:string): Promise<LoginResponse> => {
+        try {
+            const { data } = await authApi.post<LoginResponse>('/login', {correo, password});
+            return data;
+        } catch (error: any) {
+            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            throw new Error(errores);
+        }
+    }
+
+
+    
+
+    static checkStatus = async (): Promise<LoginResponse> => {
+        try {
+            const { data } = await authApi.get<LoginResponse>('/renew');
+            return data;
+        } catch (error: any) {
+            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            throw new Error(errores);
+        }
+    }
+
+
+
+
+    static terminosCondiciones = async (): Promise<any> => {
+        try {
+            const { data } = await authApi.post<any>('/terminos');
+            return data.data;
+        } catch (error: any) {
+            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            throw new Error(errores);
+        }
+    }
+
+
+
+    static updateFirma = async(firma: string):Promise<any> => {
+        try {
+            const { data } = await authApi.put<any>(`/firma/update`, {firma});
+            return data.data;
+        } catch (error: any) {
+            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            throw new Error(errores);
+        }
+    }
+
+
+
+
+}

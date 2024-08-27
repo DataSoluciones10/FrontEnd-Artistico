@@ -1,0 +1,87 @@
+
+import { Settings, ContentPaste, RequestQuoteOutlined, FolderOpenOutlined, ImageOutlined, PeopleAltOutlined, DriveEta, StoreOutlined, Inventory2Outlined, EmojiTransportation, PowerSettingsNew, SaveAs, EditCalendar, SettingsSuggest, AdminPanelSettings, EmojiEvents, Home, PictureAsPdf, Plagiarism, CloudUpload, RollerSkating, Comment, ArrowCircleLeft, AddCircle, FormatListNumbered, Add, ArrowBack, Groups, Paid, Store, RotateLeft, PlayCircleFilled, ExpandMore, SupervisedUserCircle, Delete, ImageSearchRounded, VideoCameraBack, GroupAdd, DoDisturb, CheckCircleOutline, Pin, Stop, Timer, Login, AccountCircle, Menu, ArrowBackIosNew, Notifications, Search, Email, Lock, ContentPasteSearch, AspectRatio, Wc, ManageHistory, Dashboard, Addchart, CalendarMonth, Downloading, Diversity3, Close, ExitToApp, FactCheck, DisabledByDefault, CheckBox, Draw, ManageAccounts, Straight, AccountTree, AccountTreeOutlined, YouTube } from '@mui/icons-material';
+
+
+
+
+interface PropsIconos {
+    [key: string]: JSX.Element; 
+}
+
+
+
+
+export const iconos: PropsIconos = {
+
+    add_circle: <AddCircle />,
+    back_circle: <ArrowCircleLeft />,
+    back: <ArrowBack />,
+    buscar: <Search />,
+    camara: <VideoCameraBack />,
+    cerrada:  <DoDisturb />,
+    club: <Store/>,
+    competencia: <EmojiEvents />,
+    consultar: <ContentPasteSearch />,
+    correo: <Email />,
+    deportistas: <SupervisedUserCircle />,
+    drive: <DriveEta />,
+    editar: <EditCalendar />,
+    eliminar: <Delete />,
+    emoji: <EmojiTransportation />,
+    existencia: <ContentPaste />,
+    expandir: <ExpandMore />,
+    fase: <RotateLeft/>,
+    fechaesconder: <ArrowBackIosNew />,
+    folder: <FolderOpenOutlined />,
+    genero: <Wc />,
+    home: <Home />,
+    imagen: <ImageOutlined />,
+    iniciar: <PlayCircleFilled/>,
+    inscripcion: <Comment />,
+    inscripciones:  <GroupAdd />,
+    inventory: <Inventory2Outlined />,
+    login: <Login />,
+    menu: <FormatListNumbered />,
+    notificacion: <Notifications />,
+    numeracion:  <Pin />,
+    pago: <Paid />,
+    pantalla: <AspectRatio />,
+    password: <Lock />,
+    patin: <RollerSkating />,
+    pdf: <PictureAsPdf />,
+    people: <PeopleAltOutlined />,
+    plus: <Add />,
+    precio: <RequestQuoteOutlined />,
+    principal: <Menu />,
+    save: <SaveAs />,
+    setting: <Settings />,
+    setting2: <SettingsSuggest />,
+    sistema: <AdminPanelSettings />,
+    stop: <Stop/>,
+    store: <StoreOutlined />,
+    subirimg: <CloudUpload />,
+    terminada:  <CheckCircleOutline />,
+    tiempo: <Timer />,
+    user: <AccountCircle />,
+    usuarios: <Groups />,
+    ver: <Plagiarism />,
+    verimg: <ImageSearchRounded />,
+    edad: <ManageHistory />,
+    logout: <PowerSettingsNew />,
+    dashboard: <Dashboard />,
+    estadistica: <Addchart />,
+    calendario: <CalendarMonth />,
+    descargar: <Downloading />,
+    grupo: <Diversity3 />,
+    cerrar: <Close />,
+    salir: <ExitToApp />,
+    listado: <FactCheck/>, 
+    bien: <CheckBox/>,
+    mal: <DisabledByDefault/>,
+    firma: <Draw/>,
+    profile: <ManageAccounts/>,
+    distancia: <Straight />,
+    arbol: <AccountTree />,
+    tree: <AccountTreeOutlined />,
+    youtube: <YouTube />,
+};

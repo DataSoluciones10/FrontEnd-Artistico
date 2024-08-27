@@ -1,0 +1,240 @@
+body {
+    background: white;
+}
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: 'border-box' !important;
+}
+
+
+.switch .css-1f2kvjf-MuiFormControlLabel-root {
+    display: flex;
+    justify-content: space-between;
+    margin-right: 0;
+}
+
+.error-message {
+    color: red;
+}
+
+
+.error-categories{
+    color: red;
+    margin-left: 17px;
+}
+
+
+
+.css-1t8l2tu-MuiInputBase-input-MuiOutlinedInput-input {
+    color: red;
+}
+
+.cronometro-error:focus {
+    outline:none; 
+}
+
+
+.signatureCanvas {
+    border: 2px solid black;
+    width: 100%;
+    height: 180px;
+}
+
+
+
+/* Imagen Blanco y Negro */
+.img-blanco-negro {
+    /* Filter: grayscale(100%); */
+    Filter: sepia(100%);
+}
+
+
+/* Estilos para el scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #888;
+    border-radius: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+
+
+/* Estilos de Modal */
+.modal-estilo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 24px;
+    padding: 20px;
+    width: 500px;
+    background: #ffffff;
+    border-radius: 20px;
+}
+
+
+.stack-club {
+    display: flex;
+    direction: column; 
+    align-items: center;
+}
+
+
+div:where(.swal2-container).swal2-center {
+    z-index: 2000 !important; 
+}
+
+
+.degradado {
+    background-image: linear-gradient(to bottom, #0067B6, #00AAF0);
+    background-position: 0 60%;
+}
+
+
+
+
+.banner-arbitro {
+    align-items: center;
+    background-image: linear-gradient(to bottom, #05B350, #05B350);
+    background-position: 0 60%;
+    color: white;
+    display: flex;
+    flex-direction: column !important;
+    justify-content: center;
+    width: 100%;
+}
+
+
+.banner-arbitro .titulos {
+    margin-top: -0.6vw;
+    margin-bottom: -0.6vw;
+}
+
+
+.numero-tarjeta {
+    width: 8%;
+    background: white; 
+    height:100%; 
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+}
+
+.num {
+    color: black; 
+    font-size: 20px !important;
+    font-weight: bold;
+    background-color: white;
+}
+
+
+.tiempo-tarjeta {
+    width: 17%;
+    height: 100%; 
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    flex-direction: column;
+}
+
+.tiempo {
+    color: white; 
+    letter-spacing: -0.5px !important;
+    overflow: hidden;
+    white-space: nowrap; 
+    text-overflow: ellipsis;
+    font-size: 14px !important;
+}
+
+
+.datos-tarjeta {
+    width: 63%;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+
+.deportista {
+    font-weight: bold !important;
+    letter-spacing: -0.5px !important;
+    color: white;
+    overflow: hidden;
+    white-space: nowrap; 
+    text-overflow: ellipsis;
+    font-size: 15px;
+}
+
+.avatar-tarjeta {
+    width: 12%;
+    height: 100%; 
+    box-sizing: border-box;
+    position: relative;
+    align-self: flex-start;
+    display: flex;
+    justify-content: flex-end;
+    text-align: right;
+}
+
+
+.fondo-tiemporeal {
+    height: 100vh;
+    width:100%;
+    box-sizing: border-box; 
+    color: white; 
+    display: flex; 
+    flex-direction: column; 
+    overflow: hidden;
+    background-image: url('assets/empresa/patin-f.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding-left: 30px; 
+    padding-right: 30px; 
+    padding-top: 20px; 
+    padding-bottom: 20px; 
+
+}
+
+
+.info-prueba {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding-top: 20px;
+    padding-bottom: 20px;
+    padding-left: 10px;
+    padding-right: 10px;
+    border-radius: 10px;
+}
+
+
+.oro {
+    background-color: rgba(255, 215, 0, 0.9) !important;
+}
+
+.plata {
+    background-color: rgba(173, 216, 230, 0.9) !important;
+}
+
+.bronce {
+    background-color: rgba(205, 127, 50, 0.9) !important;
+}
+
+.color-error {
+    background-color: red !important;
+}
+
+
+.titulo-blanco {
+    color: white !important;
+}
