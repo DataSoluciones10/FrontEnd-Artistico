@@ -47,7 +47,7 @@ export const RegisterScreen = () => {
 
     return (
 
-        <LayoutAuth subtitle="Registrate">
+        <LayoutAuth subtitle="Patinaje Artistico">
             <Formik
                 initialValues={{
                     nombre: '',

@@ -32,7 +32,7 @@ export const LoginScreen = () => {
 
     return (
     
-        <LayoutAuth subtitle="Iniciar Sesión">
+        <LayoutAuth subtitle="Patinaje Artistico">
             <Formik
                     initialValues={{
                         correo: '',

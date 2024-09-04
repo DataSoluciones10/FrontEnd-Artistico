@@ -15,7 +15,7 @@ export const OlvidePasswordScreen = () => {
 
     return (
 
-        <LayoutAuth subtitle="Restablecer contraseña">
+        <LayoutAuth subtitle="Patinaje Artistico">
             <Formik
                     initialValues={{
                         correo: '',
