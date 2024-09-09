@@ -1,6 +1,6 @@
 
 import { Box, Grid } from '@mui/material';
-import joy from '../../../../assets/empresa/joy-verde.png';
+import joy from '../../../../assets/empresa/joy.png';
 
 
 

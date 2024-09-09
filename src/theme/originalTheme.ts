@@ -17,11 +17,10 @@ const drawerWidth = +drawer;
 export const originalTheme = createTheme({
     palette: {
         primary: {
-            main: '#0088F0',
+            main: '#C39bd3',
         },
         secondary: {
-            // #BBD94E
-            main: '#05B350'
+            main: '#F08080',
         },
         error: {
             main: red.A400
@@ -107,7 +106,7 @@ export const originalTheme = createTheme({
                         backgroundColor: '#CACACA'
                     },
                     '&:last-child th': {
-                        backgroundColor: '#0088F0',
+                        backgroundColor: '#C39bd3',
                         fontSize: '15px',
                         fontWeight: 'bold',
                         color: '#fff',

@@ -84,8 +84,8 @@ export const TablaMisDeportistas = ({ selected, setSelected, deportistas, chageP
                                     <TableCell>{ user.deportista?.patin }</TableCell>
                                     <TableCell>
                                         <Stack className="stack-club" spacing={1}>
-                                        {(user.deportista.profesor.length > 0)
-                                        ?   (user.deportista.profesor!.map( (c: any) => (
+                                        {(user.deportista?.profesor.length > 0)
+                                        ?   (user.deportista?.profesor!.map( (c: any) => (
                                             <React.Fragment key={c?.nombre}>
                                                 <Chip label={`${c?.nombre}`} size="small"/>
                                             </React.Fragment>)))

@@ -97,7 +97,7 @@ div:where(.swal2-container).swal2-center {
 
 
 .degradado {
-    background-image: linear-gradient(to bottom, #0067B6, #00AAF0);
+    background-image: linear-gradient(to bottom, #C39bd3, #7D3F8C);
     background-position: 0 60%;
 }
 

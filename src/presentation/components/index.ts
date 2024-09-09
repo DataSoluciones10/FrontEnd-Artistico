@@ -35,3 +35,6 @@ export * from './inputs/SelectSencillo';
 export * from './inputs/TextFormField';
 export * from './inputs/TextFormNumber';
 export * from './inputs/FormTextAndNumber';
+
+
+export * from './images/ImagenJoy';
