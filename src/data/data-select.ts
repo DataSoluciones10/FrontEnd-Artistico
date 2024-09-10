@@ -5,7 +5,7 @@ export const entidades = ['CLUB', 'ESCUELA-FORMACIÓN', 'COLEGIO'];
 // Rama Deportista
 export const ramaData = ['DAMA', 'VARON'];
 // Tipos de Patin y aplicado a las categorias de temporada no modificar
-export const tipoPatin = ['SEMIPROFESIONAL', 'PROFESIONAL', 'LIGADOS'];
+export const tipoPatin = ['RECREATIVO', 'NOVATOS-A', 'NOVATOS-B', 'NOVATOS-C', 'EFICIENCIA-DEBUTANTES'];
 // Tipos de Documneto para usuarios y Deportistas
 export const tipoDocumento = ['REGISTRO-CIVIL', 'TARJETA-IDENTIDAD', 'CEDULA', 'CEDULA-EXTRANJERIA'];
 export const documentoMayor = ['TARJETA-IDENTIDAD', 'CEDULA', 'CEDULA-EXTRANJERIA'];

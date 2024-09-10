@@ -75,40 +75,59 @@ export const FormTemporadas = ({ funcion, datos, update=false }:any) => {
                         tipo_patin: Yup.array()
                                 .min(1, 'Debe seleccionar por lo menos una categoria de patin')
                                 .required('Campo Requerido'),  
-                        valor_d_semiprofesional: Yup.number().when('tipo_patin', {
-                            is: (value:any) => value && value.includes('SEMIPROFESIONAL'),
+                        valor_d_recreativo: Yup.number().when('tipo_patin', {
+                            is: (value:any) => value && value.includes('RECREATIVO'),
                             then: (schema) => schema.required('Campo Requerido'),
                             otherwise: (schema) => schema,
                         }),
-                        valor_e_semiprofesional: Yup.number().when('tipo_patin', {
-                            is: (value:any) => value && value.includes('SEMIPROFESIONAL'),
+                        valor_e_recreativo: Yup.number().when('tipo_patin', {
+                            is: (value:any) => value && value.includes('RECREATIVO'),
                             then: (schema) => schema.required('Campo Requerido'),
                             otherwise: (schema) => schema,
                         }),
-                        valor_d_profesional: Yup.number().when('tipo_patin', {
-                            is: (value:any) => value && value.includes('PROFESIONAL'),
+                        valor_e_novatos_a: Yup.number().when('tipo_patin', {
+                            is: (value:any) => value && value.includes('NOVATOS-A'),
                             then: (schema) => schema.required('Campo Requerido'),
                             otherwise: (schema) => schema,
                         }),
-                        valor_e_profesional: Yup.number().when('tipo_patin', {
-                            is: (value:any) => value && value.includes('PROFESIONAL'),
+                        valor_d_novatos_a: Yup.number().when('tipo_patin', {
+                            is: (value:any) => value && value.includes('NOVATOS-A'),
                             then: (schema) => schema.required('Campo Requerido'),
                             otherwise: (schema) => schema,
                         }),
-                        valor_d_ligados: Yup.string().when('tipo_patin', {
-                            is: (value:any) => value && value.includes('LIGADOS'),
+                        valor_e_novatos_b: Yup.number().when('tipo_patin', {
+                            is: (value:any) => value && value.includes('NOVATOS-B'),
                             then: (schema) => schema.required('Campo Requerido'),
                             otherwise: (schema) => schema,
                         }),
-                        valor_e_ligados: Yup.string().when('tipo_patin', {
-                            is: (value:any) => value && value.includes('LIGADOS'),
+                        valor_d_novatos_b: Yup.number().when('tipo_patin', {
+                            is: (value:any) => value && value.includes('NOVATOS-B'),
+                            then: (schema) => schema.required('Campo Requerido'),
+                            otherwise: (schema) => schema,
+                        }),
+                        valor_e_novatos_c: Yup.number().when('tipo_patin', {
+                            is: (value:any) => value && value.includes('NOVATOS-C'),
+                            then: (schema) => schema.required('Campo Requerido'),
+                            otherwise: (schema) => schema,
+                        }),
+                        valor_d_novatos_c: Yup.number().when('tipo_patin', {
+                            is: (value:any) => value && value.includes('NOVATOS-C'),
+                            then: (schema) => schema.required('Campo Requerido'),
+                            otherwise: (schema) => schema,
+                        }),
+                        valor_e_debutantes: Yup.number().when('tipo_patin', {
+                            is: (value:any) => value && value.includes('EFICIENCIA-DEBUTANTES'),
+                            then: (schema) => schema.required('Campo Requerido'),
+                            otherwise: (schema) => schema,
+                        }),
+                        valor_d_debutantes: Yup.number().when('tipo_patin', {
+                            is: (value:any) => value && value.includes('EFICIENCIA-DEBUTANTES'),
                             then: (schema) => schema.required('Campo Requerido'),
                             otherwise: (schema) => schema,
                         }),
                     })
                 }
             >
-
 
             {(formik) => (
             <Form>
@@ -190,16 +209,16 @@ export const FormTemporadas = ({ funcion, datos, update=false }:any) => {
                         />
                     </Grid>
 
-                    {(formik.values.tipo_patin?.includes('SEMIPROFESIONAL')) &&
+                    {(formik.values.tipo_patin?.includes('RECREATIVO')) &&
                     <>
                         <Grid item xs={12} sm={6}>
                             <TextFormNumber
                                 autoComplete='off'
                                 fullWidth
-                                label="Costo Entidad Semiprofesional" 
-                                placeholder='Costo Entidad Semiprofesional'
-                                name='valor_e_semiprofesional'
-                                value={formik.values.valor_e_semiprofesional}
+                                label="Costo Entidad Recreativo" 
+                                placeholder='Costo Entidad Recreativo'
+                                name='valor_e_recreativo'
+                                value={formik.values.recreativo}
                             />
                         </Grid>
                         
@@ -207,25 +226,25 @@ export const FormTemporadas = ({ funcion, datos, update=false }:any) => {
                             <TextFormNumber
                                 autoComplete='off'
                                 fullWidth
-                                label="Costo Deportista Semiprofesional" 
-                                placeholder='Costo Deportista Semiprofesional'
-                                name='valor_d_semiprofesional'
-                                value={formik.values.valor_d_semiprofesional}
+                                label="Costo Deportista Recreativo" 
+                                placeholder='Costo Deportista Recreativo'
+                                name='valor_d_recreativo'
+                                value={formik.values.valor_d_recreativo}
                             />
                         </Grid>
                     </>
                     }
 
-                    {(formik.values.tipo_patin?.includes('PROFESIONAL')) &&
+                    {(formik.values.tipo_patin?.includes('NOVATOS-A')) &&
                     <>
                         <Grid item xs={12} sm={6}>
                             <TextFormNumber
                                 autoComplete='off'
                                 fullWidth
-                                label="Costo Entidad Profesional" 
-                                placeholder='Costo Entidad Profesional'
-                                name='valor_e_profesional'
-                                value={formik.values.valor_e_profesional}
+                                label="Costo Entidad Novatos-A" 
+                                placeholder='Costo Entidad Novatos-A'
+                                name='valor_e_novatos_a'
+                                value={formik.values.valor_e_novatos_a}
                             />
                         </Grid>
                         
@@ -233,25 +252,25 @@ export const FormTemporadas = ({ funcion, datos, update=false }:any) => {
                             <TextFormNumber
                                 autoComplete='off'
                                 fullWidth
-                                label="Costo Deportista Profesional" 
-                                placeholder='Costo Deportista Profesional'
-                                name='valor_d_profesional'
-                                value={formik.values.valor_d_profesional}
+                                label="Costo Deportista Novatos-A" 
+                                placeholder='Costo Deportista Novatos-A'
+                                name='valor_d_novatos_a'
+                                value={formik.values.valor_d_novatos_a}
                             />
                         </Grid>
                     </>
                     }
 
-                    {(formik.values.tipo_patin?.includes('LIGADOS')) &&
+                    {(formik.values.tipo_patin?.includes('NOVATOS-B')) &&
                     <>
                         <Grid item xs={12} sm={6}>
                             <TextFormNumber
                                 autoComplete='off'
                                 fullWidth
-                                label="Costo Entidad Ligados" 
-                                placeholder='Costo Entidad Ligados'
-                                name='valor_e_ligados'
-                                value={formik.values.valor_e_ligados}
+                                label="Costo Entidad Novatos-B" 
+                                placeholder='Costo Entidad Novatos-B'
+                                name='valor_e_novatos_b'
+                                value={formik.values.valor_e_novatos_b}
                             />
                         </Grid>
                         
@@ -259,10 +278,64 @@ export const FormTemporadas = ({ funcion, datos, update=false }:any) => {
                             <TextFormNumber
                                 autoComplete='off'
                                 fullWidth
-                                label="Costo Deportista Ligados" 
-                                placeholder='Costo Deportista Ligados'
-                                name='valor_d_ligados'
-                                value={formik.values.valor_d_ligados}
+                                label="Costo Deportista Novatos-B" 
+                                placeholder='Costo Deportista Novatos-B'
+                                name='valor_d_novatos_b'
+                                value={formik.values.valor_d_novatos_b}
+                            />
+                        </Grid>
+                    </>
+                    }
+
+
+                    {(formik.values.tipo_patin?.includes('NOVATOS-C')) &&
+                    <>
+                        <Grid item xs={12} sm={6}>
+                            <TextFormNumber
+                                autoComplete='off'
+                                fullWidth
+                                label="Costo Entidad Novatos-C" 
+                                placeholder='Costo Entidad Novatos-C'
+                                name='valor_e_novatos_c'
+                                value={formik.values.valor_e_novatos_c}
+                            />
+                        </Grid>
+                        
+                        <Grid item xs={12} sm={6}>
+                            <TextFormNumber
+                                autoComplete='off'
+                                fullWidth
+                                label="Costo Deportista Novatos-C" 
+                                placeholder='Costo Deportista Novatos-C'
+                                name='valor_d_novatos_c'
+                                value={formik.values.valor_d_novatos_c}
+                            />
+                        </Grid>
+                    </>
+                    }
+
+
+                    {(formik.values.tipo_patin?.includes('EFICIENCIA-DEBUTANTES')) &&
+                    <>
+                        <Grid item xs={12} sm={6}>
+                            <TextFormNumber
+                                autoComplete='off'
+                                fullWidth
+                                label="Costo Entidad Eficiencia-Debutantes" 
+                                placeholder='Costo Entidad Eficiencia-Debutantes'
+                                name='valor_e_debutantes'
+                                value={formik.values.valor_e_debutantes}
+                            />
+                        </Grid>
+                        
+                        <Grid item xs={12} sm={6}>
+                            <TextFormNumber
+                                autoComplete='off'
+                                fullWidth
+                                label="Costo Deportista Eficiencia-Debutantes" 
+                                placeholder='Costo Deportista Eficiencia-Debutantes'
+                                name='valor_d_debutantes'
+                                value={formik.values.valor_d_debutantes}
                             />
                         </Grid>
                     </>
