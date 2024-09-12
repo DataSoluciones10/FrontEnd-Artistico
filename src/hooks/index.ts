@@ -10,6 +10,7 @@ export * from './cache/deportistas/useListadoAsistencias';
 export * from './cache/deportistas/useListadoNoAsistencia';
 export * from './cache/usuarios/useDeportistasXProfesor';
 export * from './cache/deportistas/useAsistenciasFiltros';
+export * from './cache/usuarios/useAdministradores';
 
 export * from './hooks/useAcordionHook';
 export * from './hooks/useInscripcionTemporada';

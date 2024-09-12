@@ -1,9 +1,14 @@
 
+import { useState } from "react";
+
 import { Box } from "@mui/material"
 import { DisenioPaginas } from "../../../layouts"
 import { CargandoMedio } from "../../../components";
-import { BuscadorUsuarios, TablaMisDeportistas } from "../components";
+import { BuscadorUsuarios, TablaTodosDeportista } from "../components";
 import { useUsuariosTodos } from "../../../../hooks";
+
+
+
 
 
 
@@ -13,6 +18,7 @@ export const ListadoTodoDeportistas = () => {
 
 
     const { todoDeportistasQuery, chagePage, page, termino, chageTermino } = useUsuariosTodos();
+    const [data, setData] = useState([]);
 
 
 
@@ -24,10 +30,11 @@ export const ListadoTodoDeportistas = () => {
             ?   <CargandoMedio titulo="Cargando Deportistas..." />
             :   <>
                     <BuscadorUsuarios termino={ termino } chageTermino={chageTermino} />
-                    <TablaMisDeportistas 
+                    <TablaTodosDeportista
                         admin={true}
                         chagePage={ chagePage } page={ page } 
                         deportistas={todoDeportistasQuery?.data} 
+                        selected={data} setSelected={setData}
                     />
                 </>
             }

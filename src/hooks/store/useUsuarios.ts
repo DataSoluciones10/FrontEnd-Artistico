@@ -14,7 +14,6 @@ export const useUsuarios = () => {
     const usuarios = useUsuariosStore( state => state.usuarios );
     const total = useUsuariosStore( state => state.total );
     // Metodos   
-    const listadoUsuarios = useUsuariosStore( state => state.startListadoUsuarios );
     const crearUsuario = useUsuariosStore( state => state.startCrearUsuario );
     const startUsuarioPorID = useUsuariosStore( state => state.startUsuarioPorID );
     const infoActiveUsuario = useUsuariosStore( state => state.infoActiveUsuario );
@@ -71,7 +70,6 @@ export const useUsuarios = () => {
         startUsuarioPorID,
         infoActiveUsuario,
         updateUsuario,
-        listadoUsuarios,
         clearListUser,
         startListUserTipo,
 

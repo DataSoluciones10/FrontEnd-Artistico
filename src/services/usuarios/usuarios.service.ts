@@ -1,9 +1,10 @@
 
 
-import Swal from "sweetalert2";
 import { usuariosApi } from "../../apis";
 import { Usuario, UsuarioResp, UsuariosResp } from "../../interfaces";
+import { useUsuariosStore } from "../../store";
 
+import Swal from "sweetalert2";
 
 
 
@@ -12,10 +13,14 @@ import { Usuario, UsuarioResp, UsuariosResp } from "../../interfaces";
 export class UsuariosService {
 
 
-    static listadoUsuarios = async():Promise<UsuariosResp> => {
+    static listadoUsuarios = async({ page=0, termino='' }):Promise<any> => {
         try {
-            const { data } = await usuariosApi.get<UsuariosResp>('/');
-            return data;
+            const params = new URLSearchParams();
+            params.append('page',  page.toString());
+            params.append('termino',  termino);
+            const { data } = await usuariosApi.get<UsuariosResp>('/', { params });
+            useUsuariosStore.getState().startTotalUsuarios(data.total!);
+            return data.data;
         } catch (error: any) {
             const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
             throw new Error(errores);

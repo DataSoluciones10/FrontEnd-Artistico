@@ -42,12 +42,16 @@ export const CrearTemporada = () => {
         fechaInicio: '', 
         fechaFin: '', 
         tipo_patin: [],
-        valor_d_semiprofesional: '',
-        valor_e_semiprofesional: '',
-        valor_d_profesional: '',
-        valor_e_profesional: '',
-        valor_d_ligados: '',
-        valor_e_ligados: '',
+        valor_d_recreativo: '',
+        valor_e_recreativo: '',
+        valor_e_novatos_a: '',
+        valor_d_novatos_a: '',
+        valor_e_novatos_b: '',
+        valor_d_novatos_b: '',
+        valor_e_novatos_c: '',
+        valor_d_novatos_c: '',
+        valor_e_debutantes: '',
+        valor_d_debutantes: '',
     }
 
 

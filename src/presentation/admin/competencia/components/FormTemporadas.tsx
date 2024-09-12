@@ -218,7 +218,7 @@ export const FormTemporadas = ({ funcion, datos, update=false }:any) => {
                                 label="Costo Entidad Recreativo" 
                                 placeholder='Costo Entidad Recreativo'
                                 name='valor_e_recreativo'
-                                value={formik.values.recreativo}
+                                value={formik.values.valor_e_recreativo}
                             />
                         </Grid>
                         

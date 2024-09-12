@@ -1,6 +1,9 @@
 import { authApi } from "../../apis";
 import { Usuario } from "../../interfaces";
 
+import Swal from "sweetalert2";
+
+
 
 
 
@@ -48,6 +51,19 @@ export class AuthService {
             return data;
         } catch (error: any) {
             const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            throw new Error(errores);
+        }
+    }
+
+
+
+    static resetPassword = async (id:string): Promise<any> => {
+        try {
+            const { data } = await authApi.put<any>(`/reset/password/${id}`);
+            return data.data;
+        } catch (error: any) {
+            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            Swal.fire('Error', errores, 'error');
             throw new Error(errores);
         }
     }

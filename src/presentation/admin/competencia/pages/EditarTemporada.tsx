@@ -23,15 +23,20 @@ export const EditarTemporada = () => {
     const { categoriasTemporada } = useComponeteTemporadas();
 
     const [temporadaCargada, setTemporadaCargada] = useState(false);
-    const [semiprofesional, setSemiprofesional] = useState<any>(null);
-    const [profesional, setProfesional] = useState<any>(null);
-    const [ligados, setLigados] = useState<any>(null);
+    const [recreativo, setRecreativo] = useState<any>(null);
+    const [novatosA, setNovatosA] = useState<any>(null);
+    const [novatosB, setNovatosB] = useState<any>(null);
+    const [novatosC, setNovatosC] = useState<any>(null);
+    const [debutantes, setDebutantes] = useState<any>(null);
+
 
 
     const cargarCategorias = async() => {
-        await setSemiprofesional( categoriasTemporada.find(item => item.titulo === 'SEMIPROFESIONAL') );
-        await setProfesional( categoriasTemporada.find(item => item.titulo === 'PROFESIONAL') )
-        await setLigados( categoriasTemporada.find(item => item.titulo === 'LIGADOS') )
+        await setRecreativo( categoriasTemporada.find(item => item.titulo === 'RECREATIVO') );
+        await setNovatosA( categoriasTemporada.find(item => item.titulo === 'NOVATOS-A') )
+        await setNovatosB( categoriasTemporada.find(item => item.titulo === 'NOVATOS-B') )
+        await setNovatosC( categoriasTemporada.find(item => item.titulo === 'NOVATOS-C') )
+        await setDebutantes( categoriasTemporada.find(item => item.titulo === 'EFICIENCIA-DEBUTANTES') )
 
         setTemporadaCargada(true);
     }
@@ -90,20 +95,28 @@ export const EditarTemporada = () => {
         if (!temporada) return {};
     
         const {nombre, competencia, ciudad, departamento, fechaInicio, fechaFin, fase, tipo_patin} = temporada;
-        const _semiprofesional = semiprofesional ? semiprofesional : {};
-        const _profesional = profesional ? profesional : {};
-        const _ligados = ligados ? ligados : {};
+       
+
+        const _recreativo = recreativo ? recreativo : {};
+        const _novatosA = novatosA ? novatosA : {};
+        const _novatosB = novatosB ? novatosB : {};
+        const _novatosC = novatosC ? novatosC : {};
+        const _debutantes = debutantes ? debutantes : {};
     
         return {
             nombre, competencia, ciudad, departamento, fechaInicio, fechaFin, fase, tipo_patin,
-            valor_d_semiprofesional: _semiprofesional.valor_deportista,
-            valor_e_semiprofesional: _semiprofesional.valor_entidad,
-            valor_d_profesional: _profesional.valor_deportista,
-            valor_e_profesional: _profesional.valor_entidad,
-            valor_d_ligados: _ligados.valor_deportista,
-            valor_e_ligados: _ligados.valor_entidad,
+            valor_d_recreativo: _recreativo.valor_deportista,
+            valor_e_recreativo: _recreativo.valor_entidad,
+            valor_e_novatos_a: _novatosA.valor_deportista,
+            valor_d_novatos_a: _novatosA.valor_entidad,
+            valor_e_novatos_b: _novatosB.valor_deportista,
+            valor_d_novatos_b: _novatosB.valor_entidad,
+            valor_e_novatos_c: _novatosC.valor_deportista,
+            valor_d_novatos_c: _novatosC.valor_entidad,
+            valor_e_debutantes: _debutantes.valor_deportista,
+            valor_d_debutantes: _debutantes.valor_entidad,
         };
-    }, [temporada, semiprofesional, profesional, ligados]);
+    }, [temporada, recreativo, novatosA, novatosB, novatosC, debutantes]);
 
 
 

@@ -11,7 +11,6 @@ import Swal from "sweetalert2";
 
 
 
-
 interface UsuariosState {
 
     activeUsuario: any;
@@ -19,13 +18,14 @@ interface UsuariosState {
     isLoadingUsuario: boolean,
     total: number;
     
-    startListadoUsuarios: () => Promise<boolean>,
     startCrearUsuario: (usuario: Usuario) => Promise<boolean>,
     startUsuarioPorID: (id:string) => Promise<boolean>,
     startUpdateUsuario: (usuario: Usuario) => Promise<boolean>,
     infoActiveUsuario: (user:any) => void,
     clearListUser: () => void,
     startListUserTipo: (tipo:string) => Promise<boolean>,
+    startTotalUsuarios: (total: number) => void,
+
 }
 
 
@@ -52,18 +52,10 @@ const storeApi: StateCreator<UsuariosState> = (set) => ({
 
 
 
-    startListadoUsuarios: async() => {
-        set({ isLoadingUsuario: true });
-        try {
-            const data = await UsuariosService.listadoUsuarios();
-            set({ usuarios: data.data, isLoadingUsuario: false, total: data.total });
-            return true;
-        } catch (error:any) {
-            Swal.fire('Error', error.message, 'error');
-            set({ isLoadingUsuario: false });
-            return false;
-        }
+    startTotalUsuarios: (total:number) => {
+        set({ total });
     },
+
 
 
 

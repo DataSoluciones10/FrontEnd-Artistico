@@ -8,12 +8,3 @@ export * from './MisDeportistas';
 export * from './MisProfesores';
 
 
-
-
-
-
-export * from '../admin/CrearUsuarios';
-export * from '../admin/EditarUsuario';
-export * from '../admin/ListadoTodoDeportistas';
-export * from '../admin/ListadoUsuarios';
-

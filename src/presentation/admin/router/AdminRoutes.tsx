@@ -9,7 +9,9 @@ import { useSidebarStore } from "../../../store";
 // Rutas de Dashboard
 import { HomeScreen, MiPerfilScreen } from "../home/pages";
 // Rutas de Usuarios
-import { CrearDeportistas, CrearProfesores, CrearUsuarios, DeportistasXProfesor, EditarDeportista, EditarProfesor, EditarUsuario, ListadoTodoDeportistas, ListadoUsuarios, MisDeportistas, MisProfesores } from "../users/pages";
+import { CrearDeportistas, CrearProfesores, DeportistasXProfesor, EditarDeportista, EditarProfesor, MisDeportistas, MisProfesores } from "../users/pages";
+import { CrearUsuarios, EditarDeportistaAdmin, EditarUsuario, ListadoTodoDeportistas, ListadoUsuarios } from "../users/admin";
+
 // Rutas de Competencia
 import { AbonosXTemporadaXClub, CrearArbitro, CrearCompetencia, CrearTemporada, DashboardDeInicioTemporada, DetallesTemporada, EditarArbitro, EditarCategoriaTemporada, EditarCompetancia, GeneralXCompetenciaCategoria, GenerarBateriasArbitro, MisArbitros, MisCompetencias, PagosDeTemporada, RegistroDePruebas, RegistroPruebasXEntidad, ReporteClasificatoria, TemporadasDeCompetencia, TomarTiemposArbitros } from "../competencia/pages";
 // Rutas de Sistema
@@ -66,6 +68,8 @@ export const AdminRoutes = () => {
                   <Route path="/deportistas/asignados" element={ <DeportistasXProfesor /> } />
                   <Route path="/deportista/create" element={ <CrearDeportistas /> } />
                   <Route path="/deportista/:id/update" element={ <EditarDeportista /> } />
+                  <Route path="/deportistas/:id/edit" element={ <EditarDeportistaAdmin /> } />
+
                   {/* Rutas de Clubes */}
                   <Route path="/clubes/list" element={ <ListadoDeClubes /> } />
                   <Route path="/club/create" element={ <CrearClub /> } />
