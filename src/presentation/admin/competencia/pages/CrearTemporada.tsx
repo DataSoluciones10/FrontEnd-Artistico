@@ -56,6 +56,8 @@ export const CrearTemporada = () => {
 
 
 
+    
+
     return (
 
         <DisenioPaginas titulo="Crear Temporada" url={`competencia/${compe}/temporadas`} add={false} subtitulo="Información de Temporada">
