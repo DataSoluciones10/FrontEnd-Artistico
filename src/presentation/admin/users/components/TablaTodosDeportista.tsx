@@ -91,8 +91,8 @@ export const TablaTodosDeportista = ({ selected, setSelected, deportistas, chage
                                     <TableCell>{ categoriaDeportista(new Date(user.deportista?.fechaNacimiento)) } años</TableCell>
                                     <TableCell sx={{width:200}}>
                                         <Stack sx={{flexDirection:"row", width:'100%', justifyContent:'center', flexWrap:'wrap'}}>
-                                        {(user.deportista.profesor.length > 0)
-                                        ?   (user.deportista.profesor!.map( (c: any) => (
+                                        {(user?.deportista?.profesor.length > 0)
+                                        ?   (user?.deportista?.profesor.map( (c: any) => (
                                             <React.Fragment key={c?.nombre}>
                                                 <Chip label={`${c?.nombre}`} size="small" sx={{flexBasis: "calc(50% - 4px)",  maxWidth: "calc(50% - 4px)", 
                                                     overflow: "hidden", textOverflow:"ellipsis", margin:'2px'}}
