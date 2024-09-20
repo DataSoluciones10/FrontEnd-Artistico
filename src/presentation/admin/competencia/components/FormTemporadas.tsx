@@ -85,6 +85,16 @@ export const FormTemporadas = ({ funcion, datos, update=false }:any) => {
                             then: (schema) => schema.required('Campo Requerido'),
                             otherwise: (schema) => schema,
                         }),
+                        valor_d_departamental: Yup.number().when('tipo_patin', {
+                            is: (value:any) => value && value.includes('RECREATIVO'),
+                            then: (schema) => schema.required('Campo Requerido'),
+                            otherwise: (schema) => schema,
+                        }),
+                        valor_e_departamental: Yup.number().when('tipo_patin', {
+                            is: (value:any) => value && value.includes('RECREATIVO'),
+                            then: (schema) => schema.required('Campo Requerido'),
+                            otherwise: (schema) => schema,
+                        }),
                         valor_e_novatos_a: Yup.number().when('tipo_patin', {
                             is: (value:any) => value && value.includes('NOVATOS-A'),
                             then: (schema) => schema.required('Campo Requerido'),
@@ -230,6 +240,32 @@ export const FormTemporadas = ({ funcion, datos, update=false }:any) => {
                                 placeholder='Costo Deportista Recreativo'
                                 name='valor_d_recreativo'
                                 value={formik.values.valor_d_recreativo}
+                            />
+                        </Grid>
+                    </>
+                    }
+
+                    {(formik.values.tipo_patin?.includes('DEPARTAMENTAL')) &&
+                    <>
+                        <Grid item xs={12} sm={6}>
+                            <TextFormNumber
+                                autoComplete='off'
+                                fullWidth
+                                label="Costo Entidad Departamental" 
+                                placeholder='Costo Entidad Departamental'
+                                name='valor_e_departamental'
+                                value={formik.values.valor_e_departamental}
+                            />
+                        </Grid>
+                        
+                        <Grid item xs={12} sm={6}>
+                            <TextFormNumber
+                                autoComplete='off'
+                                fullWidth
+                                label="Costo Deportista Departamental" 
+                                placeholder='Costo Deportista Departamental'
+                                name='valor_d_departamental'
+                                value={formik.values.valor_d_departamental}
                             />
                         </Grid>
                     </>
