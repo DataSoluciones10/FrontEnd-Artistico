@@ -7,9 +7,9 @@ import { iconos } from "../../../../data";
 import { useAcordionHook, useComponeteTemporadas, useImagenes } from "../../../../hooks";
 import { FasesTemporadaXPatin } from "./FasesTemporadaXPatin";
 import { generarTituloCategoriaTemporada } from "../../../../helpers";
+import { BackdropScreen } from "../../../components";
 
 import Swal from "sweetalert2";
-import { BackdropScreen } from "../../../components";
 
 
 
@@ -22,11 +22,11 @@ export const AcordionTemporadas = ({ item, setCargandoMedio }: any) => {
     const { generarNumeracionTem, actualizarXNumeracionCategoria } = useComponeteTemporadas();
     const { updateFaseXPatin, handleDesplegarAcordion, 
             handleEnviarRuta, handleIrPagos, cargando,
-            handleIniciartemporada, handleEditarInfo } = useAcordionHook();
+            handleEditarInfo } = useAcordionHook();
 
 
-    const fasesPermitidas = ['EN_COMPETENCIA', 'TERMINADA', 'CERRADA'];
-    const isFase = (fasesPermitidas.includes(generarTituloCategoriaTemporada(item.fases)));
+    // const fasesPermitidas = ['EN_COMPETENCIA', 'TERMINADA', 'CERRADA'];
+    // const isFase = (fasesPermitidas.includes(generarTituloCategoriaTemporada(item.fases)));
 
 
 
@@ -62,7 +62,7 @@ export const AcordionTemporadas = ({ item, setCargandoMedio }: any) => {
             <AccordionDetails sx={{mt:-4}}>
                 <Grid item xs={12} sx={{pt:2}}>
                     
-                    <CardActionArea disabled={!isFase} sx={{width:'100%'}} onClick={ () => handleIniciartemporada(`${item.id}`)}>
+                    {/* <CardActionArea disabled={!isFase} sx={{width:'100%'}} onClick={ () => handleIniciartemporada(`${item.id}`)}>
                         <CardContent sx={{display:'flex',alignItems:'center',justifyContent:'space-between',height:'100%'}}>
                             <Box sx={{display: 'flex', alignItems:'center'}}>
                                 <Avatar sx={{width:'50px', height:'50px', bgcolor:'white', mr:1, color:'black', border:`3.5px solid ${originalTheme.palette.primary.main}` }}>
@@ -79,7 +79,7 @@ export const AcordionTemporadas = ({ item, setCargandoMedio }: any) => {
                             </Typography>
                         </CardContent>
                     </CardActionArea>
-                    <Divider />
+                    <Divider /> */}
 
 
                     <CardActionArea disabled={item.generar_numeros} sx={{width:'100%'}} onClick={() => generarNumeracion()}>
