@@ -62,6 +62,7 @@ export const AcordionTemporadas = ({ item, setCargandoMedio }: any) => {
             <AccordionDetails sx={{mt:-4}}>
                 <Grid item xs={12} sx={{pt:2}}>
                     
+                    
                     {/* <CardActionArea disabled={!isFase} sx={{width:'100%'}} onClick={ () => handleIniciartemporada(`${item.id}`)}>
                         <CardContent sx={{display:'flex',alignItems:'center',justifyContent:'space-between',height:'100%'}}>
                             <Box sx={{display: 'flex', alignItems:'center'}}>
