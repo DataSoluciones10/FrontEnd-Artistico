@@ -91,9 +91,6 @@ export class DescargasService {
 
 
 
-
-
-
     static descargarDataExcel = async(datos:any):Promise<any> => {
         try {
             const { data } = await descargasApi.post<any>(`/transformar/excel`, datos);

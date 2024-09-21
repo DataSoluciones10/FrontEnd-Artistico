@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import React, { useState } from "react";
 
 import { Button, ButtonGroup, Grid, InputAdornment, TextField } from "@mui/material";
 import { Search } from "@mui/icons-material";
@@ -66,7 +66,8 @@ export const BuscadorInscripciones = ({ termino, chageTermino, menu }:any) => {
                 <ButtonGroup variant="contained">
                     {menu.map( (item:any) => (
                         <Button key={item.icono} onClick={item.funcion} disabled={item.disabled}>
-                            { iconos[item.icono] }
+                            {React.cloneElement(iconos[item.icono], {sx:{color: 'white'}})}
+                            {/* { iconos[item.icono] } */}
                         </Button>
                     ))
                     }

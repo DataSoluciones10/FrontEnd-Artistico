@@ -5,7 +5,6 @@ import { useUsuarios } from "../store/useUsuarios";
 import { useImagenes } from "../ui/useImagenes";
 import { useCompetencias } from "../store/useCompetencias";
 import { useComponeteTemporadas } from "../store/useComponeteTemporadas";
-
 import { DescargasService } from "../../services";
 import { descargarArchivoExcel } from "../../helpers";
 
@@ -62,6 +61,25 @@ export const useInscripcionTemporada = () => {
             // }
         }
     }
+
+
+
+
+    const handleDescargarArchivo = async(temporada:any) => {
+        const resp = await Swal.fire({
+            title: 'Descargar Inscripciones',
+            text: '¿Esta Seguro De Descargar Todas Las Inscripciones.?',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Si'
+        });
+        if( resp.value ) {
+            setCargando(true);
+            const datos = await DescargasService.descargarDataExcel(temporada);
+            descargarArchivoExcel(datos.data, 'inscripciones');
+            setCargando(false);
+        }
+    }
     
 
 
@@ -108,6 +126,7 @@ export const useInscripcionTemporada = () => {
 
         // Metodos
         handleEliminarInscripciones,
+        handleDescargarArchivo,
         handleCrearNuevoDeportista,
         handleCambiarNumero,
         cerrarModal,

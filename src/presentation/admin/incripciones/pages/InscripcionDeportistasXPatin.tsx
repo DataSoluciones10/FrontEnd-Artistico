@@ -17,8 +17,7 @@ export const InscripcionDeportistasXPatin = () => {
 
     const { id } = useParams();
     const { categoriaTem, activeClearCategoria, categoriTemporadaXId } = useComponeteTemporadas();
-    const { data, setData, cargando, cerrarModal, handleEliminarInscripciones, handleCrearNuevoDeportista } = useInscripcionTemporada();
-
+    const { data, setData, cargando, cerrarModal, handleDescargarArchivo, handleCrearNuevoDeportista } = useInscripcionTemporada();
     const { inscripcionesQuery, chagePage, page, termino, chageTermino } = useInscricionesCompetencia();
 
 
@@ -32,7 +31,8 @@ export const InscripcionDeportistasXPatin = () => {
 
     const menuBotones = [
         {icono:'plus', funcion:handleCrearNuevoDeportista, disabled:(categoriaTem) ? !categoriaTem.generar_numeros : true },
-        {icono: 'eliminar', funcion: handleEliminarInscripciones, disabled:(data.length < 1)},
+        // {icono: 'eliminar', funcion: handleEliminarInscripciones, disabled:(data.length < 1)},
+        {icono: 'descargar', funcion:() => handleDescargarArchivo({id}), disabled:false},
     ]
 
 
@@ -43,7 +43,7 @@ export const InscripcionDeportistasXPatin = () => {
         <DisenioPaginas url={1} add={false} subtitulo="Información de Temporada"
             titulo={(categoriaTem) ? `Patin ${categoriaTem.label}` : "Tipo Patin..."}>
 
-            <BackdropScreen cargando={cargando} titulo='Eliminando inscripciones...' />
+            <BackdropScreen cargando={cargando} titulo='Esto puede tomar unos segundos...' />
 
 
             {(inscripcionesQuery.isLoading)
