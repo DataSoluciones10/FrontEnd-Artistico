@@ -6,14 +6,10 @@ import { Drawer, List, Divider, ListItem, ListItemButton, ListItemIcon, ListItem
 import { DrawerHeader } from '../../theme';
 import { KeyboardArrowRight, ExpandMore } from '@mui/icons-material';
 import { useAuthStore, useSidebarStore } from '../../store';
-import { getEnvVariables } from '../../helpers';
 import { iconos } from '../../data';
 
-const { VITE_APP_API_URL: url } = getEnvVariables();
-
-
-
-
+// import { getEnvVariables } from '../../helpers';
+// const { VITE_APP_API_URL: url } = getEnvVariables();
 
 
 export const SlideShowMenu = () => {
@@ -22,7 +18,7 @@ export const SlideShowMenu = () => {
   const navigate = useNavigate();
   const matches = useMediaQuery('(max-width: 600px)');
   const usuario = useAuthStore(state => state.usuario);
-  const menuData = useAuthStore(state => state.menuData);
+  // const menuData = useAuthStore(state => state.menuData);
   const isSidebarOpen = useSidebarStore( state => state.isSidebarOpen );
   const sidebarCerrado = useSidebarStore( state => state.sidebarCerrado );
 
@@ -66,13 +62,74 @@ export const SlideShowMenu = () => {
 
 
 
+const menuData = [
+  {
+    text: "Dashboard",
+    icon: "dashboard",
+  },
+  {
+    text: "Perfil",
+    icon: "user",
+  },
+  {
+    text: "Usuarios",
+    icon: "usuarios",
+    submenus: [
+      {
+        subtitle: "Admin",
+        ruta: "/usuarios/admin",
+      },
+      {
+        subtitle: "Directivos",
+        ruta: "/usuarios/directivos",
+      },
+      {
+        subtitle: "Deportistas",
+        ruta: "/usuarios/deportistas",
+      },
+    ],
+  },
+  {
+    text: "Competencias",
+    icon: "competencia",
+    submenus: [
+      {
+        subtitle: "Ver todas",
+        ruta: "/competencias",
+      },
+    ],
+  },
+  {
+    text: "Inscripciones",
+    icon: "inscripciones",
+    submenus: [
+      {
+        subtitle: "Realizar inscripción",
+        ruta: "/inscripciones/nueva",
+      },
+      {
+        subtitle: "Mis inscripciones",
+        ruta: "/inscripciones/mias",
+      },
+    ],
+  },
+  {
+    text: "Resultados",
+    icon: "pdf",
+  },
+];
+
+
+
+
   return (
 
       <Drawer variant="persistent" anchor="left" open={ isSidebarOpen }>
 
         <DrawerHeader sx={{width:'100%', minHeight:'150px', display:'flex', flexDirection:'column', justifyContent:'center', alignItems:'center', textAlign:'center'}}>
               <Grid item sx={{ mt:3 }}>
-                { <Avatar src={`${url}/uploads/usuarios/${usuario!.img ?? 'xxxxx'}`} sx={{ width:'140px', height:'140px' }} />}
+                {/* { <Avatar src={`${url}/uploads/usuarios/${usuario!.img ?? 'xxxxx'}`} sx={{ width:'140px', height:'140px' }} />} */}
+                { <Avatar sx={{ width:'140px', height:'140px' }} />}
               </Grid>
               <Grid item sx={{mb:2, mt:0.7}}>
                   <Typography variant='h5' sx={{color:'white', fontSize:17}}>{ usuario?.nombre }</Typography>

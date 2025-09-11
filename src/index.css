@@ -3,7 +3,6 @@ body {
 }
 
 
-
 * {
     margin: 0;
     padding: 0;
@@ -21,12 +20,10 @@ body {
     color: red;
 }
 
-
 .error-categories{
     color: red;
     margin-left: 17px;
 }
-
 
 
 .css-1t8l2tu-MuiInputBase-input-MuiOutlinedInput-input {
@@ -97,10 +94,9 @@ div:where(.swal2-container).swal2-center {
 
 
 .degradado {
-    background-image: linear-gradient(to bottom, #C39bd3, #7D3F8C);
-    background-position: 0 60%;
+    background-image: linear-gradient(to bottom, #C39bd3, #9810FA);
+    background-position: 0 70%;
 }
-
 
 
 
