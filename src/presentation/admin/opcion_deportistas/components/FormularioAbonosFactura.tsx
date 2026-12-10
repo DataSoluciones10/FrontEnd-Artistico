@@ -1,14 +1,14 @@
 
 import { useState } from 'react';
 
-import * as Yup from 'yup';
-import { Form, Formik } from 'formik';
+import { useForm } from '@tanstack/react-form';
 
-import { Button, Grid, TextField } from '@mui/material';
+import { Button, Grid } from '@mui/material';
 import { LoadingButton } from '@mui/lab/';
-import { AutocompleteSimple, DateFormScreen, TextFormNumber } from '../../../components';
+import { TFAutocompleteSimple, TFDateField, TFInputPrecio, TFTextField } from '../../../components';
 import { bancos, iconos } from '../../../../data';
 import { useImagenes, useListadoFactura, useUsuarios } from '../../../../hooks';
+import { ambos, requerido } from '../../../../helpers';
 
 
 
@@ -26,108 +26,66 @@ export const FormularioAbonosFactura = () => {
     const [cargando, setCargando] = useState(false);
 
 
+    const form = useForm({
+        defaultValues: {
+            nombre: (usuario) ? usuario.deportista.nombre : '',
+            mes: (usuario) ? usuario.mes_pago : '',
+            medio_pago: '',
+            valor: '',
+            fecha_pago: '',
+        },
+        onSubmit: ({ value }) => {
+            setCargando(true);
+            mutationFactura.mutate({ ...value, user: usuario.deportista._id || usuario.deportista.id });
+            setCargando(false);
 
-
-
-    const handleCrearInfo = async(value: any, resetForm: any) => {
-        setCargando(true);        
-        mutationFactura.mutate({ ...value, user: usuario.deportista._id || usuario.deportista.id });
-        setCargando(false); 
-
-        resetForm();
-        toggleModalForm(false);
-    }
+            form.reset();
+            toggleModalForm(false);
+        },
+    });
 
 
 
 
     return (
-        <Formik
-            initialValues={{
-                nombre: (usuario) ? usuario.deportista.nombre : '',
-                mes: (usuario) ? usuario.mes_pago : '',
-                medio_pago: '',
-                valor: '',
-                fecha_pago: '',
-            }}
-            onSubmit={ ( values: any, { resetForm } ) => {
-                handleCrearInfo(values, resetForm);
-            }}
-            validationSchema={
-                Yup.object({
-                    medio_pago: Yup.string()
-                        .required('Campo Requerido'),
-                    mes: Yup.string()
-                        .required('Campo Requerido'),
-                    valor: Yup.string()
-                        .required('Campo Requerido'),
-                    fecha_pago: Yup.string()
-                        .required('Campo Requerido'),
-                })
-            }
-        >
-        { (formik) => (
-        <Form>
+        <form onSubmit={(e) => { e.preventDefault(); form.handleSubmit(); }}>
             <Grid container spacing={2} >
 
                 <Grid item xs={12}>
-                    <TextField
-                        disabled={true}
-                        label="Deportista" 
-                        type="text" 
-                        placeholder='Deportista' 
-                        fullWidth
-                        name="deportista"
-                        value={formik.values.nombre}
-                    />
+                    <form.Field name="nombre">
+                        {(field) => <TFTextField field={field} label="Deportista" placeholder="Deportista" disabled />}
+                    </form.Field>
                 </Grid>
 
                 {(!usuario) &&
                 <Grid item xs={12}>
-                    <TextField
-                        disabled={true}
-                        label='Mes de Pago' 
-                        type="text" 
-                        placeholder='Mes de Pago'  
-                        fullWidth
-                        name="mes"
-                        value={formik.values.mes}
-                    />
+                    <form.Field name="mes" validators={ambos(requerido)}>
+                        {(field) => <TFTextField field={field} label="Mes de Pago" placeholder="Mes de Pago" disabled />}
+                    </form.Field>
                 </Grid>
                 }
 
                 <Grid item xs={12} sm={12}>
-                    <DateFormScreen
-                        label="Fecha de Pago" 
-                        placeholder='Fecha de Pago' 
-                        name="fecha_pago"
-                        value={formik.values.fecha_pago}
-                    />
+                    <form.Field name="fecha_pago" validators={ambos(requerido)}>
+                        {(field) => <TFDateField field={field} label="Fecha de Pago" />}
+                    </form.Field>
                 </Grid>
 
                 <Grid item xs={12} sm={12}>
-                    <AutocompleteSimple
-                        label='Medio de Pago'
-                        fullWidth
-                        options={bancos}
-                        placeholder='Medio'
-                        name='medio_pago'
-                        value={formik.values.medio_pago}
-                    />
+                    <form.Field name="medio_pago" validators={ambos(requerido)}>
+                        {(field) => <TFAutocompleteSimple field={field} label="Medio de Pago" options={bancos} />}
+                    </form.Field>
                 </Grid>
 
                 <Grid item xs={12} sm={12}>
-                    <TextFormNumber
-                        autoComplete='off'
-                        fullWidth
-                        placeholder='Valor'
-                        name='valor'
-                    />
+                    <form.Field name="valor" validators={ambos(requerido)}>
+                        {(field) => <TFInputPrecio field={field} label="Valor" />}
+                    </form.Field>
                 </Grid>
 
                 <Grid container sx={{ ml:2, my:4, display:'flex', justifyContent:'start' }}>
                     <Grid item xs={ 6 } sm={ 3 }>
-                        {(!cargando) 
+                        {(!cargando)
                         ?   <Button type="submit" variant="contained" sx={{color:'white'}} startIcon={ iconos['save']}>
                                 {false ? 'Editar' : 'Crear'}
                             </Button>
@@ -140,8 +98,6 @@ export const FormularioAbonosFactura = () => {
                     </Grid>
                 </Grid>
             </Grid>
-        </Form>
-        )}
-        </Formik>
+        </form>
     )
 }

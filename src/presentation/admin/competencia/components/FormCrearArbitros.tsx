@@ -1,16 +1,15 @@
 
 import { useEffect, useState } from 'react';
 
-import * as Yup from 'yup';
-import { Form, Formik } from 'formik';
+import { useForm } from '@tanstack/react-form';
 
 import { Button, Grid } from '@mui/material';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { AutocompleteNombre, AutocompleteRegionCity, AutocompleteSimple, AvatarScreen, SelectNormal, SelectSencillo, TextFormField } from '../../../components';
+import { AvatarScreen, TFAutocompleteNombre, TFAutocompleteRegionCity, TFAutocompleteSimple, TFSelect, TFSelectSencillo, TFTextField } from '../../../components';
 
-import { Region } from '../../../../interfaces';
 import { documentoMayor, iconos, tipoPatin } from '../../../../data';
 import { useCompetencias, useImagenes, useSistema } from '../../../../hooks';
+import { ambos, correo, longitudExacta, maxLongitud, minLongitud, requerido, todas } from '../../../../helpers';
 
 
 
@@ -33,194 +32,111 @@ export const FormCrearArbitros = ({ funcion, datos, update=false }:any) => {
 
 
 
-    const handleCrearInfo = async(value:any, resetForm:any) => {
-        setCargando(true);
-        const resp = await funcion(value);
-        if(resp) {
-            resetForm();
-            funcionImagen(undefined);
-        }
-        setCargando(false);
-    }
+    const form = useForm({
+        defaultValues: datos,
+        onSubmit: async({ value }) => {
+            setCargando(true);
+            const resp = await funcion(value);
+            if(resp) {
+                form.reset();
+                funcionImagen(undefined);
+            }
+            setCargando(false);
+        },
+    });
 
 
 
 
     return (
 
-        <Formik
-                initialValues={datos}
-                onSubmit={ ( values: any, { resetForm } ) => {
-                    handleCrearInfo(values, resetForm);
-                }}
-                validationSchema={
-                    Yup.object({
-                        nombre: Yup.string()
-                                .min(3, 'El nombre debe de ser de 3 caracteres o mas')
-                                .max(100, 'El nombre debe de ser maximo de 100 caracteres')
-                                .required('Campo Requerido'),
-                        cedula: Yup.string()
-                                .required('Campo Requerido'),
-                        tipo_documento: Yup.string()
-                                .required('Campo Requerido'),
-                        correo: Yup.string()
-                                .email('Revise el formato del correo')
-                                .required('Campo Requerido'),
-                        movil: Yup.string()
-                                .max(10, 'El movil debe de ser maximo de 10 caracteres')
-                                .min(10, 'El movil debe de ser minimo de 10 caracteres')
-                                .required('Campo Requerido'),
-                        departamento: Yup.string()
-                                .required('Campo Requerido'),
-                        ciudad: Yup.string()
-                                .required('Campo Requerido'), 
-                        competencia: Yup.string()
-                                .required('Campo Requerido'),  
-                        patin: Yup.string()
-                                .required('Campo Requerido'),  
-                    })
-                }
-            >
-            { (formik) => (
-            <Form>
-                <Grid container spacing={2} >
+        <form onSubmit={(e) => { e.preventDefault(); form.handleSubmit(); }}>
+        <Grid container spacing={2} >
 
-                    {/* Componente de Cargar Imagen */}
-                    <AvatarScreen carpeta="usuarios"/>
+            {/* Componente de Cargar Imagen */}
+            <AvatarScreen carpeta="usuarios"/>
 
-                    <Grid item xs={12} sm={6}>
-                        <TextFormField
-                            label="Nombre Completo" 
-                            type="text" 
-                            placeholder='Nombre Completo' 
-                            fullWidth
-                            name="nombre"
-                        />
-                    </Grid>
-                    
-                    <Grid item xs={12} sm={6}>
-                        <TextFormField
-                            label="Correo Electronico" 
-                            type="email" 
-                            placeholder='Correo Electronico' 
-                            fullWidth
-                            name="correo"
-                        />
-                    </Grid>
+            <Grid item xs={12} sm={6}>
+                <form.Field name="nombre" validators={ambos(todas(requerido, minLongitud(3, 'El nombre debe de ser de 3 caracteres o mas'), maxLongitud(100, 'El nombre debe de ser maximo de 100 caracteres')))}>
+                    {(field) => <TFTextField field={field} label="Nombre Completo" placeholder="Nombre Completo" />}
+                </form.Field>
+            </Grid>
+            
+            <Grid item xs={12} sm={6}>
+                <form.Field name="correo" validators={ambos(todas(requerido, correo))}>
+                    {(field) => <TFTextField field={field} label="Correo Electronico" type="email" placeholder="Correo Electronico" />}
+                </form.Field>
+            </Grid>
 
-                    <Grid item xs={12} sm={6}>
-                        <SelectSencillo
-                            label="Tipo de Documento" 
-                            type="text" 
-                            placeholder='Tipo de Documento' 
-                            fullWidth
-                            name="tipo_documento"
-                            options={documentoMayor}
-                        />
-                    </Grid>
+            <Grid item xs={12} sm={6}>
+                <form.Field name="tipo_documento" validators={ambos(requerido)}>
+                    {(field) => <TFSelectSencillo field={field} label="Tipo de Documento" options={documentoMayor} />}
+                </form.Field>
+            </Grid>
 
-                    <Grid item xs={12} sm={6}>
-                        <TextFormField
-                            label="Cedula" 
-                            type="number" 
-                            placeholder='Cedula' 
-                            fullWidth
-                            name="cedula"
-                        />
-                    </Grid>
+            <Grid item xs={12} sm={6}>
+                <form.Field name="cedula" validators={ambos(requerido)}>
+                    {(field) => <TFTextField field={field} label="Cedula" type="number" placeholder="Cedula" />}
+                </form.Field>
+            </Grid>
 
-                    <Grid item xs={12} sm={6}>
-                        <AutocompleteRegionCity
-                            label="Departamento" 
-                            placeholder='Departamento' 
-                            fullWidth
-                            name="departamento"
-                            options={regiones}
-                            handleFunction={ (value: Region) => startLoadingCitys(value.id!) }
-                            value={formik.values.departamento}
-                        />
-                    </Grid>  
+            <Grid item xs={12} sm={6}>
+                <form.Field name="departamento" validators={ambos(requerido)}>
+                    {(field) => <TFAutocompleteRegionCity field={field} label="Departamento" options={regiones} onChange={(value) => value && startLoadingCitys(value.id!)} />}
+                </form.Field>
+            </Grid>  
 
-                    <Grid item xs={12} sm={6}>
-                        <AutocompleteRegionCity
-                            label="Ciudad" 
-                            placeholder='Ciudad' 
-                            fullWidth
-                            name="ciudad"
-                            options={citys}
-                            value={formik.values.ciudad}
-                        />
-                    </Grid>
+            <Grid item xs={12} sm={6}>
+                <form.Field name="ciudad" validators={ambos(requerido)}>
+                    {(field) => <TFAutocompleteRegionCity field={field} label="Ciudad" options={citys} />}
+                </form.Field>
+            </Grid>
 
 
-                    <Grid item xs={12} sm={6}>
-                        <TextFormField
-                            label="Telefono" 
-                            type="number" 
-                            placeholder='Telefono' 
-                            fullWidth
-                            name="movil"
-                        />
-                    </Grid>
+            <Grid item xs={12} sm={6}>
+                <form.Field name="movil" validators={ambos(todas(requerido, longitudExacta(10, 'El movil debe tener 10 dígitos')))}>
+                    {(field) => <TFTextField field={field} label="Telefono" type="number" placeholder="Telefono" />}
+                </form.Field>
+            </Grid>
 
-                    <Grid item xs={12} md={6}>
-                        <AutocompleteNombre
-                            label="Seleccione Competencia" 
-                            placeholder='Seleccione Competencia' 
-                            fullWidth
-                            name="competencia"
-                            options={competencias}
-                            value={formik.values.competencia}
-                        />
-                    </Grid>
+            <Grid item xs={12} md={6}>
+                <form.Field name="competencia" validators={ambos(requerido)}>
+                    {(field) => <TFAutocompleteNombre field={field} label="Seleccione Competencia" options={competencias} />}
+                </form.Field>
+            </Grid>
 
-                    
-                    <Grid item xs={12} md={6}>
-                        <AutocompleteSimple
-                            label="Tipo de Patin" 
-                            placeholder='Tipo de Patin' 
-                            fullWidth
-                            name="patin"
-                            options={tipoPatin}
-                            value={formik.values.patin}
-                        />
-                    </Grid>
+            
+            <Grid item xs={12} md={6}>
+                <form.Field name="patin" validators={ambos(requerido)}>
+                    {(field) => <TFAutocompleteSimple field={field} label="Tipo de Patin" options={tipoPatin} />}
+                </form.Field>
+            </Grid>
 
 
-                    {(update) &&
-                    <Grid item xs={12} sm={6}>
-                        <SelectNormal
-                            label="Estado" 
-                            type="text" 
-                            placeholder='Estado' 
-                            fullWidth
-                            name="estado"
-                            options={[
-                                {name:'Activo', valor:true}, 
-                                {name:'Inactivo', valor:false}
-                            ]}
-                        />
-                    </Grid>
+            {(update) &&
+            <Grid item xs={12} sm={6}>
+                <form.Field name="estado">
+                    {(field) => <TFSelect field={field} label="Estado" options={[{ label:'Activo', value:true }, { label:'Inactivo', value:false }]} />}
+                </form.Field>
+            </Grid>
+            }
+
+            <Grid container sx={{ ml:2, my:4, display:'flex', justifyContent:'start' }}>
+                <Grid item xs={ 6 } sm={ 3 }>
+                    {(!cargando) 
+                    ?   <Button type="submit" variant="contained" sx={{color:'white'}} startIcon={ iconos['save']}>
+                            { (!update) ? 'Crear' : 'Editar' }
+                        </Button>
+                    :   <LoadingButton loading loadingPosition="start"
+                            startIcon={iconos['save']} variant="contained"
+                        >
+                            Loading...
+                        </LoadingButton>
                     }
-
-                    <Grid container sx={{ ml:2, my:4, display:'flex', justifyContent:'start' }}>
-                        <Grid item xs={ 6 } sm={ 3 }>
-                            {(!cargando) 
-                            ?   <Button type="submit" variant="contained" sx={{color:'white'}} startIcon={ iconos['save']}>
-                                    { (!update) ? 'Crear' : 'Editar' }
-                                </Button>
-                            :   <LoadingButton loading loadingPosition="start"
-                                    startIcon={iconos['save']} variant="contained"
-                                >
-                                    Loading...
-                                </LoadingButton>
-                            }
-                        </Grid>
-                    </Grid>
-
                 </Grid>
-            </Form>
-            )}
-        </Formik>
+            </Grid>
+
+        </Grid>
+        </form>
     )
 }

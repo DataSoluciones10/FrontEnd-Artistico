@@ -1,8 +1,7 @@
 
 import { useEffect, useState } from "react";
 
-import * as Yup from 'yup';
-import { Form, Formik } from 'formik';
+import { useForm } from '@tanstack/react-form';
 
 import { Box, Button, Grid } from '@mui/material';
 import { LoadingButton } from "@mui/lab";
@@ -52,7 +51,7 @@ export const InscripcionesSccreen = () => {
 
 
 
-    const handleCrearInfo = async(valor:any, resetForm:any) => {
+    const handleCrearInfo = async(valor:any) => {
         const resp = await Swal.fire({
             title: 'Listado Deportistas',
             text: '¿Esta Seguro De Enviar Este Listado.?',
@@ -65,7 +64,7 @@ export const InscripcionesSccreen = () => {
             const resp = await crearInscripcion({...valor });
             setCargando(false);
             if( resp ){
-                resetForm();
+                form.reset();
                 setData([]);
                 setCompe(null);
                 setPatin(null);
@@ -78,87 +77,65 @@ export const InscripcionesSccreen = () => {
 
 
 
+    const form = useForm({
+        defaultValues: { deportistas: [] as any[], club: '', patin: '', invitado: '' as any, competencia: '' },
+        onSubmit: ({ value }) => handleCrearInfo(value),
+    });
+
+
+
+
     return (
         <DisenioSinBotones titulo="Realizar Inscripción">
 
             <BackdropScreen cargando={cargando} titulo="Espere por favor estamos realizando la inscripción de sus deportistas." />
 
-            <Formik
-                initialValues={{
-                    deportistas: '',
-                    club: '',
-                    patin: '',
-                    invitado: '',
-                    competencia: '',
-                }}
-                onSubmit={ ( values: any, { resetForm } ) => {
-                    handleCrearInfo(values, resetForm);
-                }}
-                validationSchema={
-                    Yup.object({
-                        deportistas: Yup.array()
-                                .min(1, 'Debe seleccionar por lo menos un deportista')
-                                .required('Campo Requerido'),
-                        club: Yup.string()
-                                .required('Campo Requerido'),
-                        patin: Yup.string()
-                                .required('Campo Requerido'),
-                        invitado: Yup.string()
-                                .required('Campo Requerido'),
-                        competencia: Yup.string()
-                                .required('Campo Requerido'),
-                    })
-                }
-            >
-                { (formik) => (
-                <Form>
-                    <Grid container spacing={2} >
-                        <FormularioInscripcionXClub formik={formik} compe={compe}  
-                            setCompe={setCompe} patin={patin} setPatin={setPatin}
-                        />
+            <form onSubmit={(e) => { e.preventDefault(); form.handleSubmit(); }}>
+                <Grid container spacing={2} >
+                    <FormularioInscripcionXClub form={form} compe={compe}  
+                        setCompe={setCompe} patin={patin} setPatin={setPatin}
+                    />
 
-                        {(!compe || !patin)  && <AlertaConImagen titulo={'Buscar Competencia...'} imagen={search} /> }
+                    {(!compe || !patin)  && <AlertaConImagen titulo={'Buscar Competencia...'} imagen={search} /> }
 
-                        {(!inscripcionActiva && compe && patin)  && 
-                            <AlertaConImagen titulo={'Las inscripciones no estan abiertas.'} imagen={cerrado} /> 
-                        }
-
-                        {(inscripcionActiva) &&
-                        <Grid container sx={{ ml:2, mt:4, mb:1, display: 'flex', justifyContent: 'start' }}>
-                            <Grid item xs={12} sm={7}>
-                                {(!cargando) ? (
-                                    <Button type="submit" variant="contained" sx={{ color: 'white' }} startIcon={iconos['save']}>
-                                        Generar Inscripción
-                                    </Button>
-                                ) : (
-                                    <LoadingButton loading loadingPosition="start"
-                                        startIcon={iconos['save']} variant="contained"
-                                    >
-                                        Loading...
-                                    </LoadingButton>
-                                )}
-                            </Grid>
-                        </Grid>
-                        }
-                    </Grid>
-
+                    {(!inscripcionActiva && compe && patin)  && 
+                        <AlertaConImagen titulo={'Las inscripciones no estan abiertas.'} imagen={cerrado} /> 
+                    }
 
                     {(inscripcionActiva) &&
-                    <>
-                        {(deportistasQuery.isLoading)
-                        ?   <CargandoMedio titulo="Cargando Deportistas..." /> 
-                        :   <>
-                                <BuscadorUsuarios termino={termino} chageTermino={chageTermino} />
-                                <TablaDeInscripcion selected={data} setSelected={setData} chagePage={chagePage} page={page} 
-                                    formikProps={formik} deportistas={deportistasQuery.data || []} 
-                                />
-                            </>
-                        }
-                    </>
+                    <Grid container sx={{ ml:2, mt:4, mb:1, display: 'flex', justifyContent: 'start' }}>
+                        <Grid item xs={12} sm={7}>
+                            {(!cargando) ? (
+                                <Button type="submit" variant="contained" sx={{ color: 'white' }} startIcon={iconos['save']}>
+                                    Generar Inscripción
+                                </Button>
+                            ) : (
+                                <LoadingButton loading loadingPosition="start"
+                                    startIcon={iconos['save']} variant="contained"
+                                >
+                                    Loading...
+                                </LoadingButton>
+                            )}
+                        </Grid>
+                    </Grid>
                     }
-                </Form>
-                )}
-            </Formik>
+                </Grid>
+
+
+                {(inscripcionActiva) &&
+                <>
+                    {(deportistasQuery.isLoading)
+                    ?   <CargandoMedio titulo="Cargando Deportistas..." /> 
+                    :   <>
+                            <BuscadorUsuarios termino={termino} chageTermino={chageTermino} />
+                            <TablaDeInscripcion selected={data} setSelected={setData} chagePage={chagePage} page={page} 
+                                form={form} deportistas={deportistasQuery.data || []} 
+                            />
+                        </>
+                    }
+                </>
+                }
+            </form>
             <Box sx={{height:30}} />
         </DisenioSinBotones>
     ) 

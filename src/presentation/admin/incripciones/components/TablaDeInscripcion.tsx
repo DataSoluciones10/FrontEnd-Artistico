@@ -2,7 +2,7 @@
 import { useCallback } from "react";
 
 import { Checkbox, Grid, Pagination, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from "@mui/material";
-import { categoriaDeportista } from "../../../../helpers";
+import { ambos, categoriaDeportista, minimoItems } from "../../../../helpers";
 import { useDeportistaStore } from "../../../../store";
 
 
@@ -10,7 +10,7 @@ import { useDeportistaStore } from "../../../../store";
 
 
 
-export const TablaDeInscripcion = ({ selected, setSelected, formikProps, deportistas, chagePage, page }:any) => {
+export const TablaDeInscripcion = ({ selected, setSelected, form, deportistas, chagePage, page }:any) => {
 
 
     const { total } = useDeportistaStore();
@@ -19,13 +19,13 @@ export const TablaDeInscripcion = ({ selected, setSelected, formikProps, deporti
     const handleSelectAllClick = useCallback((event:any) => {
         if (event.target.checked) {
             const newSelected = deportistas.map((p:any) => p);
-            formikProps.setFieldValue('deportistas', newSelected);
+            form.setFieldValue('deportistas', newSelected);
             setSelected(newSelected);
         } else {
             setSelected([]);
-            formikProps.setFieldValue('deportistas', []);
+            form.setFieldValue('deportistas', []);
         }
-    }, [deportistas, formikProps, setSelected]);
+    }, [deportistas, form, setSelected]);
 
 
 
@@ -35,27 +35,31 @@ export const TablaDeInscripcion = ({ selected, setSelected, formikProps, deporti
                 ? prevSelected.filter((item:any) => item.id !== name.id)
                 : [...prevSelected, name];
 
-            formikProps.setFieldValue('deportistas', newSelected);
+            form.setFieldValue('deportistas', newSelected);
             return newSelected;
         });
-    }, [formikProps]);
+    }, [form]);
     
 
 
 
     return (
 
+        <form.Field name="deportistas" validators={ambos(minimoItems(1, 'Debe seleccionar por lo menos un deportista'))}>
+        {(field:any) => {
+        const error = field.state.meta.isTouched && field.state.meta.errors[0];
+        return (
         <Grid item sx={{width: '100%'}}> 
             <Grid item xs={12}>
-                {formikProps.errors.deportistas && formikProps.touched.deportistas && (
+                {error && (
                 <Typography  className='error-message'>
-                    {formikProps.errors.deportistas}
+                    {error}
                 </Typography>
                 )}
             </Grid>
 
             <Paper sx={{width:'100%', maxWidth:{xs:450, sm:'100%', md:'100%'}, overflowX:'auto'}}>
-                <TableContainer sx={{border:(formikProps.errors.deportistas && formikProps.touched.deportistas) ? '2px solid red' : ''}}>
+                <TableContainer sx={{border: error ? '2px solid red' : ''}}>
                     <Table sx={{minWidth:700, overflowX:'auto'}}> 
                         <TableHead>
                             <TableRow>
@@ -99,5 +103,7 @@ export const TablaDeInscripcion = ({ selected, setSelected, formikProps, deporti
                 </TableContainer>
             </Paper>
         </Grid>
+        )}}
+        </form.Field>
     )
 }

@@ -1,11 +1,10 @@
 
-import { Form, Formik } from 'formik';
-import * as Yup from 'yup';
+import { useForm } from '@tanstack/react-form';
 
 import {Button, Grid } from '@mui/material';
-import { TextFormField } from '../../../components';
+import { TFTextField } from '../../../components';
 import { useComponeteTemporadas, useImagenes } from '../../../../hooks';
-import { renovarNuevoNumeroCompetencia } from '../../../../helpers';
+import { ambos, renovarNuevoNumeroCompetencia, requerido } from '../../../../helpers';
 
 import Swal from 'sweetalert2';
 
@@ -18,6 +17,19 @@ export const FormCambiarNumero = ({ sport, setSport }:any) => {
 
     const { toggleModalForm } = useImagenes();
     const { cambiarNumeroDeportista, activeNumero, clearActiveNumero } = useComponeteTemporadas();
+
+
+
+    const form = useForm({
+        defaultValues: {
+            numero: activeNumero.numero_competencia || '',
+            nombre: activeNumero.deportista.nombre || '', 
+            categoria: activeNumero.categoria || '', 
+            rama: activeNumero.rama || '', 
+            patin: activeNumero.patin || '', 
+        },
+        onSubmit: ({ value }) => handleCambiarNumero(value),
+    });
 
 
 
@@ -46,82 +58,37 @@ export const FormCambiarNumero = ({ sport, setSport }:any) => {
 
     return (
         
-        <Formik
-            initialValues={{
-                numero: activeNumero.numero_competencia || '',
-                nombre: activeNumero.deportista.nombre || '', 
-                categoria: activeNumero.categoria || '', 
-                rama: activeNumero.rama || '', 
-                patin: activeNumero.patin || '', 
-                
-            }}
-            onSubmit={ (values) => {
-                handleCambiarNumero(values)
-            }}
-            validationSchema={
-                Yup.object({
-                    numero: Yup.string()
-                            .required('Campo Requerido'),
-                })
-            }
-        >
-            {() => (
-
-        <Form>
+        <form onSubmit={(e) => { e.preventDefault(); form.handleSubmit(); }}>
             <Grid container spacing={2} >
 
                 <Grid item xs={12} >
-                    <TextFormField
-                        label="Nuevo numero" 
-                        type="text" 
-                        placeholder='Nuevo numero' 
-                        fullWidth
-                        name="numero"
-                    />
+                    <form.Field name="numero" validators={ambos(requerido)}>
+                        {(field) => <TFTextField field={field} label="Nuevo numero" placeholder="Nuevo numero" />}
+                    </form.Field>
                 </Grid>
 
                 <Grid item xs={12} sm={6}>
-                    <TextFormField
-                        disabled={true}
-                        label="Nombre Deportista" 
-                        type="text" 
-                        placeholder='Nombre Deportista' 
-                        fullWidth
-                        name="nombre"
-                    />
+                    <form.Field name="nombre">
+                        {(field) => <TFTextField field={field} label="Nombre Deportista" placeholder="Nombre Deportista" disabled />}
+                    </form.Field>
                 </Grid>
 
                 <Grid item xs={12} sm={6}>
-                    <TextFormField
-                        disabled={true}
-                        label="Categoria" 
-                        type="text" 
-                        placeholder='Categoria' 
-                        fullWidth
-                        name="categoria"
-                    />
+                    <form.Field name="categoria">
+                        {(field) => <TFTextField field={field} label="Categoria" placeholder="Categoria" disabled />}
+                    </form.Field>
                 </Grid>
 
                 <Grid item xs={12} sm={6}>
-                    <TextFormField
-                        disabled={true}
-                        label="Rama" 
-                        type="text" 
-                        placeholder='Rama' 
-                        fullWidth
-                        name="rama"
-                    />
+                    <form.Field name="rama">
+                        {(field) => <TFTextField field={field} label="Rama" placeholder="Rama" disabled />}
+                    </form.Field>
                 </Grid>
 
                 <Grid item xs={12} sm={6}>
-                    <TextFormField
-                        disabled={true}
-                        label="Tipo Patin" 
-                        type="text" 
-                        placeholder='Tipo Patin' 
-                        fullWidth
-                        name="patin"
-                    />
+                    <form.Field name="patin">
+                        {(field) => <TFTextField field={field} label="Tipo Patin" placeholder="Tipo Patin" disabled />}
+                    </form.Field>
                 </Grid>
 
                 
@@ -135,9 +102,7 @@ export const FormCambiarNumero = ({ sport, setSport }:any) => {
 
 
             </Grid>
-        </Form>
-        )}
-        </Formik>
+        </form>
 
 
     )

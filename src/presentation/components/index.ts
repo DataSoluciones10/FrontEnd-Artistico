@@ -21,20 +21,7 @@ export * from './components/NoDatosBoton';
 export * from './components/SnackBarComponent';
 export * from './components/TooltipAndIcon';
 
-export * from './inputs/AutocompleteMultiple';
-export * from './inputs/AutocompleteMultipleNombre';
-export * from './inputs/AutocompleteNombre';
-export * from './inputs/AutocompleteRegionCity';
-export * from './inputs/AutocompleteSimple';
-export * from './inputs/AutocompleteValor';
-export * from './inputs/DateFormScreen';
-export * from './inputs/FormCambioPassword';
-export * from './inputs/InputCronometro';
-export * from './inputs/SelectNormal';
-export * from './inputs/SelectSencillo';
-export * from './inputs/TextFormField';
-export * from './inputs/TextFormNumber';
-export * from './inputs/FormTextAndNumber';
+export * from './forms';
 
 
 export * from './images/ImagenJoy';

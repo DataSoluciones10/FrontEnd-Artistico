@@ -1,17 +1,29 @@
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
-import * as Yup from 'yup';
-import { Form, Formik } from 'formik';
+import { useForm } from '@tanstack/react-form';
 import { Button, Grid } from '@mui/material';
 import { LoadingButton } from '@mui/lab';
-import { InputCronometro, TextFormField } from '../../../components';
+import { TFInputCronometro, TFTextField } from '../../../components';
 import { usePruebas } from '../../../../hooks';
 import { iconos } from '../../../../data';
+import { ambos, requerido } from '../../../../helpers';
 
 import Swal from 'sweetalert2';
 
 
+
+// Campos de solo lectura de la prueba
+const camposInfo = [
+    { name:'deportista', label:'Deportista' },
+    { name:'arbitro', label:'Arbitro' },
+    { name:'club_inscrito', label:'Club' },
+    { name:'categoria', label:'Categoria' },
+    { name:'numero_competencia', label:'Numero de Competencia' },
+    { name:'patin', label:'Tipo Patin' },
+    { name:'prueba', label:'Prueba' },
+    { name:'rama', label:'Rama' },
+] as const;
 
 
 
@@ -19,15 +31,33 @@ export const FormEditarPrueba = () => {
 
 
 
-    const formikRef = useRef<any>(null);
     const { activePrueba, startActualizarPrueba } = usePruebas();
     const [cargando, setCargando] = useState(false);
+
+
+    const form = useForm({
+        defaultValues: { deportista: '', arbitro: '', categoria: '', club_inscrito: '', numero_competencia: '', patin: '', prueba: '', rama: '', tiempo: '', tiempo_real: '' },
+        onSubmit: async({ value }) => {
+            const resp = await Swal.fire({
+                title: `Actualizar Prueba`,
+                text: `¿Esta seguro de actualizar esta prueba?`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Si'
+            });
+            if( resp.value ) {
+                setCargando(true);
+                await startActualizarPrueba({tiempo: value.tiempo, tiempo_real: value.tiempo_real, id: activePrueba.id });
+                setCargando(false);
+            }
+        },
+    });
 
 
 
     useEffect(() => {
         if (activePrueba) {
-            formikRef.current.setValues({
+            form.reset({
                 arbitro: activePrueba?.arbitro?.nombre || '',
                 categoria: activePrueba.categoria || '',
                 club_inscrito: activePrueba.club_inscrito.entidad.nombre || '',
@@ -45,191 +75,34 @@ export const FormEditarPrueba = () => {
 
 
 
-    const handleEditarInfo = async(value: any) => {
-        const resp = await Swal.fire({
-            title: `Actualizar Prueba`,
-            text: `¿Esta seguro de actualizar esta prueba?`,
-            icon: 'question',
-            showCancelButton: true,
-            confirmButtonText: 'Si'
-        });
-        if( resp.value ) {
-            setCargando(true);
-            await startActualizarPrueba({tiempo: value.tiempo, tiempo_real: value.tiempo_real, id: activePrueba.id });
-            setCargando(false);
-        }
-    }
-
-
-
-
     return (
         <Grid>
-            <Formik
-                innerRef={formikRef}
-                initialValues={{
-                    deportista: '',
-                    arbitro: '',
-                    categoria: '',
-                    club_inscrito: '',
-                    numero_competencia: '',
-                    patin: '',
-                    prueba: '',
-                    rama: '',
-                    tiempo: '',
-                    tiempo_real: '',
-                }}
-                onSubmit={ ( values: any ) => {
-                    handleEditarInfo(values);
-                }}
-                validationSchema={
-                    Yup.object({
-                        deportista: Yup.string()
-                                .required('Campo Requerido'),
-                        arbitro: Yup.string()
-                                .required('Campo Requerido'),
-                        categoria: Yup.string()
-                                .required('Campo Requerido'),
-                        club_inscrito: Yup.string()
-                                .required('Campo Requerido'),
-                        numero_competencia: Yup.string()
-                                .required('Campo Requerido'),
-                        patin: Yup.string()
-                                .required('Campo Requerido'),
-                        prueba: Yup.string()
-                                .required('Campo Requerido'),
-                        rama: Yup.string()
-                                .required('Campo Requerido'),
-                        tiempo: Yup.string()
-                                .required('Campo Requerido'),
-                        tiempo_real: Yup.string()
-                                .required('Campo Requerido'),
-                    })
-                }
-            >
-
-
-            {(formik) => (
-            <Form>
+            <form onSubmit={(e) => { e.preventDefault(); form.handleSubmit(); }}>
                 <Grid container spacing={2}>
 
+                    {camposInfo.map(({ name, label }) => (
+                    <Grid item xs={12} sm={6} key={name}>
+                        <form.Field name={name} validators={ambos(requerido)}>
+                            {(field) => <TFTextField field={field} label={label} placeholder={label} disabled />}
+                        </form.Field>
+                    </Grid>
+                    ))}
+
                     <Grid item xs={12} sm={6}>
-                        <TextFormField
-                            size='small'
-                            label="Deportista" 
-                            type="text" 
-                            placeholder='Deportista' 
-                            fullWidth
-                            name="deportista"
-                            disabled={true}
-                        />
+                        <form.Field name="tiempo" validators={ambos(requerido)}>
+                            {(field) => <TFInputCronometro field={field} label="Tiempo" mascara="99:99:999" size="small" />}
+                        </form.Field>
                     </Grid>
 
                     <Grid item xs={12} sm={6}>
-                        <TextFormField
-                            size='small'
-                            label="Arbitro" 
-                            type="text" 
-                            placeholder='Arbitro' 
-                            fullWidth
-                            name="arbitro"
-                            disabled={true}
-                        />
-                    </Grid>
-                    
-                    <Grid item xs={12} sm={6}>
-                        <TextFormField
-                            size='small'
-                            label="Club" 
-                            type="text" 
-                            placeholder='Club' 
-                            fullWidth
-                            name="club_inscrito"
-                            disabled={true}
-                        />
-                    </Grid>
-
-                    <Grid item xs={12} sm={6}>
-                        <TextFormField
-                            size='small'
-                            label="Categoria" 
-                            type="text" 
-                            placeholder='Categoria' 
-                            fullWidth
-                            name="categoria"
-                            disabled={true}
-                        />
-                    </Grid>
-
-                    <Grid item xs={12} sm={6}>
-                        <TextFormField
-                            size='small'
-                            label="Numero de Competencia" 
-                            type="text" 
-                            placeholder='Numero de Competencia' 
-                            fullWidth
-                            name="numero_competencia"
-                            disabled={true}
-                        />
-                    </Grid>
-
-                    <Grid item xs={12} sm={6}>
-                        <TextFormField
-                            size='small'
-                            label="Tipo Patin" 
-                            type="text" 
-                            placeholder='Tipo Patin' 
-                            fullWidth
-                            name="patin"
-                            disabled={true}
-                        />
-                    </Grid>
-
-                    <Grid item xs={12} sm={6}>
-                        <TextFormField
-                            size='small'
-                            label="Prueba" 
-                            type="text" 
-                            placeholder='Prueba' 
-                            fullWidth
-                            name="prueba"
-                            disabled={true}
-                        />
-                    </Grid>
-
-                    <Grid item xs={12} sm={6}>
-                        <TextFormField
-                            size='small'
-                            label="Rama" 
-                            type="text" 
-                            placeholder='Rama' 
-                            fullWidth
-                            name="rama"
-                            disabled={true}
-                        />
-                    </Grid>
-
-                    <Grid item xs={12} sm={6}>
-                        <InputCronometro
-                            size='small'
-                            name="tiempo"
-                            label="Tiempo"
-                            value={ formik.values.tiempo }
-                        />
-                    </Grid>
-
-                    <Grid item xs={12} sm={6}>
-                        <InputCronometro
-                            size='small'
-                            name="tiempo_real"
-                            label="Tiempo Real"
-                            value={ formik.values.tiempo_real }
-                        />
+                        <form.Field name="tiempo_real" validators={ambos(requerido)}>
+                            {(field) => <TFInputCronometro field={field} label="Tiempo Real" mascara="99:99:999" size="small" />}
+                        </form.Field>
                     </Grid>
 
 
                     <Grid item xs={12} sx={{my:3, display:'flex', justifyContent:'center'}}>
-                        {(!cargando) 
+                        {(!cargando)
                         ?   <Button type="submit" variant="contained" sx={{color:'white'}} startIcon={ iconos['save']}>
                                 Editar Prueba
                             </Button>
@@ -239,9 +112,7 @@ export const FormEditarPrueba = () => {
                         }
                     </Grid>
                 </Grid>
-            </Form>
-            )}
-            </Formik>
+            </form>
         </Grid>
     )
 }

@@ -2,14 +2,13 @@
 import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 
-import * as Yup from 'yup';
-import { Form, Formik } from 'formik';
+import { useForm, useStore } from '@tanstack/react-form';
 import { Button, Grid } from '@mui/material';
 import { LoadingButton } from '@mui/lab';
-import { AutocompleteSimple, SelectSencillo } from '../../../components';
+import { TFAutocompleteSimple, TFSelectSencillo } from '../../../components';
 import { iconos, ramaData, tipoPrueba, tipoReportes } from '../../../../data';
 import { useComponeteTemporadas, usePruebas } from '../../../../hooks';
-import { categoriasXTipoCompetencia } from '../../../../helpers';
+import { ambos, categoriasXTipoCompetencia, requerido } from '../../../../helpers';
 
 
 
@@ -45,154 +44,88 @@ export const FormFiltroPruebas = ({ cargando, funcion, funcionDeportista, funcio
 
 
 
-    const handleFiltrosPruebas = async(value:any) => {
-        funcion(value);
-    }
-
-
-    const handleCambioTipoReporte = async(value:any) => {
-        clearActiveListPruebas(value);
-    }
+    const form = useForm({
+        defaultValues: { tipoReporte: '', rama: '', categoria: '', prueba: '' },
+        onSubmit: ({ value }) => funcion(value),
+    });
+    const values = useStore(form.store, (state) => state.values);
 
 
 
     return (
-        <Formik
-            initialValues={{
-                tipoReporte: '',
-                rama: '',
-                categoria: '',
-                prueba: '',
-            }}
-            onSubmit={ ( values: any ) => {
-                handleFiltrosPruebas(values);
-            }}
-            validationSchema={
-                Yup.object({
-                    tipoReporte: Yup.string()
-                            .required('Campo Requerido'),
+        <form onSubmit={(e) => { e.preventDefault(); form.handleSubmit(); }}>
+            <Grid container spacing={2}>
 
-                    rama: Yup.string().when('tipoReporte', {
-                        is: (value:string) => value === 'DEPORTISTAS',
-                        then: (schema) => schema.required('Campo Requerido'),
-                        otherwise: (schema) => schema,
-                    }),
-
-                    categoria: Yup.string().when('tipoReporte', {
-                        is: (value:string) => value === 'DEPORTISTAS',
-                        then: (schema) => schema.required('Campo Requerido'),
-                        otherwise: (schema) => schema,
-                    }),
-
-                    prueba: Yup.string().when('tipoReporte', {
-                        is: (value:string) => value === 'DEPORTISTAS',
-                        then: (schema) => schema.required('Campo Requerido'),
-                        otherwise: (schema) => schema,
-                    }),
-                })
-            }
-        >
-        { (formik) => (
-            <Form>
-                <Grid container spacing={2}>
-
-                    <Grid item xs={12}>
-                        <AutocompleteSimple
-                            label="Tipo Reporte" 
-                            placeholder="Tipo Reporte"
-                            size="small"
-                            fullWidth
-                            name="tipoReporte"
-                            options={(funcionEntidad) ? tipoReportes : ['DEPORTISTAS']}
-                            value={formik.values.tipoReporte}
-                            handleFunction={ handleCambioTipoReporte }
-                        />
-                    </Grid>
-
-                    {(formik.values.tipoReporte === 'DEPORTISTAS') && 
-                    <>
-                        <Grid item xs={12} sm={6} md={4}>
-                            <AutocompleteSimple
-                                label="Rama" 
-                                placeholder="Rama"
-                                fullWidth
-                                size="small"
-                                name="rama"
-                                options={ramaData}
-                                value={formik.values.rama}
-                            />
-                        </Grid>
-
-                        <Grid item xs={12} sm={6} md={4}>
-                            <SelectSencillo
-                                label="Categoria" 
-                                type="text" 
-                                placeholder='Categoria' 
-                                fullWidth
-                                size="small"
-                                name="categoria"
-                                options={categoriasXTipoCompetencia(categoriaTem?.competencia, categoriaTem?.titulo)}
-                            />
-                        </Grid>
-
-                        <Grid item xs={12} sm={6} md={4}>
-                            <AutocompleteSimple
-                                label="Tipo Prueba" 
-                                placeholder='Tipo Prueba' 
-                                fullWidth
-                                size="small"
-                                name="prueba"
-                                options={tipoPrueba}
-                                value={formik.values.prueba}
-                            />
-                        </Grid>
-                    </>
-                    }
+                <Grid item xs={12}>
+                    <form.Field name="tipoReporte" validators={ambos(requerido)}>
+                        {(field) => <TFAutocompleteSimple field={field} label="Tipo Reporte" options={(funcionEntidad) ? tipoReportes : ['DEPORTISTAS']} onChange={clearActiveListPruebas} />}
+                    </form.Field>
                 </Grid>
 
-                <Grid container sx={{mb:4, mt:3, display:'flex', justifyContent:'space-between', alignItems:'center'}}>
-                    <Grid item xs={6}>
-                        {(!cargando) 
-                        ?   <Button type="submit" variant="contained" startIcon={ iconos['consultar']}>
-                                Consultar
-                            </Button>
-                        :   <LoadingButton loading loadingPosition="start" startIcon={iconos['save']} variant="contained">
-                                Loading...
-                            </LoadingButton>
-                        } 
+                {(values.tipoReporte === 'DEPORTISTAS') && 
+                <>
+                    <Grid item xs={12} sm={6} md={4}>
+                        <form.Field name="rama" validators={ambos(requerido)}>
+                            {(field) => <TFAutocompleteSimple field={field} label="Rama" options={ramaData} />}
+                        </form.Field>
                     </Grid>
 
-                    {/* Descargar Informe de Clasificatorias */}
-                    {(clasificatoria) &&
-                    <Grid item xs={6} sx={{textAlign:'right'}}>
-                        <Button variant="contained"  startIcon={ iconos['pdf']} onClick={ () => funcionDeportista(formik.values) }>
-                            Pdf Clasificatorias 
+                    <Grid item xs={12} sm={6} md={4}>
+                        <form.Field name="categoria" validators={ambos(requerido)}>
+                            {(field) => <TFSelectSencillo field={field} label="Categoria" options={categoriasXTipoCompetencia(categoriaTem?.competencia, categoriaTem?.titulo)} />}
+                        </form.Field>
+                    </Grid>
+
+                    <Grid item xs={12} sm={6} md={4}>
+                        <form.Field name="prueba" validators={ambos(requerido)}>
+                            {(field) => <TFAutocompleteSimple field={field} label="Tipo Prueba" options={tipoPrueba} />}
+                        </form.Field>
+                    </Grid>
+                </>
+                }
+            </Grid>
+
+            <Grid container sx={{mb:4, mt:3, display:'flex', justifyContent:'space-between', alignItems:'center'}}>
+                <Grid item xs={6}>
+                    {(!cargando) 
+                    ?   <Button type="submit" variant="contained" startIcon={ iconos['consultar']}>
+                            Consultar
                         </Button>
-                    </Grid>
-                    }
-
-                    {/* Descargar Informe de Pruebas Deportistas o Entidades */}
-                    {(deportistas.length > 0 || entidades.length > 0) &&
-                        <>{(formik.values.tipoReporte === 'DEPORTISTAS')
-                        ?   <Grid item xs={6} sx={{textAlign:'right'}}>
-                                <Button variant="contained"  startIcon={ iconos['pdf']} onClick={ () => funcionDeportista(formik.values) }>
-                                    Pdf Deportistas 
-                                </Button>
-                            </Grid>
-
-                        :   <Grid item xs={6} sx={{textAlign:'right'}}>
-                                <Button variant="contained"  startIcon={ iconos['pdf']} onClick={ () => funcionEntidad(formik.values) }>
-                                    Pdf Entidad
-                                </Button>
-                            </Grid>
-                        }
-                        </>
-                    }
+                    :   <LoadingButton loading loadingPosition="start" startIcon={iconos['save']} variant="contained">
+                            Loading...
+                        </LoadingButton>
+                    } 
                 </Grid>
 
-            </Form>
-            )}
-        </Formik>
+                {/* Descargar Informe de Clasificatorias */}
+                {(clasificatoria) &&
+                <Grid item xs={6} sx={{textAlign:'right'}}>
+                    <Button variant="contained"  startIcon={ iconos['pdf']} onClick={ () => funcionDeportista(values) }>
+                        Pdf Clasificatorias 
+                    </Button>
+                </Grid>
+                }
+
+                {/* Descargar Informe de Pruebas Deportistas o Entidades */}
+                {(deportistas.length > 0 || entidades.length > 0) &&
+                    <>{(values.tipoReporte === 'DEPORTISTAS')
+                    ?   <Grid item xs={6} sx={{textAlign:'right'}}>
+                            <Button variant="contained"  startIcon={ iconos['pdf']} onClick={ () => funcionDeportista(values) }>
+                                Pdf Deportistas 
+                            </Button>
+                        </Grid>
+
+                    :   <Grid item xs={6} sx={{textAlign:'right'}}>
+                            <Button variant="contained"  startIcon={ iconos['pdf']} onClick={ () => funcionEntidad(values) }>
+                                Pdf Entidad
+                            </Button>
+                        </Grid>
+                    }
+                    </>
+                }
+            </Grid>
+
+        </form>
     )
 
 }

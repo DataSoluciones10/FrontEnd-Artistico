@@ -1,14 +1,13 @@
-
 import { useEffect, useState } from 'react';
 
-import * as Yup from 'yup';
-import { Form, Formik } from 'formik';
+import { useForm } from '@tanstack/react-form';
 
 import { Button, Grid } from '@mui/material';
 import { LoadingButton } from '@mui/lab/';
-import { AutocompleteNombre,  TextFormField, TextFormNumber } from '../../../components';
+import { TFAutocompleteNombre, TFInputPrecio, TFTextField } from '../../../components';
 import { iconos } from '../../../../data';
 import { useClubes } from '../../../../hooks';
+import { ambos, requerido } from '../../../../helpers';
 
 
 
@@ -27,75 +26,44 @@ export const FormularioConfiguracionClub = ({ funcion, datos, update=false, sm=6
     }, [])
 
 
-
-
-    const handleCrearInfo = async(value: any, resetForm: any) => {
-        setCargando(true);
-        const resp = await funcion(value)
-        setCargando(false);
-        if(resp) {
-            resetForm();
-        }
-    }
+    const form = useForm({
+        defaultValues: datos,
+        onSubmit: async({ value }) => {
+            setCargando(true);
+            const resp = await funcion(value)
+            setCargando(false);
+            if(resp) form.reset();
+        },
+    });
 
 
 
     return (
-            
-        <Formik
-            initialValues={datos}
-            onSubmit={ ( values: any, { resetForm } ) => {
-                handleCrearInfo(values, resetForm);
-            }}
-            validationSchema={
-                Yup.object({
-                    club: Yup.string()
-                        .required('Campo Requerido'),
-                    corte_pago: Yup.string()
-                        .required('Campo Requerido'),
-                    valor_pago: Yup.string()
-                        .required('Campo Requerido'),
-                })
-            }
-        >
-        { (formik) => (
-        <Form>
+
+        <form onSubmit={(e) => { e.preventDefault(); form.handleSubmit(); }}>
             <Grid container spacing={2} >
 
                 <Grid item xs={12} sm={sm}>
-                    <AutocompleteNombre
-                        label="Club" 
-                        placeholder='Club' 
-                        fullWidth
-                        name="club"
-                        options={clubes}
-                        value={formik.values.club}
-                    />
+                    <form.Field name="club" validators={ambos(requerido)}>
+                        {(field) => <TFAutocompleteNombre field={field} label="Club" options={clubes} />}
+                    </form.Field>
                 </Grid>
 
                 <Grid item xs={12} sm={sm}>
-                    <TextFormField
-                        label="Dia Corte Pago" 
-                        type="number" 
-                        placeholder='Dia Corte Pago' 
-                        fullWidth
-                        name="corte_pago"
-                    />
+                    <form.Field name="corte_pago" validators={ambos(requerido)}>
+                        {(field) => <TFTextField field={field} label="Dia Corte Pago" type="number" placeholder="Dia Corte Pago" />}
+                    </form.Field>
                 </Grid>
 
                 <Grid item xs={12} sm={sm}>
-                    <TextFormNumber
-                        label="Valor de Pago" 
-                        autoComplete='off'
-                        placeholder='Valor de Pago' 
-                        fullWidth
-                        name="valor_pago"
-                    />
+                    <form.Field name="valor_pago" validators={ambos(requerido)}>
+                        {(field) => <TFInputPrecio field={field} label="Valor de Pago" />}
+                    </form.Field>
                 </Grid>
 
                 <Grid container sx={{ ml:2, my:4, display:'flex', justifyContent:'start' }}>
                     <Grid item xs={ 6 } sm={ 3 }>
-                        {(!cargando) 
+                        {(!cargando)
                         ?   <Button type="submit" variant="contained" sx={{color:'white'}} startIcon={ iconos['save']}>
                                 {update ? 'Editar' : 'Crear'}
                             </Button>
@@ -109,8 +77,6 @@ export const FormularioConfiguracionClub = ({ funcion, datos, update=false, sm=6
                 </Grid>
 
             </Grid>
-        </Form>
-        )}
-        </Formik>
+        </form>
     )
 }

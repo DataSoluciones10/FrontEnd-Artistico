@@ -1,13 +1,13 @@
 
 import { useEffect } from 'react';
 
-import * as Yup from 'yup';
-import { Form, Formik } from 'formik';
+import { useForm } from '@tanstack/react-form';
 import { Button, Grid } from '@mui/material';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { AutocompleteMultiple } from '../../../components';
+import { TFAutocompleteMultiple } from '../../../components';
 import { useImagenes, useUsuarios } from '../../../../hooks';
 import { iconos } from '../../../../data';
+import { ambos, minimoItems } from '../../../../helpers';
 import { DeportistasService } from '../../../../services';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 // import { useAsignacionProfesores } from '../../../../hooks/cache/deportistas/useAsignacionProfesores';
@@ -71,53 +71,36 @@ export const FormAsignarProfesorSimultaneo = ({ selected, setSelected, cargando,
 
 
 
+    const form = useForm({
+        defaultValues: { profesores: [] as string[] },
+        onSubmit: ({ value }) => handleCrearInfo(value),
+    });
+
+
+
     return (
 
-        <Formik
-            initialValues={{
-                profesores: ''
-            }}
-            onSubmit={ ( values:any ) => {
-                handleCrearInfo(values);
-            }}
-            validationSchema={
-                Yup.object({
-                    profesores: Yup.array()
-                        .min(1, 'Debe seleccionar por lo menos una profesor')
-                        .required('Campo Requerido'),
-                })
-            }
-        >
-        { (formik) => (
+        <form onSubmit={(e) => { e.preventDefault(); form.handleSubmit(); }}>
+            <Grid container spacing={2} >
+                <Grid item xs={12}>
+                    <form.Field name="profesores" validators={ambos(minimoItems(1, 'Debe seleccionar por lo menos una profesor'))}>
+                        {(field) => <TFAutocompleteMultiple field={field} label="Profesores" options={profesores} />}
+                    </form.Field>
+                </Grid>
 
-            <Form>
-                <Grid container spacing={2} >
-                    <Grid item xs={12}>
-                        <AutocompleteMultiple
-                            label="Profesores" 
-                            placeholder='Profesores' 
-                            fullWidth
-                            name="profesores"
-                            options={profesores}
-                            value={formik.values.profesores}
-                        />
-                    </Grid>
-
-                    <Grid container sx={{ ml:2, my:4, display:'flex', justifyContent:'center' }}>
-                        <Grid item xs={6}>
-                            {(!cargando) 
-                            ?   <Button type="submit" variant="contained" fullWidth sx={{color:'white'}} startIcon={ iconos['save']}>
-                                    Asignar
-                                </Button>
-                            :   <LoadingButton loading loadingPosition="start" fullWidth startIcon={iconos['save']} variant="contained">
-                                    Loading...
-                                </LoadingButton>
-                            }
-                        </Grid>
+                <Grid container sx={{ ml:2, my:4, display:'flex', justifyContent:'center' }}>
+                    <Grid item xs={6}>
+                        {(!cargando) 
+                        ?   <Button type="submit" variant="contained" fullWidth sx={{color:'white'}} startIcon={ iconos['save']}>
+                                Asignar
+                            </Button>
+                        :   <LoadingButton loading loadingPosition="start" fullWidth startIcon={iconos['save']} variant="contained">
+                                Loading...
+                            </LoadingButton>
+                        }
                     </Grid>
                 </Grid>
-            </Form>
-        )}
-        </Formik>
+            </Grid>
+        </form>
     )
 }

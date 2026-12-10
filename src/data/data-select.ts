@@ -21,7 +21,7 @@ export const faseTemporadas = ['PUBLICIDAD', 'INSCRIPCIONES', 'PAGOS', 'EN_COMPE
 export const tipoPrueba = ['HABILIDAD', 'REMATES', 'REMATES CON DISTANCIA', 'FONDO', 'FONDO PUNTOS'];
 // export const tipoPrueba = ['HABILIDAD', 'SERIES', 'MAS DISTANCIA', 'FONDO', 'FONDO PUNTOS'];
 // Si el club o deportista son oficiales o invitados
-export const invitados = [ {name:'OFICIAL', valor:false}, {name:'INVITADO', valor:true} ];
+export const invitados = [ { label:'OFICIAL', value:false }, { label:'INVITADO', value:true } ];
 // Tipos de Reportes
 export const tipoReportes = ['DEPORTISTAS', 'CLUBES', 'ESCUELAS', 'ENTIDADES'];
 
@@ -38,15 +38,3 @@ export const bancos = ['EFECTIVO', 'BANCOLOMBIA', 'BANCO DE BOGOTA', 'DAVIVIENDA
 export const tiposPago = ['PAGO', 'SALDO', 'DEUDA'];
 
 
-
-
-
-
-// //! PENDIENTE Opciones en Toma de Tiempos
-// export const observacionTomaTiempos = [
-//     'NONE',
-//     'NO PERMITIDO POR DIAMETRO DE RUEDA', 
-//     'NO PERMITIDO POR FALTA EN LA PRUEBA', 
-//     'NO PERMITIDO POR FALTA A OTRO DEPORTISTA', 
-//     'NO PERMITIDO POR QUE SEE :(', 
-// ];

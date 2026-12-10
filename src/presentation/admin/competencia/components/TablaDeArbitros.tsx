@@ -5,12 +5,13 @@ import { useNavigate } from "react-router-dom";
 import { Checkbox, Chip, Grid, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from "@mui/material"
 import { TooltipAndIcon } from "../../../components"
 import { useUsuarios } from "../../../../hooks";
+import { ambos, minimoItems } from "../../../../helpers";
 
 
 
 
 
-export const TablaDeArbitros = ({ selected, setSelected, formikProps }:any) => {
+export const TablaDeArbitros = ({ selected, setSelected, form }:any) => {
 
 
     const navigate = useNavigate();
@@ -18,7 +19,7 @@ export const TablaDeArbitros = ({ selected, setSelected, formikProps }:any) => {
 
 
     useEffect(() => {
-        formikProps.setFieldValue('arbitros', selected);
+        form.setFieldValue('arbitros', selected);
     }, [selected]);
 
 
@@ -130,11 +131,13 @@ export const TablaDeArbitros = ({ selected, setSelected, formikProps }:any) => {
 
             {(selected.length > 0) &&
             <Grid item xs={12} sx={{mb:2}}>
-                {formikProps.errors.arbitros && formikProps.touched.arbitros && (
-                    <Typography  className='error-message'>
-                        {formikProps.errors.arbitros}
-                    </Typography>   
-                )}
+                <form.Field name="arbitros" validators={ambos(minimoItems(1, 'Debe seleccionar por lo menos un arbitro'))}>
+                    {(field:any) => field.state.meta.isTouched && field.state.meta.errors[0] && (
+                        <Typography  className='error-message'>
+                            {field.state.meta.errors[0]}
+                        </Typography>   
+                    )}
+                </form.Field>
             </Grid>
             }
         </Grid>

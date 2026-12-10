@@ -1,13 +1,13 @@
 
 import { useEffect, useState } from 'react';
 
-import * as Yup from 'yup';
-import { Form, Formik } from 'formik';
+import { useForm } from '@tanstack/react-form';
 import { Button, Grid } from '@mui/material';
 import { LoadingButton } from '@mui/lab/';
-import { InputCronometro, AlertaInformativa, SnackBarComponent, FormTextAndNumber, AutocompleteNombre } from '../../../components';
+import { AlertaInformativa, SnackBarComponent, TFAutocompleteNombre, TFInputCronometro, TFTextField } from '../../../components';
 import { DisenioConBanner } from '../../../layouts';
 import { iconos } from '../../../../data';
+import { ambos, requerido, tiempoRequerido } from '../../../../helpers';
 import { useComponeteTemporadas, usePruebas } from '../../../../hooks';
 import { useAuthStore, useClasificatoriaStore, useFaltasStore } from '../../../../store';
 import { TablaPruebasXArbitroU10 } from '../components';
@@ -67,7 +67,7 @@ export const TomarTiemposArbitros = () => {
 
 
 
-    const registrarTiempo = async(value:any, resetForm:any) => {
+    const registrarTiempo = async(value:any) => {
 
         if(!categoriaTem) { return Swal.fire('Error', 'NO estas asignado a ninguna competencia.', 'error') }
 
@@ -82,11 +82,18 @@ export const TomarTiemposArbitros = () => {
         });
         setCargando(false);
         if( resp ) { 
-            resetForm();
+            form.reset();
             setSnackbarTitle(`Prueba ingresada con éxito numero: ${resp?.numero_competencia?.numero_competencia}`);
             setSnackbarOpen(true);
         }
     }
+
+
+
+    const form = useForm({
+        defaultValues: { numero: '', tiempo: '', falta: '' },
+        onSubmit: ({ value }) => registrarTiempo(value),
+    });
 
 
 
@@ -98,77 +105,42 @@ export const TomarTiemposArbitros = () => {
                 <SnackBarComponent titulo={snackbarTitle} estado="success" isOpen={snackbarOpen} onClose={() => setSnackbarOpen(false)} />
 
                 <Grid>
-                    <Formik
-                        initialValues={{
-                            numero: '',
-                            tiempo: '',
-                            falta: '',
-                        }}
-                        onSubmit={ ( values: any, { resetForm } ) => {
-                            registrarTiempo(values, resetForm);
-                        }}
-                        validationSchema={
-                            Yup.object({
-                                numero: Yup.string()
-                                        .required('Campo Requerido'),
-                                tiempo: Yup.string()
-                                        .test('notAllZeros', 'El tiempo no puede ser "00:00:000"', function (value:any) {
-                                            const [minutos, segundos, milisegundos] = value.split(':').map(Number);
-                                            return !(minutos === 0 && segundos === 0 && milisegundos === 0);
-                                        }).required('Campo Requerido'),
-                            })
-                        }
-                    >
-                    {(formik) => (
-                        <Form>
-                            <Grid container spacing={3} sx={{display:'flex', justifyContent:'center', mb:3}}>
-                                <Grid item xs={10} sm={8} md={7}>
-                                    <FormTextAndNumber
-                                        label="Numero Deportista" 
-                                        type="text" 
-                                        placeholder='Numero Deportista' 
-                                        fullWidth
-                                        name="numero"
-                                    />
-                                </Grid>
-
-                                <Grid item xs={10} sm={8} md={7}>
-                                    <InputCronometro
-                                        name="tiempo"
-                                        label="Tiempo"
-                                        value={ formik.values.tiempo }
-                                    />
-                                </Grid>
-
-                                <Grid item xs={10} sm={8} md={7}>
-                                    <AutocompleteNombre
-                                        label="Falta o Amonestación" 
-                                        placeholder='Falta o Amonestación' 
-                                        fullWidth
-                                        name="falta"
-                                        options={faltas}
-                                        value={formik.values.falta}
-                                    />
-                                </Grid>
-
+                    <form onSubmit={(e) => { e.preventDefault(); form.handleSubmit(); }}>
+                        <Grid container spacing={3} sx={{display:'flex', justifyContent:'center', mb:3}}>
+                            <Grid item xs={10} sm={8} md={7}>
+                                <form.Field name="numero" validators={ambos(requerido)}>
+                                    {(field) => <TFTextField field={field} label="Numero Deportista" placeholder="Numero Deportista" size="medium" inputProps={{ inputMode:'numeric', pattern:'[0-9]*' }} />}
+                                </form.Field>
                             </Grid>
 
-                            <Grid item xs={12} sm={10} md={6} sx={{ mb:2, mt:3, display:'flex', justifyContent:'center' }}>
-                                <>
-                                {(!cargando)
-                                ?   <Button type="submit" variant="contained" sx={{color:'white', py:3, borderRadius:'40px' }} 
-                                        startIcon={iconos['save']}>
-                                        Guardar Registro
-                                    </Button>
-                                :   <LoadingButton loading loadingPosition="start" startIcon={iconos['save']} variant="contained">
-                                        Loading...
-                                    </LoadingButton>
-                                }
-                                </>
+                            <Grid item xs={10} sm={8} md={7}>
+                                <form.Field name="tiempo" validators={ambos(tiempoRequerido)}>
+                                    {(field) => <TFInputCronometro field={field} label="Tiempo" mascara="99:99:999" />}
+                                </form.Field>
                             </Grid>
-                        </Form>
-                    )}
-                    </Formik>
+
+                            <Grid item xs={10} sm={8} md={7}>
+                                <form.Field name="falta">
+                                    {(field) => <TFAutocompleteNombre field={field} label="Falta o Amonestación" options={faltas} size="medium" />}
+                                </form.Field>
+                            </Grid>
+
+                        </Grid>
+
+                        <Grid item xs={12} sm={10} md={6} sx={{ mb:2, mt:3, display:'flex', justifyContent:'center' }}>
+                            <>
+                            {(!cargando)
+                            ?   <Button type="submit" variant="contained" sx={{color:'white', py:3, borderRadius:'40px' }} 
+                                    startIcon={iconos['save']}>
+                                    Guardar Registro
+                                </Button>
+                            :   <LoadingButton loading loadingPosition="start" startIcon={iconos['save']} variant="contained">
+                                    Loading...
+                                </LoadingButton>
+                            }
+                            </>
+                        </Grid>
+                    </form>
                 </Grid>
 
                 {/* Tabla ultimos 10 resultados de pruebas ingresados */}

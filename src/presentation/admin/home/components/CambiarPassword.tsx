@@ -1,13 +1,13 @@
 
-import * as Yup from 'yup';
-import { Form, Formik } from 'formik';
+import { useState } from 'react';
+import { useForm } from '@tanstack/react-form';
 
 import { Button, Grid } from '@mui/material';
 import LoadingButton from '@mui/lab/LoadingButton';
-import { FormCambioPassword } from '../../../components';
-import { useState } from 'react';
+import { TFFormCambioPassword } from '../../../components';
 import { iconos } from '../../../../data';
 import { usePerfilUsuario } from '../../../../hooks';
+import { ambos, igualQueCampo, minLongitud, requerido, todas } from '../../../../helpers';
 
 
 
@@ -18,92 +18,61 @@ export const CambiarPassword = () => {
     const { handleChangePassword } = usePerfilUsuario();
 
 
+    const form = useForm({
+        defaultValues: { anterior: '', password: '', confirmarPassword: '' },
+        onSubmit: async({ value }) => {
+            setCargando(true);
+            const resp = await handleChangePassword({ anterior: value.anterior, password: value.password });
+            setCargando(false);
 
-    const handleCambiarPassword = async(value: any, resetForm: any) => {
-        setCargando(true);
-        const resp = await handleChangePassword({ anterior: value.anterior, password: value.password });
-        setCargando(false);
-        
-        if(resp) { resetForm() }
-    }
+            if(resp) form.reset();
+        },
+    });
 
+
+    const minimo6 = ambos(todas(requerido, minLongitud(6, 'Mínimo 6 letras')));
 
 
     return (
 
-        <Formik
-            initialValues={{
-                anterior: '',
-                password: '',
-                confirmarPassword: '',
-            }}
-            onSubmit={ ( values: any, { resetForm } ) => {
-                handleCambiarPassword(values, resetForm);
-            }}
-            validationSchema={
-                Yup.object({
-                    anterior: Yup.string()
-                            .min( 6, 'Mínimo 6 letras' )
-                            .required('Campo Requerido'),
-                    password: Yup.string()
-                            .min( 6, 'Mínimo 6 letras' )
-                            .required('Campo Requerido'),
-                    confirmarPassword: Yup.string()
-                            .oneOf([ Yup.ref('password') ], 'Las contraseñas no son iguales')
-                            .required('Campo Requerido')
-                })
-            }
-        >
-            {() => (
-            <Form>
-                <Grid container spacing={2} >
-                    <Grid item xs={12}>
-                        <FormCambioPassword
-                            name='anterior'
-                            placeholder={'Contraseña Anterior'} 
-                            label="Contraseña Anterior"
-                            size='small'
-                        /> 
-                    </Grid>
-
-                    <Grid item xs={12}>
-                        <FormCambioPassword
-                            name='password'
-                            placeholder={'Nuevo Contraseña'} 
-                            label="Nuevo Contraseña"
-                            size='small'
-                        /> 
-                    </Grid>
-
-                    <Grid item xs={12}>
-                        <FormCambioPassword 
-                            name='confirmarPassword'
-                            placeholder={'Confirmar Contraseña'} 
-                            label='Confirmar Contraseña'
-                            size='small'
-                        /> 
-                    </Grid>
+        <form onSubmit={(e) => { e.preventDefault(); form.handleSubmit(); }}>
+            <Grid container spacing={2} >
+                <Grid item xs={12}>
+                    <form.Field name="anterior" validators={minimo6}>
+                        {(field) => <TFFormCambioPassword field={field} label="Contraseña Anterior" placeholder="Contraseña Anterior" />}
+                    </form.Field>
                 </Grid>
 
-
-                <Grid container sx={{mt:3, mb:5, display:'flex', justifyContent:'center' }}>
-                    <Grid item xs={12} sm={6}>
-                        {(!cargando) 
-                        ?   <Button type="submit" fullWidth variant="contained" sx={{color:'white'}} startIcon={ iconos['save']}>
-                                Cambiar Password
-                            </Button>
-                        :   <LoadingButton loading fullWidth loadingPosition="start"
-                                startIcon={iconos['save']} variant="contained"
-                            >
-                                Loading...
-                            </LoadingButton>
-                        }
-                    </Grid>
+                <Grid item xs={12}>
+                    <form.Field name="password" validators={minimo6}>
+                        {(field) => <TFFormCambioPassword field={field} label="Nuevo Contraseña" placeholder="Nuevo Contraseña" />}
+                    </form.Field>
                 </Grid>
 
-            </Form>
-            )}
-        </Formik>
+                <Grid item xs={12}>
+                    <form.Field name="confirmarPassword" validators={ambos(todas(requerido, igualQueCampo('password', 'Las contraseñas no son iguales')))}>
+                        {(field) => <TFFormCambioPassword field={field} label="Confirmar Contraseña" placeholder="Confirmar Contraseña" />}
+                    </form.Field>
+                </Grid>
+            </Grid>
+
+
+            <Grid container sx={{mt:3, mb:5, display:'flex', justifyContent:'center' }}>
+                <Grid item xs={12} sm={6}>
+                    {(!cargando)
+                    ?   <Button type="submit" fullWidth variant="contained" sx={{color:'white'}} startIcon={ iconos['save']}>
+                            Cambiar Password
+                        </Button>
+                    :   <LoadingButton loading fullWidth loadingPosition="start"
+                            startIcon={iconos['save']} variant="contained"
+                        >
+                            Loading...
+                        </LoadingButton>
+                    }
+                </Grid>
+            </Grid>
+
+        </form>
 
     )
 }

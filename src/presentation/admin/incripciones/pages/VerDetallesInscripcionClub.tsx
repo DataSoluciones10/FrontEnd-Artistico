@@ -1,14 +1,12 @@
 
 import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import * as Yup from 'yup';
-import { Form, Formik } from 'formik';
+import { useForm } from '@tanstack/react-form';
 
 import { Box, Grid } from '@mui/material';
-import { Region } from '../../../../interfaces';
 import { DisenioPaginas } from "../../../layouts";
 import { SubirDocumentosClub } from '../../clubes/components';
-import { AutocompleteRegionCity, AvatarScreen, CargandoMedio, TextFormField } from '../../../components';
+import { AvatarScreen, CargandoMedio, TFAutocompleteRegionCity, TFTextField } from '../../../components';
 import { useCompetencias, useImagenes, useSistema } from '../../../../hooks';
 
 
@@ -46,10 +44,28 @@ export const VerDetallesInscripcionClub = () => {
 
 
 
+    const form = useForm({
+        defaultValues: { nombre: '', director: '', delegado: '', nit: '', correo: '', movil: '', departamento: '', ciudad: '', entidad: '', fecha: '' },
+    });
+
+
+
     useEffect(() => {
         if(inscripcionClub){
             funcionImagen(inscripcionClub.entidad.img ?? '');
             startLoadingCitys(inscripcionClub.entidad.departamento);
+            form.reset({
+                nombre: inscripcionClub.entidad.nombre ?? '',
+                director: inscripcionClub.entidad.director.nombre ?? '',
+                delegado: inscripcionClub.entidad.delegado.nombre ?? '',
+                nit: inscripcionClub.entidad.nit ?? '',
+                correo: inscripcionClub.entidad.correo ?? '',
+                movil: inscripcionClub.entidad.movil ?? '',
+                departamento: inscripcionClub.entidad.departamento ?? '',
+                ciudad: inscripcionClub.entidad.ciudad ?? '',
+                entidad: inscripcionClub.entidad.entidad ?? '',
+                fecha: (inscripcionClub.createdAt) ? dayjs(inscripcionClub.createdAt).format('DD[/]MMM[/]YYYY [a las] HH:mm:ss') : '',
+            });
         }
     }, [inscripcionClub]);
 
@@ -62,161 +78,75 @@ export const VerDetallesInscripcionClub = () => {
         <DisenioPaginas titulo="Detalles Entidad" url={1} add={false} subtitulo="Información de Entidad">
             {(!inscripcionClub)
             ?   <CargandoMedio titulo="Cargando Información..." />
-            :    <Formik
-                    initialValues={{
-                        nombre: inscripcionClub.entidad.nombre ?? '',
-                        director: inscripcionClub.entidad.director.nombre ?? '',
-                        delegado: inscripcionClub.entidad.delegado.nombre ?? '',
-                        nit: inscripcionClub.entidad.nit ?? '',
-                        correo: inscripcionClub.entidad.correo ?? '',
-                        movil: inscripcionClub.entidad.movil ?? '',
-                        departamento: inscripcionClub.entidad.departamento ?? '',
-                        ciudad: inscripcionClub.entidad.ciudad ?? '',
-                        entidad: inscripcionClub.entidad.entidad ?? '',
-                        fecha: (inscripcionClub.createdAt) ? dayjs(inscripcionClub.createdAt).format('DD[/]MMM[/]YYYY [a las] HH:mm:ss') : '',
-                    }}
-                    onSubmit={ ( values: any ) => {
-                        console.log(values)
-                    }}
-                    validationSchema={
-                        Yup.object({})
-                    }
-                >
-            {(formik) => (
-                <Form>
+            :   <form>
                 <Grid container spacing={2} sx={{display:'flex', alignItems:'center'}}>
 
                     <AvatarScreen carpeta="clubes" bloqueo={true} />
 
                     <Grid item xs={12} sm={6}>
-                        <TextFormField
-                            size='small'
-                            disabled={true}
-                            label="Nombre de la Entidad" 
-                            type="text" 
-                            placeholder='Nombre de la Entidad' 
-                            fullWidth
-                            name="nombre"
-                        />
+                        <form.Field name="nombre">
+                            {(field) => <TFTextField field={field} label="Nombre de la Entidad" placeholder="Nombre de la Entidad" disabled />}
+                        </form.Field>
                     </Grid>
 
                     <Grid item xs={12} sm={6}>
-                        <TextFormField
-                            size='small'
-                            disabled={true}
-                            label="Director" 
-                            type="text" 
-                            placeholder='Director' 
-                            fullWidth
-                            name="director"
-                        />
+                        <form.Field name="director">
+                            {(field) => <TFTextField field={field} label="Director" placeholder="Director" disabled />}
+                        </form.Field>
                     </Grid>
 
                     <Grid item xs={12} sm={6}>
-                        <TextFormField
-                            size='small'
-                            disabled={true}
-                            label="Delegado" 
-                            type="text" 
-                            placeholder='Delegado' 
-                            fullWidth
-                            name="delegado"
-                        />
+                        <form.Field name="delegado">
+                            {(field) => <TFTextField field={field} label="Delegado" placeholder="Delegado" disabled />}
+                        </form.Field>
                     </Grid>
 
                     <Grid item xs={12} sm={6}>
-                        <TextFormField
-                            size='small'
-                            disabled={true}
-                            label="Nit" 
-                            type="text" 
-                            placeholder='Nit' 
-                            fullWidth
-                            name="nit"
-                        />
+                        <form.Field name="nit">
+                            {(field) => <TFTextField field={field} label="Nit" placeholder="Nit" disabled />}
+                        </form.Field>
                     </Grid>
                     
                     <Grid item xs={12} sm={6}>
-                        <TextFormField
-                            size='small'
-                            disabled={true}
-                            label="Correo Electronico" 
-                            type="email" 
-                            placeholder='Correo Electronico' 
-                            fullWidth
-                            name="correo"
-                        />
+                        <form.Field name="correo">
+                            {(field) => <TFTextField field={field} label="Correo Electronico" type="email" placeholder="Correo Electronico" disabled />}
+                        </form.Field>
                     </Grid>
 
                     <Grid item xs={12} sm={6}>
-                        <TextFormField
-                            size='small'
-                            disabled={true}
-                            label="Telefono" 
-                            type="number" 
-                            placeholder='Telefono' 
-                            fullWidth
-                            name="movil"
-                        />
+                        <form.Field name="movil">
+                            {(field) => <TFTextField field={field} label="Telefono" type="number" placeholder="Telefono" disabled />}
+                        </form.Field>
                     </Grid>
 
                     <Grid item xs={12} sm={6}>
-                        <AutocompleteRegionCity
-                            size='small'
-                            bloqueo={true}
-                            label="Departamento" 
-                            placeholder='Departamento' 
-                            fullWidth
-                            name="departamento"
-                            options={regiones}
-                            handleFunction={ (value: Region) => startLoadingCitys(value.id!) }
-                            value={formik.values.departamento}
-                        />
+                        <form.Field name="departamento">
+                            {(field) => <TFAutocompleteRegionCity field={field} label="Departamento" options={regiones} disabled />}
+                        </form.Field>
                     </Grid>  
 
                     <Grid item xs={12} sm={6}>
-                        <AutocompleteRegionCity
-                            size='small'
-                            bloqueo={true}
-                            label="Ciudad" 
-                            placeholder='Ciudad' 
-                            fullWidth
-                            name="ciudad"
-                            options={citys}
-                            value={formik.values.ciudad}
-                        />
+                        <form.Field name="ciudad">
+                            {(field) => <TFAutocompleteRegionCity field={field} label="Ciudad" options={citys} disabled />}
+                        </form.Field>
                     </Grid>
 
                     <Grid item xs={12} sm={6}>
-                        <TextFormField
-                            size='small'
-                            disabled={true}
-                            label="Tipo de Entidad" 
-                            type="text" 
-                            placeholder='Tipo de Entidad' 
-                            fullWidth
-                            name="entidad"
-                        />
+                        <form.Field name="entidad">
+                            {(field) => <TFTextField field={field} label="Tipo de Entidad" placeholder="Tipo de Entidad" disabled />}
+                        </form.Field>
                     </Grid>
 
 
                     <Grid item xs={12} sm={6}>
-                        <TextFormField
-                            size='small'
-                            disabled={true}
-                            label="Fecha de Inscripción" 
-                            type="text" 
-                            placeholder='Fecha de Inscripción' 
-                            fullWidth
-                            name="fecha"
-                        />
+                        <form.Field name="fecha">
+                            {(field) => <TFTextField field={field} label="Fecha de Inscripción" placeholder="Fecha de Inscripción" disabled />}
+                        </form.Field>
                     </Grid>
 
 
                 </Grid>
-                </Form>
-            )}
-            </Formik>
+                </form>
             }
 
             {(inscripcionClub) &&

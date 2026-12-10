@@ -1,16 +1,16 @@
 
 import { useEffect, useState } from "react";
 
-import * as Yup from 'yup';
-import { Form, Formik } from 'formik';
+import { useForm } from '@tanstack/react-form';
 
 import { Button, Grid } from "@mui/material"
 import { LoadingButton } from "@mui/lab";
 import { DisenioPaginas } from "../../../layouts"
 import { useCompetencias, useUsuarios } from "../../../../hooks"
-import { AlertaInformativa, AutocompleteNombre, AutocompleteSimple, CargandoMedio } from "../../../components";
+import { AlertaInformativa, CargandoMedio, TFAutocompleteNombre, TFAutocompleteSimple } from "../../../components";
 import { TablaDeArbitros } from "../components";
 import { iconos, tipoPatin } from "../../../../data";
+import { ambos, requerido } from "../../../../helpers";
 
 
 
@@ -38,16 +38,19 @@ export const MisArbitros = () => {
 
 
 
-    const handleAsignarArbitro = async(values:any, resetForm:any) => {
-        setCargando(true);
-        const resp = await updateArrayArbitros(values);
-        setCargando(false);
+    const form = useForm({
+        defaultValues: { competencia: '', patin: '', arbitros: [] as any[] },
+        onSubmit: async({ value }) => {
+            setCargando(true);
+            const resp = await updateArrayArbitros(value);
+            setCargando(false);
 
-        if( resp ) {
-            resetForm();
-            setData([]);
-        }
-    }
+            if( resp ) {
+                form.reset();
+                setData([]);
+            }
+        },
+    });
 
 
 
@@ -66,83 +69,47 @@ export const MisArbitros = () => {
 
         <DisenioPaginas titulo="Listado Arbitros" url="arbitros/create" add={true}>
             {(arbitros.length > 0)
-            ?   <Formik
-                    initialValues={{
-                        competencia: '',
-                        patin: '',
-                        arbitros: [],
-                    }}
-                    onSubmit={ ( values: any, { resetForm } ) => {
-                        handleAsignarArbitro(values, resetForm);
-                    }}
-                    validationSchema={
-                        Yup.object({
-                            arbitros: Yup.array()
-                                    .min(1, 'Debe seleccionar por lo menos un arbitro')
-                                    .required('Campo Requerido'),
-                            patin: Yup.string()
-                                    .required('Campo Requerido'),
-                            competencia: Yup.string()
-                                    .required('Campo Requerido'),
-                        })
+            ?   <form onSubmit={(e) => { e.preventDefault(); form.handleSubmit(); }}>
+                    {(data.length > 0) &&
+                    <Grid container spacing={2} >
+                        <Grid item xs={12} md={6}>
+                            <form.Field name="competencia" validators={ambos(requerido)}>
+                                {(field) => <TFAutocompleteNombre field={field} label="Seleccione Competencia" options={competencias} />}
+                            </form.Field>
+                        </Grid>
+
+                        <Grid item xs={12} md={6}>
+                            <form.Field name="patin" validators={ambos(requerido)}>
+                                {(field) => <TFAutocompleteSimple field={field} label="Tipo de Patin" options={tipoPatin} />}
+                            </form.Field>
+                        </Grid>
+                    </Grid>
                     }
-                >
-                    { (formik) => (
-                    <Form>
-                        {(data.length > 0) &&
-                        <Grid container spacing={2} >
-                            <Grid item xs={12} md={6}>
-                                <AutocompleteNombre
-                                    size="small"
-                                    label="Seleccione Competencia" 
-                                    placeholder='Seleccione Competencia' 
-                                    fullWidth
-                                    name="competencia"
-                                    options={competencias}
-                                    value={formik.values.competencia}
-                                />
-                            </Grid>
 
-                            <Grid item xs={12} md={6}>
-                                <AutocompleteSimple
-                                    size="small"
-                                    label="Tipo de Patin" 
-                                    placeholder='Tipo de Patin' 
-                                    fullWidth
-                                    name="patin"
-                                    options={tipoPatin}
-                                    value={formik.values.patin}
-                                />
-                            </Grid>
+
+                    {/* Tabla de Deportistas a Inscribir */}
+                    <TablaDeArbitros selected={data} setSelected={setData} form={form} />
+
+
+                    {(data.length > 0) &&
+                    <Grid container sx={{ my:4, display:'flex', justifyContent:'start' }}>
+                        <Grid item xs={12} sm={7}>
+                            {(!cargando) ? (
+                                <Button type="submit" variant="contained" startIcon={iconos['save']}>
+                                    Asignar Arbitros
+                                </Button>
+                            ) : (
+                                <LoadingButton loading loadingPosition="start"
+                                    startIcon={iconos['save']} variant="contained"
+                                >
+                                    Loading...
+                                </LoadingButton>
+                            )}
                         </Grid>
-                        }
+                    </Grid>
+                    }
 
-
-                        {/* Tabla de Deportistas a Inscribir */}
-                        <TablaDeArbitros selected={data} setSelected={setData} formikProps={formik} />
-
-
-                        {(data.length > 0) &&
-                        <Grid container sx={{ my:4, display:'flex', justifyContent:'start' }}>
-                            <Grid item xs={12} sm={7}>
-                                {(!cargando) ? (
-                                    <Button type="submit" variant="contained" startIcon={iconos['save']}>
-                                        Asignar Arbitros
-                                    </Button>
-                                ) : (
-                                    <LoadingButton loading loadingPosition="start"
-                                        startIcon={iconos['save']} variant="contained"
-                                    >
-                                        Loading...
-                                    </LoadingButton>
-                                )}
-                            </Grid>
-                        </Grid>
-                        }
-
-                    </Form>
-                    )}
-                </Formik>
+                </form>
 
             :   <AlertaInformativa titulo="No hay arbitros creados por el momento..."/>
             }

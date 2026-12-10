@@ -1,13 +1,14 @@
 
 import { Grid } from "@mui/material"
-import { AutocompleteNombre, AutocompleteSimple, SelectNormal } from "../../../components"
+import { TFAutocompleteNombre, TFAutocompleteSimple, TFSelect } from "../../../components"
 import { invitados, tipoPatin } from "../../../../data"
 import { useClubes, useCompetencias } from "../../../../hooks";
+import { ambos, requerido, requeridoBool } from "../../../../helpers";
 
 
 
 
-export const FormularioInscripcionXClub = ({ formik, compe, setCompe, patin, setPatin }:any) => {
+export const FormularioInscripcionXClub = ({ form, compe, setCompe, patin, setPatin }:any) => {
 
 
     const { clubes } = useClubes();
@@ -37,61 +38,34 @@ export const FormularioInscripcionXClub = ({ formik, compe, setCompe, patin, set
 
         <>
             <Grid item xs={12} md={6}>
-                <AutocompleteNombre
-                    size="small"
-                    label="Seleccione Competencia" 
-                    placeholder='Seleccione Competencia' 
-                    fullWidth
-                    name="competencia"
-                    options={competencias}
-                    value={formik.values.competencia}
-                    handleFunction={ (value: any) => buscarCompetencia(value) }
-                />
+                <form.Field name="competencia" validators={ambos(requerido)}>
+                    {(field:any) => <TFAutocompleteNombre field={field} label="Seleccione Competencia" options={competencias} onChange={(value) => value && buscarCompetencia(value)} />}
+                </form.Field>
             </Grid>
 
             <Grid item xs={12} md={6}>
-                <AutocompleteSimple
-                    size="small"
-                    label="Tipo de Patin" 
-                    placeholder='Tipo de Patin' 
-                    fullWidth
-                    name="patin"
-                    options={tipoPatin}
-                    value={formik.values.patin}
-                    handleFunction={ (value: any) => buscarTipoPatin(value) }
-                />
+                <form.Field name="patin" validators={ambos(requerido)}>
+                    {(field:any) => <TFAutocompleteSimple field={field} label="Tipo de Patin" options={tipoPatin} onChange={(value) => value && buscarTipoPatin(value)} />}
+                </form.Field>
             </Grid>
-            
-            {(inscripcionActiva) && 
+
+            {(inscripcionActiva) &&
             <>
                 <Grid item xs={12} md={6}>
-                    <AutocompleteNombre
-                        size="small"
-                        label="Seleccione Club"
-                        placeholder='Seleccione Club'
-                        fullWidth
-                        name="club"
-                        options={clubes}
-                        value={formik.values.club}
-                    />
+                    <form.Field name="club" validators={ambos(requerido)}>
+                        {(field:any) => <TFAutocompleteNombre field={field} label="Seleccione Club" options={clubes} />}
+                    </form.Field>
                 </Grid>
 
                 <Grid item xs={12} md={6}>
-                    <SelectNormal
-                        size="small"
-                        type='text'
-                        label="Club Invitado"
-                        placeholder='Seleccione una opcion'
-                        fullWidth
-                        name="invitado"
-                        options={invitados}
-                        value={formik.values.invitado}
-                    />
+                    <form.Field name="invitado" validators={ambos(requeridoBool)}>
+                        {(field:any) => <TFSelect field={field} label="Club Invitado" options={invitados} />}
+                    </form.Field>
                 </Grid>
             </>
             }
 
-        
+
         </>
 
     )
