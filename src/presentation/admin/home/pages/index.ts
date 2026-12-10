@@ -1,5 +1,3 @@
 
-
-
 export * from './HomeScreen';
-export * from './MiPerfilScreen';
+export * from './MiPerfil';

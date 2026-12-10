@@ -83,9 +83,9 @@ export class AuthService {
 
 
 
-    static updateFirma = async(firma: string):Promise<any> => {
+    static editarPerfil = async(usuario: Partial<Usuario>): Promise<Usuario> => {
         try {
-            const { data } = await authApi.put<any>(`/firma/update`, {firma});
+            const { data } = await authApi.put<any>('/perfil', usuario);
             return data.data;
         } catch (error: any) {
             const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
@@ -94,6 +94,18 @@ export class AuthService {
     }
 
 
+
+    static actualizarFoto = async(img: File): Promise<Usuario> => {
+        try {
+            const formData = new FormData();
+            formData.append('images', img);
+            const { data } = await authApi.put<any>('/foto', formData);
+            return data.data;
+        } catch (error: any) {
+            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            throw new Error(errores);
+        }
+    }
 
 
 }

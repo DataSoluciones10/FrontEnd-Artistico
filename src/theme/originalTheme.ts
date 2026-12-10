@@ -9,9 +9,12 @@ const { VITE_APP_TAMANIO_DRAWER: drawer, VITE_APP_HEADER } = getEnvVariables();
 const drawerWidth = +drawer;
 const header = Number(VITE_APP_HEADER ?? 4);
 
-// Negro estilo Apple: base casi negra + capa elevada (#1C1C1E)
+const primario = '#6D28D9';
+const secundario = '#C026D3';
 const oscuro = '#0B0B0D';
 const oscuroElevado = '#1C1C1E';
+
+
 
 declare module '@mui/material/styles' {
     interface Palette {
@@ -29,10 +32,10 @@ declare module '@mui/material/styles' {
 export const originalTheme = createTheme({
     palette: {
         primary: {
-            main: '#6D28D9',
+            main: primario,
         },
         secondary: {
-            main: '#C39BD3',
+            main: secundario,
         },
         error: {
             main: red.A400
@@ -118,7 +121,7 @@ export const originalTheme = createTheme({
                         backgroundColor: '#CACACA'
                     },
                     '&:last-child th': {
-                        backgroundColor: '#C39bd3',
+                        backgroundColor: secundario,
                         fontSize: '15px',
                         fontWeight: 'bold',
                         color: '#fff',

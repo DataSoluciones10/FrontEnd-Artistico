@@ -19,6 +19,7 @@ export const useTema = () => {
         palpha: alpha(p, 0.12),
         pBg: alpha(p, 0.05),
         secondary: s,
+        sClaro: lighten(s, 0.3),
         salpha: alpha(s, 0.12),
         sBg: alpha(s, 0.05),
 

@@ -6,7 +6,7 @@ import { NavBarScreen, SlideShowMenu } from "../../shared";
 import { useSidebarStore } from "../../../store";
 
 // Rutas de Dashboard
-import { HomeScreen, MiPerfilScreen } from "../home/pages";
+import { HomeScreen, MiPerfil } from "../home/pages";
 // Rutas de Usuarios
 import { CrearDeportistas, CrearProfesores, DeportistasXProfesor, EditarDeportista, EditarProfesor, MisDeportistas, MisProfesores } from "../users/pages";
 import { CrearUsuarios, EditarDeportistaAdmin, EditarUsuario, ListadoTodoDeportistas, ListadoUsuarios } from "../users/admin";
@@ -53,7 +53,7 @@ export const AdminRoutes = () => {
               <Routes>
                   {/* Rutas de Inicio */}
                   <Route path="/" element={ <HomeScreen /> } />
-                  <Route path="myperfil" element={ <MiPerfilScreen /> } />
+                  <Route path="myperfil" element={ <MiPerfil /> } />
                   {/* Rutas de Usuarios */}
                   <Route path="/user/all" element={ <ListadoUsuarios /> } />
                   <Route path="/user/create" element={ <CrearUsuarios /> } />

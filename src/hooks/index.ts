@@ -15,7 +15,6 @@ export * from './cache/usuarios/useAdministradores';
 export * from './hooks/useAcordionHook';
 export * from './hooks/useInscripcionTemporada';
 export * from './hooks/useTemporadasHook';
-export * from './hooks/usePerfilUsuario';
 
 export * from './store/useClubes';
 export * from './store/useCompetencias';
@@ -23,7 +22,6 @@ export * from './store/useComponeteTemporadas';
 export * from './store/usePruebas';
 export * from './store/useSistema';
 export * from './store/useUsuarios';
-
 export * from './ui/useImagenes';
 export * from './ui/useSettingData';
 export * from './ui/useTema';

@@ -1,42 +1,45 @@
-
 import { useState } from 'react';
 import { useForm } from '@tanstack/react-form';
-
-import { Button, Grid } from '@mui/material';
-import LoadingButton from '@mui/lab/LoadingButton';
-import { TFFormCambioPassword } from '../../../components';
-import { iconos } from '../../../../data';
-import { usePerfilUsuario } from '../../../../hooks';
+import { Grid } from '@mui/material';
+import Swal from 'sweetalert2';
+import { BotonesAndCargando, TFFormCambioPassword } from '../../../components';
+import { AuthService } from '../../../../services';
 import { ambos, igualQueCampo, minLongitud, requerido, todas } from '../../../../helpers';
-
 
 
 export const CambiarPassword = () => {
 
-
     const [cargando, setCargando] = useState(false);
-    const { handleChangePassword } = usePerfilUsuario();
-
+    const minimo6 = ambos(todas(requerido, minLongitud(6, 'Mínimo 6 letras')));
 
     const form = useForm({
         defaultValues: { anterior: '', password: '', confirmarPassword: '' },
-        onSubmit: async({ value }) => {
+        onSubmit: async ({ value }) => {
+            const { isConfirmed } = await Swal.fire({
+                title: 'Cambiar Contraseña',
+                text: '¿Está seguro de cambiar tu contraseña?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Sí',
+            });
+            if (!isConfirmed) return;
             setCargando(true);
-            const resp = await handleChangePassword({ anterior: value.anterior, password: value.password });
-            setCargando(false);
-
-            if(resp) form.reset();
+            try {
+                const { msg } = await AuthService.actualizarPassword({ anterior: value.anterior, password: value.password });
+                Swal.fire('Exitoso', msg, 'success');
+                form.reset();
+            } catch (error: any) {
+                Swal.fire('Error', error.message, 'error');
+            } finally {
+                setCargando(false);
+            }
         },
     });
 
-
-    const minimo6 = ambos(todas(requerido, minLongitud(6, 'Mínimo 6 letras')));
-
-
     return (
-
         <form onSubmit={(e) => { e.preventDefault(); form.handleSubmit(); }}>
-            <Grid container spacing={2} >
+            <Grid container spacing={2}>
+
                 <Grid item xs={12}>
                     <form.Field name="anterior" validators={minimo6}>
                         {(field) => <TFFormCambioPassword field={field} label="Contraseña Anterior" placeholder="Contraseña Anterior" />}
@@ -45,7 +48,7 @@ export const CambiarPassword = () => {
 
                 <Grid item xs={12}>
                     <form.Field name="password" validators={minimo6}>
-                        {(field) => <TFFormCambioPassword field={field} label="Nuevo Contraseña" placeholder="Nuevo Contraseña" />}
+                        {(field) => <TFFormCambioPassword field={field} label="Nueva Contraseña" placeholder="Nueva Contraseña" />}
                     </form.Field>
                 </Grid>
 
@@ -54,25 +57,16 @@ export const CambiarPassword = () => {
                         {(field) => <TFFormCambioPassword field={field} label="Confirmar Contraseña" placeholder="Confirmar Contraseña" />}
                     </form.Field>
                 </Grid>
+
             </Grid>
 
-
-            <Grid container sx={{mt:3, mb:5, display:'flex', justifyContent:'center' }}>
-                <Grid item xs={12} sm={6}>
-                    {(!cargando)
-                    ?   <Button type="submit" fullWidth variant="contained" sx={{color:'white'}} startIcon={ iconos['save']}>
-                            Cambiar Password
-                        </Button>
-                    :   <LoadingButton loading fullWidth loadingPosition="start"
-                            startIcon={iconos['save']} variant="contained"
-                        >
-                            Loading...
-                        </LoadingButton>
-                    }
+            <Grid container sx={{ mt: 2 }}>
+                <Grid item xs={12}>
+                    <BotonesAndCargando cargando={cargando} titulo="Cambiar Contraseña" titulo2="Guardando..."
+                        icon1="save" icon2="save" color="error" handleSubmit={form.handleSubmit}
+                    />
                 </Grid>
             </Grid>
-
         </form>
-
-    )
-}
+    );
+};

@@ -22,7 +22,8 @@ interface AuthState {
     startLogout: () => void,
     startTerminosCondiciones: () => void,
     startActualizarEstado: (usuario:any) => Boolean;
-    startUpdateFirma: (firma:string) => Promise<boolean>;
+    startActualizarFoto: (img: File) => Promise<boolean>;
+    startEditarPerfil: (usuario: Partial<Usuario>) => Promise<boolean>;
 }
 
 
@@ -95,11 +96,11 @@ const storeApi: StateCreator<AuthState> = (set, get) => ({
 
 
 
-    startUpdateFirma: async(firma:string) => {
+    startActualizarFoto: async(img: File) => {
         try {
-            const data = await AuthService.updateFirma(firma);
+            const data = await AuthService.actualizarFoto(img);
             set({ usuario: data });
-            Swal.fire('Exitoso', 'Firma actualizada', 'success');
+            Swal.fire('Exitoso', 'Foto actualizada', 'success');
             return true;
         } catch (error:any) {
             Swal.fire('Error', error.message, 'error');
@@ -108,6 +109,18 @@ const storeApi: StateCreator<AuthState> = (set, get) => ({
     },
 
 
+
+    startEditarPerfil: async(usuario: Partial<Usuario>) => {
+        try {
+            const data = await AuthService.editarPerfil(usuario);
+            set({ usuario: data });
+            Swal.fire('Exitoso', 'Perfil editado', 'success');
+            return true;
+        } catch (error:any) {
+            Swal.fire('Error', error.message, 'error');
+            return false;
+        }
+    },
 
 
 

@@ -26,3 +26,6 @@ export * from './forms';
 
 export * from './images/RecordsTexto';
 export * from './botones';
+
+export * from './tarjetas';
+export * from './images/ImagenRecortarRotar';

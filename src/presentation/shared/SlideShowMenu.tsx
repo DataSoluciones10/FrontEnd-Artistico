@@ -7,6 +7,7 @@ import { useAuthStore, useSidebarStore } from '../../store';
 import { getEnvVariables } from '../../helpers';
 import { BotonSidebar } from '../components';
 import { useTema } from '../../hooks';
+import { scrollThinDarkSx } from '../../theme';
 
 const { VITE_APP_API_URL: url } = getEnvVariables();
 
@@ -18,15 +19,6 @@ const TXT_ACTIVO = '#FFFFFF';
 const TXT_TENUE = 'rgba(235,235,245,0.3)';
 const HOVER = 'rgba(255,255,255,0.05)';
 const TRANSICION = 'all 200ms ease';
-
-const scrollFinoOscuro = {
-    scrollbarWidth: 'thin',
-    scrollbarColor: 'rgba(255,255,255,0.15) transparent',
-    '&::-webkit-scrollbar': { width: 5 },
-    '&::-webkit-scrollbar-track': { background: 'transparent' },
-    '&::-webkit-scrollbar-thumb': { backgroundColor: 'rgba(255,255,255,0.15)', borderRadius: 10 },
-    '&::-webkit-scrollbar-thumb:hover': { backgroundColor: 'rgba(255,255,255,0.3)' },
-} as const;
 
 
 interface SubMenuItem { subtitle: string; ruta: string; icon?: string }
@@ -41,7 +33,7 @@ interface MenuItem {
 
 export const SlideShowMenu = () => {
 
-    const { primary, pClaro, secondary, error } = useTema();
+    const { primary, pClaro, sClaro, error } = useTema();
     const navigate = useNavigate();
     const { pathname } = useLocation();
     const matches = useMediaQuery('(max-width: 600px)');
@@ -115,7 +107,7 @@ export const SlideShowMenu = () => {
 
 
             {/* ─── NAVEGACIÓN ────────────────────────────────────────────── */}
-            <List sx={{ ...scrollFinoOscuro, px: 1.25, pt: 1.3, pb: 0, flex: 1, overflowY: 'auto', overflowX: 'hidden', display: 'flex', flexDirection: 'column' }}>
+            <List sx={{ ...scrollThinDarkSx, px: 1.25, pt: 1.3, pb: 0, flex: 1, overflowY: 'auto', overflowX: 'hidden', display: 'flex', flexDirection: 'column' }}>
                 {menuData?.map((item) => {
                     const activo = esItemActivo(item);
                     const abierto = grupoAbierto === item.text;
@@ -168,21 +160,21 @@ export const SlideShowMenu = () => {
                                         return (
                                         <ListItemButton key={submenu.subtitle} onClick={() => handleSubMenu(submenu.ruta)}
                                             sx={{ position: 'relative', py: 0.65, px: 1.5, mb: 0.25, borderRadius: 2, transition: TRANSICION,
-                                                backgroundColor: subActivo ? alpha(secondary, 0.14) : 'transparent',
-                                                '&:hover': { backgroundColor: subActivo ? alpha(secondary, 0.18) : HOVER },
+                                                backgroundColor: subActivo ? alpha(sClaro, 0.14) : 'transparent',
+                                                '&:hover': { backgroundColor: subActivo ? alpha(sClaro, 0.18) : HOVER },
                                                 // punto sobre el riel que marca el submenú activo
                                                 '&::before': { content: '""', position: 'absolute', left: -9.5, top: '50%',
                                                     width: 6, height: 6, borderRadius: '50%',
                                                     transform: `translateY(-50%) scale(${subActivo ? 1 : 0})`,
-                                                    backgroundColor: secondary, transition: TRANSICION,
-                                                    boxShadow: `0 0 0 3px ${alpha(secondary, 0.18)}`,
+                                                    backgroundColor: sClaro, transition: TRANSICION,
+                                                    boxShadow: `0 0 0 3px ${alpha(sClaro, 0.18)}`,
                                                 },
                                             }}
                                         >
                                             <ListItemText disableTypography primary={
                                                 <Typography sx={{ fontSize: 12.8, transition: TRANSICION,
                                                     fontWeight: subActivo ? 600 : 400,
-                                                    color: subActivo ? secondary : TXT_INACTIVO,
+                                                    color: subActivo ? sClaro : TXT_INACTIVO,
                                                 }}>
                                                     {submenu.subtitle}
                                                 </Typography>
