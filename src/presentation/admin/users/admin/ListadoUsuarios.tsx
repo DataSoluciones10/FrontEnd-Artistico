@@ -17,7 +17,6 @@ export const ListadoUsuarios = () => {
     const { adminQuery, chagePage, page, termino, chageTermino } = useAdministradores();
 
 
-
     return (
 
         <DisenioPaginas titulo="Listado de Usuarios" url="user/create" add={true}>
