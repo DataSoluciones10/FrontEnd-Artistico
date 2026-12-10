@@ -3,6 +3,7 @@
 import { deportistasApi } from "../../apis";
 import { Deportista, DeportistaResp, FormDeportista } from "../../interfaces";
 import { useDeportistaStore } from "../../store";
+import { mensajesError } from '../../config/mensajesError';
 
 
 
@@ -24,7 +25,7 @@ export class DeportistasService {
             useDeportistaStore.getState().startTotalDeportistas(data.total);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -43,7 +44,7 @@ export class DeportistasService {
             useDeportistaStore.getState().startTotalDeportistas(data.total);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -60,7 +61,7 @@ export class DeportistasService {
             useDeportistaStore.getState().startTotalDeportistas(data.total);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -72,7 +73,7 @@ export class DeportistasService {
             const { data } = await deportistasApi.get<DeportistaResp>(`/xid/${id}`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -94,7 +95,7 @@ export class DeportistasService {
             const { data } = await deportistasApi.post<DeportistaResp>('/', formData);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -107,7 +108,7 @@ export class DeportistasService {
             const { data } = await deportistasApi.post<any>('/excel', formData);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -129,7 +130,7 @@ export class DeportistasService {
             const { data } = await deportistasApi.put<DeportistaResp>(`/${deportista.id}`, formData);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -142,7 +143,7 @@ export class DeportistasService {
             const { data } = await deportistasApi.post<any>('/profesor/simultaneo', datos);
             return data.msg;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }

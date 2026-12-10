@@ -1,6 +1,7 @@
 
 
 import { pruebasApi } from '../../apis';
+import { mensajesError } from '../../config/mensajesError';
 
 
 
@@ -18,7 +19,7 @@ export class PruebasService {
             const { data } = await pruebasApi.get<any>(`/xid/${id}`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -30,7 +31,7 @@ export class PruebasService {
             const { data } = await pruebasApi.get<any>(`/filtros/${id}?rama=${rama}&categoria=${categoria}&prueba=${prueba}&tipoReporte=${tipoReporte}`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -43,7 +44,7 @@ export class PruebasService {
             const { data } = await pruebasApi.get(`/xarbitro`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -56,7 +57,7 @@ export class PruebasService {
             const { data } = await pruebasApi.post(`/categoria/entidad`, datos);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -70,7 +71,7 @@ export class PruebasService {
             const { data } = await pruebasApi.post<any>('/', pruebas);
             return data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -83,7 +84,7 @@ export class PruebasService {
             const { data } = await pruebasApi.put<any>(`/${prueba.id}`, prueba);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -97,7 +98,7 @@ export class PruebasService {
             const { data } = await pruebasApi.delete<any>(`/${id}`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -118,7 +119,7 @@ export class PruebasService {
             const { data } = await pruebasApi.get<any>(`/general`, { params });
             return data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }

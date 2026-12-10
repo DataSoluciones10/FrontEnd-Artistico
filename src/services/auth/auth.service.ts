@@ -2,6 +2,7 @@ import { authApi } from "../../apis";
 import { Usuario } from "../../interfaces";
 
 import Swal from "sweetalert2";
+import { mensajesError } from '../../config/mensajesError';
 
 
 
@@ -24,7 +25,7 @@ export class AuthService {
             const { data } = await authApi.put<any>('/update/password', valor);
             return data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -37,7 +38,7 @@ export class AuthService {
             const { data } = await authApi.post<LoginResponse>('/login', {correo, password});
             return data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -50,7 +51,7 @@ export class AuthService {
             const { data } = await authApi.get<LoginResponse>('/renew');
             return data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -62,7 +63,7 @@ export class AuthService {
             const { data } = await authApi.put<any>(`/reset/password/${id}`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             Swal.fire('Error', errores, 'error');
             throw new Error(errores);
         }
@@ -76,7 +77,7 @@ export class AuthService {
             const { data } = await authApi.post<any>('/terminos');
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -88,7 +89,7 @@ export class AuthService {
             const { data } = await authApi.put<any>('/perfil', usuario);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -102,7 +103,7 @@ export class AuthService {
             const { data } = await authApi.put<any>('/foto', formData);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }

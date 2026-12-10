@@ -1,6 +1,7 @@
 
 
 import { historialNumeroApi } from '../../apis';
+import { mensajesError } from '../../config/mensajesError';
 
 
 
@@ -17,7 +18,7 @@ export class HistorialNumeroService {
             const { data } = await historialNumeroApi.get<any>(`/xid/${id}`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -30,7 +31,7 @@ export class HistorialNumeroService {
             const { data } = await historialNumeroApi.post<any>('/', numeracion);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -43,7 +44,7 @@ export class HistorialNumeroService {
             const { data } = await historialNumeroApi.put<any>('/cambiarnumero', numero);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }

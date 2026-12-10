@@ -2,6 +2,7 @@
 
 import { ciudadesApi } from '../../apis';
 import { Ciudad, CiudadesResp, Region, RegionesResp } from '../../interfaces';
+import { mensajesError } from '../../config/mensajesError';
 
 
 
@@ -19,7 +20,7 @@ export class CiudadesService {
             const { data } = await ciudadesApi.get<CiudadesResp>(`/region?region=${region}`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -30,7 +31,7 @@ export class CiudadesService {
             const { data } = await ciudadesApi.get<RegionesResp>(`/regiones`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }

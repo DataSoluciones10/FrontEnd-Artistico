@@ -1,5 +1,6 @@
 
 import { faltasApi } from '../../apis';
+import { mensajesError } from '../../config/mensajesError';
 
 
 
@@ -16,7 +17,7 @@ export class FaltasService {
             const { data } = await faltasApi.get<any>(`/${id}`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -29,7 +30,7 @@ export class FaltasService {
             const { data } = await faltasApi.get<any>('/');
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -42,7 +43,7 @@ export class FaltasService {
             const { data } = await faltasApi.post<any>('/', falta);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -56,7 +57,7 @@ export class FaltasService {
             const { data } = await faltasApi.put<any>(`/${falta.id}`, falta);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }

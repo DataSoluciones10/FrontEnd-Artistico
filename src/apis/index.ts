@@ -1,21 +1,28 @@
 
-export * from './auth/authApi';
-export * from './competencia/abonosEntidadApi';
-export * from './competencia/categoriaTemporadaApi';
-export * from './competencia/clasificatoriaApi';
-export * from './competencia/competenciaApi';
-export * from './competencia/generarBateriasApi';
-export * from './competencia/historialNumeroApi';
-export * from './competencia/inscripcionApi';
-export * from './competencia/inscripcionClubApi';
-export * from './competencia/pruebasApi';
-export * from './competencia/temporadaApi';
-export * from './sistema/categoriaPatinApi';
-export * from './sistema/ciudadesApi';
-export * from './sistema/faltasApi';
-export * from './sistema/rolesApi';
-export * from './usuarios/clubesApi';
-export * from './usuarios/deportistasApi';
-export * from './usuarios/usuariosApi';
-export * from './utilities/descargasApi';
 
+import { apiClientServer } from './apiClientServer';
+
+
+// USUARIOS API
+export const authApi = apiClientServer("auth");
+export const usuariosApi = apiClientServer("usuarios");
+export const deportistasApi = apiClientServer("deportistas");
+export const clubesApi = apiClientServer("clubes");
+// UTILIDADES APIS
+export const descargasApi = apiClientServer("descargas");
+// SISTEMA APIS
+export const rolesApi = apiClientServer("roles");
+export const ciudadesApi = apiClientServer("ciudades");
+export const categoriaPatinApi = apiClientServer("catpatin");
+export const faltasApi = apiClientServer("faltas");
+// SISTEMA COMPETENCIAS
+export const abonosEntidadApi = apiClientServer("abonoentidad");
+export const clasificatoriaApi = apiClientServer("clasificatoria");
+export const competenciaApi = apiClientServer("competencia");
+export const generarBateriasApi = apiClientServer("generarbateria");
+export const inscripcionApi = apiClientServer("inscripcion");
+export const inscripcionClubApi = apiClientServer("inscriclub");
+export const pruebasApi = apiClientServer("pruebas");
+export const temporadaApi = apiClientServer("temporada");
+export const categoriaTemporadaApi = apiClientServer("cattemporada");
+export const historialNumeroApi = apiClientServer("historialnumero");

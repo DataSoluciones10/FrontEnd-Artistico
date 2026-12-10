@@ -5,6 +5,7 @@ import { Usuario, UsuarioResp, UsuariosResp } from "../../interfaces";
 import { useUsuariosStore } from "../../store";
 
 import Swal from "sweetalert2";
+import { mensajesError } from '../../config/mensajesError';
 
 
 
@@ -22,7 +23,7 @@ export class UsuariosService {
             useUsuariosStore.getState().startTotalUsuarios(data.total!);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -34,7 +35,7 @@ export class UsuariosService {
             const { data } = await usuariosApi.get<any>(`/tipo/${tipo}`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -55,7 +56,7 @@ export class UsuariosService {
             const { data } = await usuariosApi.post<UsuarioResp>('/', formData);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -68,7 +69,7 @@ export class UsuariosService {
             Swal.fire('Usuario Creado', `Su usuario es: ${data.data.correo} y su contraseña temporal es: 1234567Sa`, 'success');
             return true;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             Swal.fire('Error', errores, 'error')
             return false;
         }
@@ -87,7 +88,7 @@ export class UsuariosService {
             const { data } = await usuariosApi.put<UsuarioResp>(`/${user.id}`, formData);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -100,7 +101,7 @@ export class UsuariosService {
             const { data } = await usuariosApi.get<UsuarioResp>(`/${id}`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -112,7 +113,7 @@ export class UsuariosService {
             const { data } = await usuariosApi.put<any>(`/correo/update`, {correo});
             return data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             Swal.fire('Error', errores, 'error')
         }
     }

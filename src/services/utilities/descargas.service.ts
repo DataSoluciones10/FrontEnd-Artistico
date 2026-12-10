@@ -1,5 +1,6 @@
 
 import { descargasApi } from '../../apis';
+import { mensajesError } from '../../config/mensajesError';
 
 
 
@@ -16,7 +17,7 @@ export class DescargasService {
             const { data } = await descargasApi.post<any>(`/reporte/pruebas`, pruebas, {responseType: 'arraybuffer'});
             return data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -29,7 +30,7 @@ export class DescargasService {
             const { data } = await descargasApi.post<any>(`/reporte/entidades`, pruebas, {responseType: 'arraybuffer'});
             return data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -42,7 +43,7 @@ export class DescargasService {
             const { data } = await descargasApi.post<any>(`/reporte/clasificatoria`, pruebas, {responseType: 'arraybuffer'});
             return data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -55,7 +56,7 @@ export class DescargasService {
             const { data } = await descargasApi.post<any>(`/certificado/deportivo`, datos, {responseType: 'arraybuffer'});
             return data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -68,7 +69,7 @@ export class DescargasService {
             const { data } = await descargasApi.post<any>(`/factura/competencia`, pago, {responseType: 'arraybuffer'});
             return data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -82,7 +83,7 @@ export class DescargasService {
             const { data } = await descargasApi.post<any>(`/transformar/excel`, datos);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     } 

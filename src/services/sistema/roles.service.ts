@@ -2,6 +2,7 @@
 
 import { rolesApi } from '../../apis';
 import { Roles, RolesResp } from '../../interfaces';
+import { mensajesError } from '../../config/mensajesError';
 
 
 
@@ -17,7 +18,7 @@ export class RolesService {
             const { data } = await rolesApi.post<RolesResp>('/', rol);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -29,7 +30,7 @@ export class RolesService {
             const { data } = await rolesApi.get<Roles[]>('/');
             return data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -41,7 +42,7 @@ export class RolesService {
             const { data } = await rolesApi.get<RolesResp>(`/${id}`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -52,7 +53,7 @@ export class RolesService {
             const { data } = await rolesApi.put<RolesResp>(`/${rol.id}`, rol);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }

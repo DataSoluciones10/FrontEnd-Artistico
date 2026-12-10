@@ -1,6 +1,7 @@
 
 
 import { temporadaApi } from '../../apis';
+import { mensajesError } from '../../config/mensajesError';
 
 
 
@@ -17,7 +18,7 @@ export class TemporadaService {
             const { data } = await temporadaApi.get(`/xid/${id}`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -30,7 +31,7 @@ export class TemporadaService {
             const { data } = await temporadaApi.post<any>('/confirmar', temporada);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -43,7 +44,7 @@ export class TemporadaService {
             const { data } = await temporadaApi.post<any>('/', temporada);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -56,7 +57,7 @@ export class TemporadaService {
             const { data } = await temporadaApi.put<any>(`/${temporada.id}`, temporada);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -68,7 +69,7 @@ export class TemporadaService {
             const { data } = await temporadaApi.get<any>(`/competencia/${id}`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -80,7 +81,7 @@ export class TemporadaService {
             const { data } = await temporadaApi.post<any>(`/setting`, temporada);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }

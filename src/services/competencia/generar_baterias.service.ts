@@ -1,6 +1,7 @@
 
 import { generarBateriasApi } from '../../apis';
 import Swal from 'sweetalert2';
+import { mensajesError } from '../../config/mensajesError';
 
 
 
@@ -16,7 +17,7 @@ export class GenerarBateriasService {
             const { data } = await generarBateriasApi.post<any>('/', bateria);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             Swal.fire('Error', errores, 'error')
             throw new Error(errores);
         }
@@ -30,7 +31,7 @@ export class GenerarBateriasService {
             const { data } = await generarBateriasApi.post<any>('/arbitro', bateria);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             Swal.fire('Error', errores, 'error')
             // throw new Error(errores);
             return false;

@@ -1,6 +1,7 @@
 
 
 import { inscripcionClubApi } from '../../apis';
+import { mensajesError } from '../../config/mensajesError';
 
 
 
@@ -17,7 +18,7 @@ export class InscripcionClubService {
             const { data } = await inscripcionClubApi.get<any>(`/xid/${id}`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -31,7 +32,7 @@ export class InscripcionClubService {
             const { data } = await inscripcionClubApi.get<any>(`/temporada/${id}`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -42,7 +43,7 @@ export class InscripcionClubService {
             const { data } = await inscripcionClubApi.get<any>('/me');
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -54,7 +55,7 @@ export class InscripcionClubService {
     //         const { data } = await inscripcionClubApi.get<any>(`/club/inscritos/${id}`);
     //         return data.data;
     //     } catch (error: any) {
-    //         const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+    //         const errores = mensajesError(error);
     //         throw new Error(errores);
     //     }
     // }

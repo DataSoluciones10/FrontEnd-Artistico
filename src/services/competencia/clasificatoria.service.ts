@@ -1,6 +1,7 @@
 
 
 import { clasificatoriaApi } from '../../apis';
+import { mensajesError } from '../../config/mensajesError';
 
 
 
@@ -16,7 +17,7 @@ export class ClasificatoriaService {
             const { data } = await clasificatoriaApi.get<any>(`/ronda/${id}`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -28,7 +29,7 @@ export class ClasificatoriaService {
             const { data } = await clasificatoriaApi.post<any>(`/filtros/${valor.id}`, valor);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -41,7 +42,7 @@ export class ClasificatoriaService {
             const { data } = await clasificatoriaApi.get(`/xarbitro`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -54,7 +55,7 @@ export class ClasificatoriaService {
             const { data } = await clasificatoriaApi.post<any>('/', datos);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }

@@ -1,6 +1,7 @@
 
 
 import { usuariosApi } from "../../apis";
+import { mensajesError } from '../../config/mensajesError';
 
 
 
@@ -17,7 +18,7 @@ export class ArbitrosService {
             const { data } = await usuariosApi.get<any>('/arbitros/admin');
             return data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -36,7 +37,7 @@ export class ArbitrosService {
             const { data } = await usuariosApi.post<any>('/arbitro', formData);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -56,7 +57,7 @@ export class ArbitrosService {
             const { data } = await usuariosApi.put<any>(`/arbitro/${user.id}`, formData);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -68,7 +69,7 @@ export class ArbitrosService {
             const { data } = await usuariosApi.post<any>(`/arbitros/array`, arbitros);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }

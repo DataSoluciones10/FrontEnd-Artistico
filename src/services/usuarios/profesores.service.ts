@@ -2,6 +2,7 @@
 
 import { usuariosApi } from "../../apis";
 import { Usuario, UsuarioResp, UsuariosResp } from "../../interfaces";
+import { mensajesError } from '../../config/mensajesError';
 
 
 
@@ -17,7 +18,7 @@ export class ProfesoresService {
             const { data } = await usuariosApi.get<UsuariosResp>('/admin/profesor');
             return data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -29,7 +30,7 @@ export class ProfesoresService {
             const { data } = await usuariosApi.get<UsuariosResp>('/profesor/andadmin');
             return data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -50,7 +51,7 @@ export class ProfesoresService {
             const { data } = await usuariosApi.post<UsuarioResp>('/profesor', formData);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -69,7 +70,7 @@ export class ProfesoresService {
             const { data } = await usuariosApi.put<UsuarioResp>(`/profesor/${user.id}`, formData);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }

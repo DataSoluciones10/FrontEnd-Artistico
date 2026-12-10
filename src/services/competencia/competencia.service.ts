@@ -2,6 +2,7 @@
 
 import { competenciaApi } from '../../apis';
 import { Competencia, CompetenciaResp, CompetenciasResp } from '../../interfaces';
+import { mensajesError } from '../../config/mensajesError';
 
 
 
@@ -23,7 +24,7 @@ export class CompetenciaService {
             const { data } = await competenciaApi.post<CompetenciaResp>('/', formData);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -35,7 +36,7 @@ export class CompetenciaService {
             const { data } = await competenciaApi.get<CompetenciasResp>('/all');
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -46,7 +47,7 @@ export class CompetenciaService {
             const { data } = await competenciaApi.get<CompetenciasResp>('/admin/miss');
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -58,7 +59,7 @@ export class CompetenciaService {
             const { data } = await competenciaApi.get<CompetenciaResp>(`/${id}`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -76,7 +77,7 @@ export class CompetenciaService {
             const { data } = await competenciaApi.put<CompetenciaResp>(`/${competencia.id}`, formData);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -91,7 +92,7 @@ export class CompetenciaService {
             const { data } = await competenciaApi.put<any>(`/pdf/${id}`, formData);
             return data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }

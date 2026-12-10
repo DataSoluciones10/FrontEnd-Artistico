@@ -2,6 +2,7 @@
 
 import { clubesApi } from "../../apis";
 import { Club, ClubResp, ClubesResp } from "../../interfaces";
+import { mensajesError } from '../../config/mensajesError';
 
 
 
@@ -17,7 +18,7 @@ export class ClubService {
             const { data } = await clubesApi.get<ClubesResp>('/');
             return data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -29,7 +30,7 @@ export class ClubService {
             const { data } = await clubesApi.get<ClubResp>(`/id/${id}`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -40,7 +41,7 @@ export class ClubService {
             const { data } = await clubesApi.get<ClubesResp>(`/miclub`);
             return data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -59,7 +60,7 @@ export class ClubService {
             const { data } = await clubesApi.post<ClubResp>('/', formData);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -77,7 +78,7 @@ export class ClubService {
             const { data } = await clubesApi.put<ClubResp>(`/${club.id}`, formData);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -95,7 +96,7 @@ export class ClubService {
             const { data } = await clubesApi.put<ClubResp>(`/documentos/${club.id}`, formData);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }

@@ -1,6 +1,7 @@
 
 
 import { abonosEntidadApi } from '../../apis';
+import { mensajesError } from '../../config/mensajesError';
 
 
 
@@ -22,7 +23,7 @@ export class AbonosEntidadService {
             const { data } = await abonosEntidadApi.post<any>('/', formData);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -34,7 +35,7 @@ export class AbonosEntidadService {
             const { data } = await abonosEntidadApi.get<any>(`/entidad/${id}/${categoria}`);
             return { data: data.data, totales: data.totales };
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -46,7 +47,7 @@ export class AbonosEntidadService {
             const { data } = await abonosEntidadApi.get<any>(`/totales/${id}`);
             return data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -58,7 +59,7 @@ export class AbonosEntidadService {
             const { data } = await abonosEntidadApi.delete<any>(`/${id}`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -69,7 +70,7 @@ export class AbonosEntidadService {
     //         const { data } = await competenciaApi.get<CompetenciasResp>('/admin/all');
     //         return data.data;
     //     } catch (error: any) {
-    //         const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+    //         const errores = mensajesError(error);
     //         throw new Error(errores);
     //     }
     // }
@@ -81,7 +82,7 @@ export class AbonosEntidadService {
     //         const { data } = await competenciaApi.get<CompetenciaResp>(`/${id}`);
     //         return data.data;
     //     } catch (error: any) {
-    //         const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+    //         const errores = mensajesError(error);
     //         throw new Error(errores);
     //     }
     // }

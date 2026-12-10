@@ -1,6 +1,7 @@
 
 import { inscripcionApi } from '../../apis';
 import { useInscripcionStore } from '../../store';
+import { mensajesError } from '../../config/mensajesError';
 
 
 
@@ -16,7 +17,7 @@ export class InscripcionService {
             const { data } = await inscripcionApi.post<any>('/', inscripcion);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -33,7 +34,7 @@ export class InscripcionService {
             useInscripcionStore.getState().startTotalInscripciones(data.total);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -49,7 +50,7 @@ export class InscripcionService {
             useInscripcionStore.getState().startTotalInscripciones(data.total);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -61,7 +62,7 @@ export class InscripcionService {
             const { data } = await inscripcionApi.get<any>(`/categorias/${id}`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -75,7 +76,7 @@ export class InscripcionService {
             const { data } = await inscripcionApi.post<any>('/verificar/inscritos', inscripcion);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -87,7 +88,7 @@ export class InscripcionService {
             const { data } = await inscripcionApi.post<any>('/inscritos/extra', inscripcion);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
@@ -101,7 +102,7 @@ export class InscripcionService {
             const { data } = await inscripcionApi.delete<any>(`/${id}`);
             return data.data;
         } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
+            const errores = mensajesError(error);
             throw new Error(errores);
         }
     }
