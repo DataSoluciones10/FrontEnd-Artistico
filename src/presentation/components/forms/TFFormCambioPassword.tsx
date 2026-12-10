@@ -1,20 +1,24 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { IconButton, InputAdornment, TextField } from '@mui/material';
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import { AnyFieldApi } from '@tanstack/react-form';
+import { iconos } from '../../../data';
+import { originalTheme } from '../../../theme';
 
 interface Props {
     field: AnyFieldApi;
     label?: string;
     placeholder?: string;
     size?: 'small' | 'medium';
+    icono?: keyof typeof iconos;
 }
 
-// Contraseña con botón para mostrar/ocultar.
-export const TFFormCambioPassword = ({ field, label, placeholder, size='small' }: Props) => {
+// Contraseña con botón para mostrar/ocultar e icono opcional al inicio.
+export const TFFormCambioPassword = ({ field, label, placeholder, size='small', icono }: Props) => {
 
     const [showPassword, setShowPassword] = useState(false);
     const hasError = field.state.meta.isTouched && field.state.meta.errors.length > 0;
+    const { error, primary } = originalTheme.palette;
 
     return (
         <TextField
@@ -31,6 +35,13 @@ export const TFFormCambioPassword = ({ field, label, placeholder, size='small' }
             helperText={hasError ? String(field.state.meta.errors[0]) : undefined}
             FormHelperTextProps={{ sx: { mx: 0, mt: 0.3 } }}
             InputProps={{
+                ...(icono && {
+                    startAdornment: (
+                        <InputAdornment position="start">
+                            {React.cloneElement(iconos[icono as string], { style: { color: hasError ? error.main : primary.main } })}
+                        </InputAdornment>
+                    ),
+                }),
                 endAdornment: (
                     <InputAdornment position="end">
                         <IconButton

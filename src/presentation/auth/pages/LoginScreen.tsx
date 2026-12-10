@@ -1,107 +1,139 @@
 
 import { useState } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
-
 import { useForm } from '@tanstack/react-form';
-
-import { Box, Button, Checkbox, CircularProgress, FormControlLabel, Grid, Link, Typography } from '@mui/material';
-import { TFTextFieldIcon } from '../../components';
+import { Box, Checkbox, FormControlLabel, Grid, Link, Typography } from '@mui/material';
+import { BotonesAndCargando, TFFormCambioPassword, TFTextFieldIcon } from '../../components';
 import { useAuthStore } from '../../../store';
 import { LayoutAuth } from '../../layouts';
-import { iconos } from '../../../data';
 import { ambos, correo, minLongitud, requerido, todas } from '../../../helpers';
-
-
-
 
 
 export const LoginScreen = () => {
 
-
     const loginUser = useAuthStore(state => state.startLoginUser);
     const [cargando, setCargando] = useState(false);
-    
-
-    const handleLogin = async({correo, password}:any) => {
-        setCargando(true);
-        await loginUser(correo, password);
-        setCargando(false);
-    }
-
 
     const form = useForm({
         defaultValues: { correo: '', password: '' },
-        onSubmit: ({ value }) => handleLogin(value),
+        onSubmit: async ({ value }) => {
+            setCargando(true);
+            await loginUser(value.correo, value.password);
+            setCargando(false);
+        },
     });
 
-
-
     return (
-    
-        <LayoutAuth subtitle="Patinaje Artistico">
-            <form onSubmit={(e) => { e.preventDefault(); form.handleSubmit(); }}>
-                <Grid container>
+        <LayoutAuth subtitle="Bienvenido de nuevo">
+            <form onSubmit={(e) => { e.preventDefault(); form.handleSubmit(); }} noValidate>
+                <Grid container rowSpacing={{ xs:1.8, sm:2.5 }}>
 
-                    <Grid item xs={ 12 } sx={{mt:1}}>
+                    <Grid item xs={12}>
                         <form.Field name="correo" validators={ambos(todas(requerido, correo))}>
-                            {(field) => <TFTextFieldIcon field={field} label="Correo Electronico" type="email" placeholder="Correo Electronico" icono="correo" autoComplete="on" />}
+                            {(field) => (
+                                <TFTextFieldIcon
+                                    field={field}
+                                    label="Correo electrónico"
+                                    type="email"
+                                    placeholder="tu@correo.com"
+                                    fullWidth
+                                    icono="correo"
+                                    position="start"
+                                    autoComplete="email"
+                                    size="small"
+                                />
+                            )}
                         </form.Field>
                     </Grid>
 
-                    <Grid item xs={ 12 } sx={{mt:3}}>
-                        <form.Field name="password" validators={ambos(todas(requerido, minLongitud(6, 'Mínimo 6 letras')))}>
-                            {(field) => <TFTextFieldIcon field={field} label="Contraseña" type="password" placeholder="Contraseña" icono="password" />}
+                    <Grid item xs={12}>
+                        <form.Field name="password" validators={ambos(todas(requerido, minLongitud(6, 'Mínimo 6 caracteres')))}>
+                            {(field) => (
+                                <TFFormCambioPassword
+                                    field={field}
+                                    label="Contraseña"
+                                    placeholder="••••••••"
+                                    size="small"
+                                    icono="password"
+                                />
+                            )}
                         </form.Field>
                     </Grid>
 
-                    <Grid container spacing={ 2 } 
-                        sx={{ my:1, display:'flex', justifyContent:'space-between', alignItems:'center' }}
-                    >
-                        <Grid item xs={6}>
-                            <FormControlLabel control={<Checkbox defaultChecked />} 
-                                label="Recordarme" sx={{ color:"black" }} 
+                    {/* Recordarme + Olvidé */}
+                    <Grid item xs={12}>
+                        <Box sx={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            flexWrap: 'wrap',
+                            gap: 1,
+                        }}>
+                            <FormControlLabel
+                                control={
+                                    <Checkbox
+                                        defaultChecked
+                                        size="small"
+                                        sx={{ color:'primary.main', '&.Mui-checked':{color:'primary.main'}, p:0.5 }}
+                                    />
+                                }
+                                label={
+                                    <Typography variant="body2" sx={{ fontWeight: 500, color: 'text.secondary', fontSize: 13 }}>
+                                        Recordarme
+                                    </Typography>
+                                }
                             />
-                        </Grid>
-                        <Grid item xs={6} sx={{textAlign:'end'}}>
-                            <Link component={ RouterLink } underline="hover" color='primary.main' to="/auth/res-password">
-                                <Typography variant='body1' sx={{fontSize:15}}>¿Olvidaste tu Contraseña?</Typography>
-                            </Link>
-                        </Grid>
-                    </Grid>
-                    
-                    <Grid container spacing={ 2 } sx={{ mb: 2, mt: 1 }}>
-                        <Grid item xs={ 12 } sm={ 12 }>
-                            <Button variant='contained' fullWidth type="submit"
-                                sx={{color:"white", py:1.2}} startIcon={iconos['login']}
+                            <Link
+                                component={RouterLink}
+                                to="/auth/res-password"
+                                underline="none"
+                                sx={{
+                                    fontSize: 13,
+                                    fontWeight: 600,
+                                    color: 'primary.main',
+                                    transition: 'color 200ms ease',
+                                    '&:hover': { color: 'secondary.main' },
+                                }}
                             >
-                                <Typography variant='body1'>Login</Typography>
-                            </Button>
-                        </Grid>
+                                ¿Olvidaste tu contraseña?
+                            </Link>
+                        </Box>
                     </Grid>
 
-                    <Grid container sx={{ my:1, display:'flex', justifyContent:'center', alignItems:'center' }}>
-                        <Grid item mr={1} >
-                            <Typography variant='body2' color="text.secondary" >
-                                ¿Eres Nuevo Usuario?  
-                            </Typography>
-                        </Grid>
-                        <Grid item >
-                            <Link component={ RouterLink } underline="hover" color='primary.main' to="/auth/register">
-                                <Typography variant='body1'sx={{mt:-0.3}} >Registrarte aquí</Typography>
-                            </Link>
-                        </Grid>
+                    {/* Botón */}
+                    <Grid item xs={12}>
+                        <BotonesAndCargando
+                            cargando={cargando}
+                            titulo="Iniciar Sesión"
+                            titulo2="Ingresando..."
+                            icon1="login"
+                            icon2="login"
+                            esSubmit
+                            pay={1.3}
+                            radius={12}
+                        />
                     </Grid>
+
+                    {/* Divisor + link registro */}
+                    {/* <Grid item xs={12}>
+                        <Divider sx={{ mb:1.7 }} />
+                        <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 1 }}>
+                            <Typography variant="body2" sx={{ color: 'text.secondary', fontSize: 13 }}>
+                                ¿No tienes cuenta?
+                            </Typography>
+                            <Link
+                                component={RouterLink}
+                                to="/auth/register"
+                                underline="none"
+                                sx={{ fontSize: 13, fontWeight: 600, color: 'primary.main', '&:hover': { color: 'secondary.main' } }}
+                            >
+                                Regístrate aquí
+                            </Link>
+                        </Box>
+                    </Grid> */}
 
                 </Grid>
             </form>
-
-
-            {(cargando) &&
-                <Box sx={{ display:'flex', justifyContent:'center' }}>
-                    <CircularProgress size={20} />
-                </Box>
-            }
-
         </LayoutAuth>
-    )
-}
+    );
+};

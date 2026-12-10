@@ -24,4 +24,5 @@ export * from './components/TooltipAndIcon';
 export * from './forms';
 
 
-export * from './images/ImagenJoy';
+export * from './images/RecordsTexto';
+export * from './botones';
