@@ -8,7 +8,7 @@ interface LayoutAuthProps {
     subtitle?: string;
 }
 
-const GRADIENT = 'linear-gradient(155deg, #5B2C83 0%, #9B6FB5 55%, #F08080 100%)';
+const GRADIENT = 'linear-gradient(155deg, #3B0A7A 0%, #6D28D9 50%, #A855F7 100%)';
 const DARK = '#1E1B2E';
 
 const features = [

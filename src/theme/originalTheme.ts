@@ -1,7 +1,6 @@
 
 import { InputBase, createTheme } from '@mui/material';
 import { green, red } from '@mui/material/colors';
-
 import { styled, alpha } from '@mui/material/styles';
 import MuiAppBar from '@mui/material/AppBar';
 import { getEnvVariables } from '../helpers';
@@ -17,10 +16,10 @@ const drawerWidth = +drawer;
 export const originalTheme = createTheme({
     palette: {
         primary: {
-            main: '#C39bd3',
+            main: '#6D28D9',
         },
         secondary: {
-            main: '#F08080',
+            main: '#C39BD3',
         },
         error: {
             main: red.A400

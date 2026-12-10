@@ -14,7 +14,7 @@ interface Props {
 }
 
 // Contraseña con botón para mostrar/ocultar e icono opcional al inicio.
-export const TFFormCambioPassword = ({ field, label, placeholder, size='small', icono }: Props) => {
+export const TFFormCambioPassword = ({ field, label, placeholder, size='small', icono='password' }: Props) => {
 
     const [showPassword, setShowPassword] = useState(false);
     const hasError = field.state.meta.isTouched && field.state.meta.errors.length > 0;
