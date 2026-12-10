@@ -96,11 +96,6 @@ export const FormCrearProfesor = ({ funcion, datos, update=false }:any) => {
                     </form.Field>
                 </Grid>
 
-                <Grid item xs={12} sm={6}>
-                    <form.Field name="dias_pagos">
-                        {(field) => <TFTextField field={field} label="Dias Pagos" type="number" placeholder="Dias Pagos" />}
-                    </form.Field>
-                </Grid>
 
                 {(update) &&
                 <Grid item xs={12} sm={6}>

@@ -20,10 +20,8 @@ import { CrearClub, EditarMiClub, MisClubes } from "../clubes/page";
 import { EditarClubes, ListadoDeClubes } from "../clubes/admin";
 // Rutas de Inscripciones
 import { DeportistasInscritos, DetallesCompetenciaVerProfesor, InscripcionClubesXPatin, InscripcionDeportistasXPatin, InscripcionXTemXPatinXClubDepor, InscripcionesSccreen, MisInscripciones, VerDetallesInscripcionClub } from "../incripciones/pages";
-// Rutas de configuracion director club
-import { ConfiguracionClubes, CrearConfiguracionClub, TutorialesJoySports } from "../settings/pages";
-// Rutas de Pago club
-import { DetallesAsistenciaMes, ListadoAsistencias, ListadoFacturasDeportista, ListadoPagosXDeportista, ReporteAsistenciasFiltro, ReportePagosFiltro } from "../opcion_deportistas/pages";
+// Rutas de configuracion
+import { TutorialesJoySports } from "../settings/pages";
 import { GenerarClasificatoriaArbitro } from "../competencia/views";
 import { ListadoCompetencia } from "../competencia/admin";
 
@@ -109,18 +107,7 @@ export const AdminRoutes = () => {
                   <Route path="/inscripcion/:id/:entidad/vertodo" element={ <DetallesCompetenciaVerProfesor /> } />
                   <Route path="/inscripcion/:id/detail" element={ <VerDetallesInscripcionClub /> } />
 
-                  {/* Rutas de Opciones Deportistas */}
-                  <Route path="/factura/listado" element={ <ListadoFacturasDeportista /> } />
-                  <Route path="/factura/reporte" element={ <ReportePagosFiltro /> } />
-                  <Route path="/deportista/:id/mensualidad" element={ <ListadoPagosXDeportista /> } />
-                  <Route path="/asistencia/listado" element={ <ListadoAsistencias /> } />
-                  <Route path="/asistencia/reporte" element={ <ReporteAsistenciasFiltro /> } />
-                  <Route path="/asistencia/:id/detail" element={ <DetallesAsistenciaMes /> } />
-
-                  {/* Rutas de Configuracion Director */}
-                  <Route path="/setting/director" element={ <ConfiguracionClubes /> } />
-                  <Route path="/setting/create" element={ <CrearConfiguracionClub /> } />
-                  <Route path="/setting/create" element={ <CrearConfiguracionClub /> } />
+                  {/* Rutas de Configuracion */}
                   <Route path="/setting/tutoriales" element={ <TutorialesJoySports /> } />
 
 

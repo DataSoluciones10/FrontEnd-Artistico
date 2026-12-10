@@ -54,7 +54,6 @@ export interface Deportista {
     rol:            string;
     club:           [];
     admin:          any;
-    dias_pagos:     any;
     estado:         boolean;
     deportista:     DeportistaClass;
     createdAt:      Date;
@@ -76,7 +75,6 @@ export interface DeportistaClass {
     informacion:     string;
     eps:             string;
     autorizacion:    boolean;
-    mensualidad:     any;
     createdAt:       Date;
     updatedAt:       Date;
     __v:             number;
@@ -100,8 +98,6 @@ export interface FormDeportista {
     profesor:        any;
     club?:           [];
     id?:             string;
-    mensualidad?:    any;
-    dias_pagos?:     any;
     rol?:            any;
     autorizacion?:   boolean;
     createdAt?:      Date;

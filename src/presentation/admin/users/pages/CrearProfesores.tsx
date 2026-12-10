@@ -55,7 +55,7 @@ export const CrearProfesores = () => {
 
 
     const initialValues = { nombre: '', cedula: '', tipo_documento: '', correo: '', 
-        movil: '', departamento: '', ciudad: '', dias_pagos: '',
+        movil: '', departamento: '', ciudad: '',
     }
 
 

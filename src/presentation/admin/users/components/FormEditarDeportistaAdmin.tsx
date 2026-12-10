@@ -4,7 +4,7 @@ import { useForm } from '@tanstack/react-form';
 
 import { Button, Grid } from '@mui/material';
 import { LoadingButton } from '@mui/lab/';
-import { AvatarScreen, TFAutocompleteMultiple, TFAutocompleteRegionCity, TFAutocompleteSimple, TFDateField, TFInputPrecio, TFSelect, TFSelectSencillo, TFTextField, TFTextFieldIcon } from '../../../components';
+import { AvatarScreen, TFAutocompleteMultiple, TFAutocompleteRegionCity, TFAutocompleteSimple, TFDateField, TFSelect, TFSelectSencillo, TFTextField, TFTextFieldIcon } from '../../../components';
 
 import { epsData, iconos, ramaData, tipoDocumento, tipoPatin } from '../../../../data';
 import { useClubes, useImagenes, useSistema } from '../../../../hooks';
@@ -133,17 +133,7 @@ export const FormEditarDeportistaAdmin = ({ funcion, datos, update=false }:any) 
                     </form.Field>
                 </Grid>
 
-                <Grid item xs={12} sm={6}>
-                    <form.Field name="mensualidad">
-                        {(field) => <TFInputPrecio field={field} label="Mensualidad" />}
-                    </form.Field>
-                </Grid>
 
-                <Grid item xs={12} sm={6}>
-                    <form.Field name="dias_pagos">
-                        {(field) => <TFTextField field={field} label="Dias Pagos" type="number" placeholder="Dias Pagos" />}
-                    </form.Field>
-                </Grid>
 
                 {(update) &&
                 <Grid item xs={12} sm={6}>

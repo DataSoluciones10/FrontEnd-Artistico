@@ -1,5 +1,4 @@
 
-
 import { descargasApi } from '../../apis';
 
 
@@ -54,19 +53,6 @@ export class DescargasService {
     static descargarCertificadoDeportivo = async(datos:any):Promise<any> => {
         try {
             const { data } = await descargasApi.post<any>(`/certificado/deportivo`, datos, {responseType: 'arraybuffer'});
-            return data;
-        } catch (error: any) {
-            const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];
-            throw new Error(errores);
-        }
-    }
-
-
-
-    
-    static descargarComprobantePagoFactura = async(id:string):Promise<any> => {
-        try {
-            const { data } = await descargasApi.get<any>(`/factura/deportista/${id}`, {responseType: 'arraybuffer'});
             return data;
         } catch (error: any) {
             const errores = error.response.data['msg'] || error.response.data.errors[0]['msg'];

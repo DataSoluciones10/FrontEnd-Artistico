@@ -41,11 +41,6 @@ export const AccionesDeportistas = React.memo(({ user }:any) => {
                         onClick={ (e:any) => handleEditarInfo(e, 'update') }
                     />
                     <TooltipAndIcon
-                        titulo='Pagos Deportista'
-                        icono='pago'
-                        onClick={ (e:any) => handleEditarInfo(e, 'mensualidad') }
-                    />
-                    <TooltipAndIcon
                         titulo='Certificado Deportivo'
                         icono='pdf'
                         onClick={ (e:any) => handleCertificado(e) }

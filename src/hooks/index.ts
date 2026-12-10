@@ -3,13 +3,8 @@ export * from './cache/competencias/useInscriciones';
 export * from './cache/competencias/usePruebasCache';
 export * from './cache/usuarios/useUsuariosTodos';
 export * from './cache/usuarios/useDeportistas';
-export * from './cache/deportistas/useListadoFactura';
-export * from './cache/deportistas/useFacturaFiltros';
 export * from './cache/competencias/useInscricionesCompetencia';
-export * from './cache/deportistas/useListadoAsistencias';
-export * from './cache/deportistas/useListadoNoAsistencia';
 export * from './cache/usuarios/useDeportistasXProfesor';
-export * from './cache/deportistas/useAsistenciasFiltros';
 export * from './cache/usuarios/useAdministradores';
 
 export * from './hooks/useAcordionHook';

@@ -58,8 +58,8 @@ export const CrearDeportistas = () => {
 
 
     const initialValues = {
-        nombre: '', correo: '', tipo_documento: '', cedula: '', movil: '', club: [], departamento: '', ciudad: '', dias_pagos: '',
-        rama: '', profesor: '', patin: '', fechaNacimiento: '', peso: '', talla: '', eps: '', informacion: '', mensualidad: '',
+        nombre: '', correo: '', tipo_documento: '', cedula: '', movil: '', club: [], departamento: '', ciudad: '',
+        rama: '', profesor: '', patin: '', fechaNacimiento: '', peso: '', talla: '', eps: '', informacion: '',
     }
 
 

@@ -32,9 +32,5 @@ export const tipoReportes = ['DEPORTISTAS', 'CLUBES', 'ESCUELAS', 'ENTIDADES'];
 
 // Tipos de Bancos para Abonos
 export const bancos = ['EFECTIVO', 'BANCOLOMBIA', 'BANCO DE BOGOTA', 'DAVIVIENDA', 'NEQUI', 'DAVIPLATA'];
-// // Meses de Pago
-// export const mesesPago = ['ENERO', 'FEBRERO', 'MARZO', 'ABRIL', 'MAYO', 'JUNIO', 'JULIO', 'AGOSTO', 'SEPTIEMBRE', 'OCTUBRE', 'NOVIEMBRE', 'DICIEMBRE'];
-// Tipos de Pago
-export const tiposPago = ['PAGO', 'SALDO', 'DEUDA'];
 
 

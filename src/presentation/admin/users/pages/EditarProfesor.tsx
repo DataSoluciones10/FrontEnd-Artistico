@@ -85,7 +85,6 @@ export const EditarProfesor = () => {
         movil: usuario.movil || '',
         departamento: usuario.departamento._id || '',
         ciudad: usuario.ciudad._id || '',
-        dias_pagos: usuario.dias_pagos || '',
         estado: usuario.estado || false,
     }
     : {};

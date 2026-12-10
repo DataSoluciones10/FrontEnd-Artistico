@@ -94,8 +94,6 @@ export const EditarDeportista = () => {
         talla: deportista.deportista?.talla || '',
         eps: deportista.deportista?.eps || '',                
         informacion: deportista.deportista?.informacion || '',
-        mensualidad: deportista.deportista?.mensualidad || '',
-        dias_pagos: deportista.dias_pagos || '',
         estado: deportista.estado || false,
     }
     : {};
