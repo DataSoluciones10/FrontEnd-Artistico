@@ -26,6 +26,7 @@ export * from './store/useUsuarios';
 
 export * from './ui/useImagenes';
 export * from './ui/useSettingData';
+export * from './ui/useTema';
 
 
 

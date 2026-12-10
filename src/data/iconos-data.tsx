@@ -1,5 +1,5 @@
 
-import { Settings, ContentPaste, RequestQuoteOutlined, FolderOpenOutlined, ImageOutlined, PeopleAltOutlined, DriveEta, StoreOutlined, Inventory2Outlined, EmojiTransportation, PowerSettingsNew, SaveAs, EditCalendar, SettingsSuggest, AdminPanelSettings, EmojiEvents, Home, PictureAsPdf, Plagiarism, CloudUpload, RollerSkating, Comment, ArrowCircleLeft, AddCircle, FormatListNumbered, Add, ArrowBack, Groups, Paid, Store, RotateLeft, PlayCircleFilled, ExpandMore, SupervisedUserCircle, Delete, ImageSearchRounded, VideoCameraBack, GroupAdd, DoDisturb, CheckCircleOutline, Pin, Stop, Timer, Login, AccountCircle, Menu, ArrowBackIosNew, Notifications, Search, Email, Lock, ContentPasteSearch, AspectRatio, Wc, ManageHistory, Dashboard, Addchart, CalendarMonth, Downloading, Diversity3, Close, ExitToApp, FactCheck, DisabledByDefault, CheckBox, Draw, ManageAccounts, Straight, AccountTree, AccountTreeOutlined, YouTube } from '@mui/icons-material';
+import { Settings, ContentPaste, RequestQuoteOutlined, FolderOpenOutlined, ImageOutlined, PeopleAltOutlined, DriveEta, StoreOutlined, Inventory2Outlined, EmojiTransportation, PowerSettingsNew, SaveAs, EditCalendar, SettingsSuggest, AdminPanelSettings, EmojiEvents, Home, PictureAsPdf, Plagiarism, CloudUpload, RollerSkating, Comment, ArrowCircleLeft, AddCircle, FormatListNumbered, Add, ArrowBack, Groups, Paid, Store, RotateLeft, PlayCircleFilled, ExpandMore, SupervisedUserCircle, Delete, ImageSearchRounded, VideoCameraBack, GroupAdd, DoDisturb, CheckCircleOutline, Pin, Stop, Timer, Login, AccountCircle, Menu, ArrowBackIosNew, Notifications, Search, Email, Lock, ContentPasteSearch, AspectRatio, Wc, ManageHistory, Dashboard, Addchart, CalendarMonth, Downloading, Diversity3, Close, ExitToApp, FactCheck, DisabledByDefault, CheckBox, Draw, ManageAccounts, Straight, AccountTree, AccountTreeOutlined, YouTube, KeyboardArrowRight } from '@mui/icons-material';
 
 
 
@@ -19,6 +19,7 @@ export const iconos: PropsIconos = {
     buscar: <Search />,
     camara: <VideoCameraBack />,
     cerrada:  <DoDisturb />,
+    derecha: <KeyboardArrowRight />,
     club: <Store/>,
     competencia: <EmojiEvents />,
     consultar: <ContentPasteSearch />,

@@ -5,10 +5,22 @@ import { styled, alpha } from '@mui/material/styles';
 import MuiAppBar from '@mui/material/AppBar';
 import { getEnvVariables } from '../helpers';
 import { PropsAppBar } from '../interfaces';
-
 const { VITE_APP_TAMANIO_DRAWER: drawer, VITE_APP_HEADER } = getEnvVariables();
 const drawerWidth = +drawer;
 const header = Number(VITE_APP_HEADER ?? 4);
+
+// Negro estilo Apple: base casi negra + capa elevada (#1C1C1E)
+const oscuro = '#0B0B0D';
+const oscuroElevado = '#1C1C1E';
+
+declare module '@mui/material/styles' {
+    interface Palette {
+        dark: { main: string; light: string; };
+    }
+    interface PaletteOptions {
+        dark?: { main?: string; light?: string; };
+    }
+}
 
 
 
@@ -30,7 +42,11 @@ export const originalTheme = createTheme({
         },
         text: {
             secondary: '#788193',
-        }, 
+        },
+        dark: {
+            main: oscuro,
+            light: oscuroElevado,
+        },
     },
 
 
@@ -64,11 +80,6 @@ export const originalTheme = createTheme({
                     color: 'white',
                 },
 
-                // h6: {
-                //     fontSize: 17,
-                //     fontFamily: 'arial',
-                //     color: '#C4C4C4'
-                // },
                 
                 body2: {
                     fontSize: 15,
@@ -82,7 +93,8 @@ export const originalTheme = createTheme({
                 paper: {
                     width: drawerWidth,
                     boxSizing: 'border-box',
-                    backgroundColor: '#262626',
+                    backgroundColor: oscuro,
+                    backgroundImage: `linear-gradient(180deg, ${oscuroElevado} 0%, ${oscuro} 45%, #000 100%)`,
                 },
             }
         },
