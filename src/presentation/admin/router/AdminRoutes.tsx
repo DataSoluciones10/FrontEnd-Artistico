@@ -1,7 +1,6 @@
 
 import { Navigate, Route, Routes } from "react-router-dom";
-
-import { Box, Toolbar, useMediaQuery, useTheme } from "@mui/material";
+import { Box, useMediaQuery, useTheme } from "@mui/material";
 import { Main } from "../../../theme";
 import { NavBarScreen, SlideShowMenu } from "../../shared";
 import { useSidebarStore } from "../../../store";
@@ -44,12 +43,11 @@ export const AdminRoutes = () => {
 
     return (
       <>
-        <Box sx={{display:'flex'}}>
+        <Box sx={{ display:'flex', height:'100dvh' }}>
           <NavBarScreen />
           <SlideShowMenu />
 
-          <Main open={isSidebarOpen && !isMobile} theme={undefined}>
-            <Toolbar />
+          <Main open={isSidebarOpen && !isMobile}>
             {/* <Box sx={{width:'100%', height:'100%', margin:'0 auto', boxSizing:'border-box', flexGrow:1, overflow: 'auto'}}> */}
 
               <Routes>

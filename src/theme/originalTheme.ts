@@ -6,8 +6,9 @@ import MuiAppBar from '@mui/material/AppBar';
 import { getEnvVariables } from '../helpers';
 import { PropsAppBar } from '../interfaces';
 
-const { VITE_APP_TAMANIO_DRAWER: drawer } = getEnvVariables();
+const { VITE_APP_TAMANIO_DRAWER: drawer, VITE_APP_HEADER } = getEnvVariables();
 const drawerWidth = +drawer;
+const header = Number(VITE_APP_HEADER ?? 4);
 
 
 
@@ -137,21 +138,24 @@ export const originalTheme = createTheme({
 
 export const Main = styled('main', { shouldForwardProp: (prop) => prop !== 'open' })<{
     open?: boolean;
-}>(({ theme, open }) => ({
+    }>(({ theme, open }) => ({
         flexGrow: 1,
-        // padding: theme.spacing(2),
         transition: theme.transitions.create('margin', {
             easing: theme.transitions.easing.sharp,
             duration: theme.transitions.duration.leavingScreen,
-    }),
-    marginLeft: 0,
-    backgroundColor: '#EEEEEE',
-    height:'100vh',
+        }),
+        marginLeft: 0,
+        backgroundColor: '#EEEEEE',
+        marginTop: `${header}rem`,
+        minHeight: `calc(100dvh - ${header}rem)`,
+        height: `calc(100dvh - ${header}rem)`,
+        overflowX: 'hidden',
+        overflowY: 'auto',
     ...(open && {
-        transition: theme.transitions.create('margin', {
+            transition: theme.transitions.create('margin', {
             easing: theme.transitions.easing.easeOut,
             duration: theme.transitions.duration.enteringScreen,
-    }),
+        }),
         marginLeft: `${drawerWidth}px`,
     }),
 }));
@@ -179,12 +183,14 @@ export const AppBar = styled(MuiAppBar, {
     }),
     ...(open && {
         width: `calc(100% - ${drawerWidth}px)`,
+        height: `${header}rem`,
         marginLeft: `${drawerWidth}px`,
         transition: theme.transitions.create(['margin', 'width'], {
         easing: theme.transitions.easing.easeOut,
         duration: theme.transitions.duration.enteringScreen,
         }),
     }),
+    height: `${header}rem`,
 }));
 
 
