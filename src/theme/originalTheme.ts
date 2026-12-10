@@ -17,12 +17,8 @@ const oscuroElevado = '#1C1C1E';
 
 
 declare module '@mui/material/styles' {
-    interface Palette {
-        dark: { main: string; light: string; };
-    }
-    interface PaletteOptions {
-        dark?: { main?: string; light?: string; };
-    }
+    interface Palette { dark: {main:string; light:string;} }
+    interface PaletteOptions { dark?: {main?:string; light?:string;} }
 }
 
 

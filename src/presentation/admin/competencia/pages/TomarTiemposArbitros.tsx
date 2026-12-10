@@ -100,11 +100,11 @@ export const TomarTiemposArbitros = () => {
     return (
         <>
         {(usuario && usuario.asignacion_arbitro)
-        ?   <DisenioConBanner titulo="Toma de Tiempos" categoria={categoriaTem}>
+        ?   <DisenioConBanner categoria={categoriaTem}>
                 {/* Mensaje exitoso de prueba realizadad */}
                 <SnackBarComponent titulo={snackbarTitle} estado="success" isOpen={snackbarOpen} onClose={() => setSnackbarOpen(false)} />
 
-                <Grid>
+                <Grid sx={{ p:3 }}>
                     <form onSubmit={(e) => { e.preventDefault(); form.handleSubmit(); }}>
                         <Grid container spacing={3} sx={{display:'flex', justifyContent:'center', mb:3}}>
                             <Grid item xs={10} sm={8} md={7}>

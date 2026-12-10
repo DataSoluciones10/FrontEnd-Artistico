@@ -1,7 +1,6 @@
 
 import { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { iconos } from '../../../../data/iconos-data';
 
 import { Grid } from "@mui/material";
 import { DisenioDespliegue } from "../../../layouts"
@@ -45,8 +44,8 @@ export const TemporadasDeCompetencia = () => {
 
 
     const menu = [ 
-        { title: 'Crear Temporada', action: handleCrearTemporada, icon: iconos['plus'] },
-        { title: 'Pagina Anterior', action: handleGoRoute, icon: iconos['back'] },
+        { title: 'Crear Temporada', action: handleCrearTemporada, icon: 'plus' },
+        { title: 'Pagina Anterior', action: handleGoRoute, icon: 'back' },
     ];
 
 
@@ -55,8 +54,7 @@ export const TemporadasDeCompetencia = () => {
 
     if(loadingTemporada){
         return (
-            <DisenioDespliegue titulo="Listado Temporadas" subtitulo="Listado de Temporadas" menu={menu} disabled={isAdminRol()}
-                url={'/admin/competencia/miss'}>
+            <DisenioDespliegue titulo="Listado Temporadas" subtitulo="Listado de Temporadas" menu={menu} despliegue={isAdminRol()}>
                 <CargandoMedio titulo="Cargando Temporadas..." />
             </DisenioDespliegue>
         )
@@ -67,8 +65,7 @@ export const TemporadasDeCompetencia = () => {
 
     return (
         
-        <DisenioDespliegue titulo="Listado Temporadas" subtitulo="Listado de Temporadas" menu={menu} disabled={isAdminRol()}
-            url={'/admin/competencia/miss'}>
+        <DisenioDespliegue titulo="Listado Temporadas" subtitulo="Listado de Temporadas" menu={menu} despliegue={isAdminRol()}>
             {(temporadas.length > 0)
             ?   <Grid container spacing={2}>
                     {temporadas.map( (t: any) => (

@@ -3,7 +3,6 @@ export * from './components/AcordionConfiguracion';
 export * from './components/AcordionScreen';
 export * from './components/AlertaConImagen';
 export * from './components/AlertaInformativa';
-export * from './components/AlertaInformativaSinCentrar';
 export * from './components/AvatarScreen';
 export * from './components/BackdropScreen';
 export * from './components/BuscadorGlobal';

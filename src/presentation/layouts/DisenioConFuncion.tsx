@@ -1,57 +1,76 @@
 
-import { Box, Button, Grid, Typography } from "@mui/material"
-import { iconos } from "../../data"
+import React from "react";
+import { Box, Typography, useMediaQuery } from "@mui/material";
+import type { SxProps, Theme } from "@mui/material";
+import { iconos } from "../../data/iconos-data";
+import { useTema } from "../../hooks";
+import { BotonAccion, LineaSeparadora } from "../components";
+import { layoutStyles } from "./layoutStyles";
 
 
 
+interface Props {
+    children: React.ReactNode;
+    titulo?: string;
+    subtitulo?: string | null;
+    handleFuncion?: (() => void) | null;
+    disabled?: boolean;
+    top?: number;
+    scrollY?: boolean;
+}
 
 
+const styles: Record<string, SxProps<Theme>> = {
+    content: {
+        ...layoutStyles.content as object,
+        alignItems: "center",
+        width: "100%",
+    },
+};
 
-export const DisenioConFuncion = ({ children, titulo ='', subtitulo=null, handleFuncion=null }:any) => {
 
+export const DisenioConFuncion = ({ children, titulo="", subtitulo=null, handleFuncion=null, disabled=false, top=0, scrollY=false }: Props) => {
 
+    const { theme } = useTema();
+    const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+    const iconSize = isMobile ? 18 : 20;
 
-
-    
     return (
 
-        <Grid sx={{height:'calc(100% - 67px)', width:'100%', background:'white', p:4, mt:0.5}}>
+        <Box sx={{ ...layoutStyles.root as object, mt: top, ...(scrollY ? { overflowY: "auto" } : {}) }}>
+            {/* ── Fila título + acción ── */}
+            <Box sx={layoutStyles.headerRow}>
+                <Typography sx={layoutStyles.title}>{titulo}</Typography>
 
-            <Grid item xs={ 12 } sx={{ display:'flex', alignItems:'center', mb:2}}>
-                <Typography variant='h4'>{ titulo }</Typography>
+                <Box sx={{ flex: 1 }} />
 
-                <Box flex={ 1 } />
+                {handleFuncion && (
+                    <BotonAccion
+                        tooltip="Agregar nuevo"
+                        icon={React.cloneElement(iconos["plus"], { sx: { fontSize: iconSize } })}
+                        onClick={handleFuncion}
+                        disabled={disabled}
+                    />
+                )}
+            </Box>
 
-                <Button variant="contained" onClick={ handleFuncion }
-                    sx={{ color: '#fff', ':hover': { opacity: 0.5 }, py:1 }}>
-                    { iconos['plus'] }
-                </Button>
-            </Grid>
+            {/* ── Subtítulo (opcional) ── */}
+            {subtitulo && (
+                <Box sx={layoutStyles.subtitleRow}>
+                    {React.cloneElement(iconos["setting2"], { sx: { color: theme.palette.text.secondary, fontSize: isMobile ? 14 : 15 } })}
+                    <Box sx={layoutStyles.subtitleDot} />
+                    <Typography sx={layoutStyles.subtitleText}>{subtitulo}</Typography>
+                </Box>
+            )}
 
+            {/* ── Separador ── */}
+            <LineaSeparadora top={1.25} bottom={1.5} />
 
-            {(subtitulo) &&
-                <Grid container sx={{mb:2}}>
-                    <Grid item xs={ 12 } sx={{display:'flex', alignItems:'center', color:'#8B8B8B'}}>
-                        { iconos['settings'] }
-                        <Typography variant='h5' ml={0.5}>{ subtitulo }</Typography>
-                    </Grid>
+            {/* ── Contenido ── */}
+            <Box sx={styles.content}>
+                {children}
+            </Box>
 
-                    <Grid item xs={12}>
-                        <Box sx={{ mb:4, mt:1, height:"1.3px", background:"#8B8B8B", width:"100%" }} />
-                    </Grid>
-                </Grid>
-            }
-
-
-            <Grid item xs={12}>
-
-                { children }
-
-            </Grid>
-
-        </Grid>
-
-    )
-
-
-}
+        </Box>
+    );
+};

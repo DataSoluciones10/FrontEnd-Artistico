@@ -3,8 +3,7 @@ import { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { Box } from "@mui/material";
-import { AlertaInformativaSinCentrar, CargandoMedio, ModalFormulario } from "../../../components";
-import { iconos } from "../../../../data";
+import { AlertaInformativa, CargandoMedio, ModalFormulario } from "../../../components";
 import { DisenioDespliegue } from "../../../layouts";
 import { useComponeteTemporadas, useImagenes } from "../../../../hooks";
 import { FormCrearAbonoEntidad, TablaAbonosXEntidad, TablaTotalesAbonos } from "../components";
@@ -46,8 +45,8 @@ export const AbonosXTemporadaXClub = () => {
 
 
     const menu = [ 
-        { title: 'Crear Abono', action: handleCrearTemporada, icon: iconos['plus'] },
-        { title: 'Pagina Anterior', action: handleGoRoute, icon: iconos['back'] },
+        { title: 'Crear Abono', action: handleCrearTemporada, icon: 'plus' },
+        { title: 'Pagina Anterior', action: handleGoRoute, icon: 'back' },
     ];
 
 
@@ -71,7 +70,7 @@ export const AbonosXTemporadaXClub = () => {
 
             {(abonosEntidades.length > 0) 
             ?   <TablaAbonosXEntidad />
-            :   <AlertaInformativaSinCentrar titulo="No hay abonos de la entidad por el momento..."/>
+            :   <AlertaInformativa titulo="No hay abonos de la entidad por el momento..."/>
             }
             <Box sx={{height:50}} />
 

@@ -1,69 +1,84 @@
 
+import React from "react";
 import { useNavigate } from "react-router-dom";
-import { Box, Button, Grid, Typography } from "@mui/material"
-import { iconos } from '../../data/iconos-data';
-import { LineaSeparadora } from "../components";
+import { Box, Typography, useMediaQuery } from "@mui/material";
+import type { SxProps, Theme } from "@mui/material";
+import { iconos } from "../../data/iconos-data";
+import { useTema } from "../../hooks";
+import { BotonAccion, LineaSeparadora } from "../components";
+import { layoutStyles } from "./layoutStyles";
 
 
 
+interface Props {
+    children: React.ReactNode;
+    titulo: string;
+    subtitulo?: string | null;
+    add?: boolean;
+    url: string | number;
+    disabled?: boolean;
+}
 
 
+const styles: Record<string, SxProps<Theme>> = {
+    content: {
+        ...layoutStyles.content as object,
+        alignItems: "center",
+        width: "100%",
+    },
+};
 
-export const DisenioPaginas = ({ children, titulo, subtitulo=null, add=true, url, disabled=false }: any) => {
 
+export const DisenioPaginas = ({ children, titulo, subtitulo=null, add=true, url, disabled=false }: Props) => {
 
     const navigate = useNavigate();
-
-
+    const { theme } = useTema();
+    const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
     const handleGoRoute = () => {
-        if(!isNaN(url)) {
-            navigate(url * -1)
-        }else {
-            navigate(`/admin/${url}`)
+        if (typeof url === "number") {
+            navigate(url * -1);
+        } else {
+            navigate(`/admin/${url}`);
         }
-    }
+    };
 
-
+    const iconSize = isMobile ? 18 : 20;
 
     return (
+        <Box sx={layoutStyles.root}>
 
+            {/* ── Fila título + acción ── */}
+            <Box sx={layoutStyles.headerRow}>
+                <Typography sx={layoutStyles.title}>{titulo}</Typography>
 
-        <Grid sx={{height:'calc(100% - 67px)', width:'100%', background:'white', p:4, mt:0.5}}>
-            <Grid item xs={ 12 } sx={{ display:'flex', alignItems:'center', mb:2, height:'5%'}}>
-                <Typography variant='h4'>{ titulo }</Typography>
+                <Box sx={{ flex: 1 }} />
 
-                <Box flex={1} />
-                {
-                (add)
-                ?   <Button variant="contained" color='secondary' disabled={disabled}
-                        sx={{ color: '#fff', ':hover': { opacity: 0.5 }, py:1 }} onClick={ handleGoRoute }>
-                        { iconos['plus'] }
-                    </Button>
-                :   <Button variant="contained" color='secondary'
-                        sx={{ color: '#fff', ':hover': { opacity: 0.5 }, py:1 }} onClick={ handleGoRoute }>
-                        { iconos['back'] } 
-                    </Button>
-                }
-            </Grid>
+                <BotonAccion
+                    tooltip={add ? "Agregar nuevo" : "Volver"}
+                    icon={React.cloneElement(iconos[add ? "plus" : "back"], { sx: { fontSize: iconSize } })}
+                    onClick={handleGoRoute}
+                    disabled={disabled}
+                />
+            </Box>
 
-            
-            {(subtitulo) &&
-            <Grid container>
-                <Grid item xs={ 12 } sx={{display:'flex', alignItems:'center', justifyContent:'start', color:'#8B8B8B'}}>
-                    { iconos['setting'] } 
-                    <Typography variant='h5' sx={{color:'#8B8B8B'}} ml={0.5}>{ subtitulo }</Typography>
-                </Grid>
-                <LineaSeparadora top={1} />
-            </Grid>
-            }
+            {/* ── Subtítulo (opcional) ── */}
+            {subtitulo && (
+                <Box sx={layoutStyles.subtitleRow}>
+                    {React.cloneElement(iconos["setting2"], { sx: { color: theme.palette.text.secondary, fontSize: isMobile ? 14 : 15 } })}
+                    <Box sx={layoutStyles.subtitleDot} />
+                    <Typography sx={layoutStyles.subtitleText}>{subtitulo}</Typography>
+                </Box>
+            )}
 
+            {/* ── Separador ── */}
+            <LineaSeparadora top={1.25} bottom={1.5} />
 
-            <Grid item xs={12} sx={{width:'100%', height:'92%'}}>
-                { children }
-            </Grid>
-        </Grid>
-    )
+            {/* ── Contenido ── */}
+            <Box sx={styles.content}>
+                {children}
+            </Box>
 
-    
-}
+        </Box>
+    );
+};

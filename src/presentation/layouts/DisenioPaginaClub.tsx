@@ -1,22 +1,41 @@
 
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-
-import { Box, Button, Grid, Typography } from "@mui/material"
-import { useClubes } from "../../hooks";
+import { Box, Typography, useMediaQuery } from "@mui/material";
+import type { SxProps, Theme } from "@mui/material";
 import { iconos } from "../../data";
-import { LineaSeparadora } from "../components";
+import { useClubes, useTema } from "../../hooks";
+import { BotonAccion, LineaSeparadora } from "../components";
+import { layoutStyles } from "./layoutStyles";
 
 
 
+interface Props {
+    children: React.ReactNode;
+    titulo: string;
+    subtitulo?: string | null;
+    add?: boolean;
+    url: string;
+}
 
 
+const styles: Record<string, SxProps<Theme>> = {
+    content: {
+        ...layoutStyles.content as object,
+        alignItems: "center",
+        width: "100%",
+    },
+};
 
-export const DisenioPaginaClub = ({ children, titulo, subtitulo=null, add=true, url }: any) => {
 
+// Igual a DisenioPaginas, pero carga el club del director al montar.
+export const DisenioPaginaClub = ({ children, titulo, subtitulo=null, add=true, url }: Props) => {
 
     const navigate = useNavigate();
+    const { theme } = useTema();
+    const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
     const { startClubPorDirector, clearActiveClub } = useClubes();
+    const iconSize = isMobile ? 18 : 20;
 
 
     useEffect(() => {
@@ -24,59 +43,40 @@ export const DisenioPaginaClub = ({ children, titulo, subtitulo=null, add=true, 
         return () => clearActiveClub();
     }, [])
 
-    
-
-    const handleGoRouteListados = () => {
-        navigate(`${url}`)
-    }
-
-
-    const handleGoRoute = () => {
-        navigate(`${url}`)
-    }
-
-
 
     return (
+        <Box sx={layoutStyles.root}>
 
+            {/* ── Fila título + acción ── */}
+            <Box sx={layoutStyles.headerRow}>
+                <Typography sx={layoutStyles.title}>{titulo}</Typography>
 
-        <Grid sx={{height:'calc(100% - 67px)', width:'100%', background:'white', p:4, mt:0.5}}>
+                <Box sx={{ flex: 1 }} />
 
-            <Grid item xs={ 12 } sx={{display:'flex', alignItems:'center', mb:4}}>
-                <Typography variant='h4'>{ titulo }</Typography>
-                <Box flex={ 1 } />
+                <BotonAccion
+                    tooltip={add ? "Agregar nuevo" : "Volver"}
+                    icon={React.cloneElement(iconos[add ? "plus" : "back"], { sx: { fontSize: iconSize } })}
+                    onClick={() => navigate(url)}
+                />
+            </Box>
 
-                {
-                (add)
-                ?   <Button variant="contained" color='secondary'
-                        sx={{ color: '#fff', ':hover': { opacity: 0.5 }, py:1 }} onClick={ handleGoRoute }>
-                        { iconos['plus'] }
-                    </Button>
-                :   <Button variant="contained" color='secondary'
-                        sx={{ color: '#fff', ':hover': { opacity: 0.5 }, py:1 }} onClick={ handleGoRouteListados }>
-                        { iconos['back'] } 
-                    </Button>
-                }
-            </Grid>
+            {/* ── Subtítulo (opcional) ── */}
+            {subtitulo && (
+                <Box sx={layoutStyles.subtitleRow}>
+                    {React.cloneElement(iconos["setting2"], { sx: { color: theme.palette.text.secondary, fontSize: isMobile ? 14 : 15 } })}
+                    <Box sx={layoutStyles.subtitleDot} />
+                    <Typography sx={layoutStyles.subtitleText}>{subtitulo}</Typography>
+                </Box>
+            )}
 
-            {
-            (subtitulo) &&
-            <Grid container>
-                <Grid item xs={ 12 } sx={{ display:'flex', alignItems:'start',  color:'#8B8B8B'}}>
-                    { iconos['setting'] } 
-                    <Typography variant='h5' ml={0.5} sx={{color:'#8B8B8B'}}>{ subtitulo }</Typography>
-                </Grid>
+            {/* ── Separador ── */}
+            <LineaSeparadora top={1.25} bottom={1.5} />
 
-                <LineaSeparadora />
-            </Grid>
-            }
+            {/* ── Contenido ── */}
+            <Box sx={styles.content}>
+                {children}
+            </Box>
 
-
-            <Grid item xs={12}>
-                { children }
-            </Grid>
-        </Grid>
-    )
-
-    
-}
+        </Box>
+    );
+};

@@ -1,100 +1,110 @@
 
+import React, { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
-
-import { Box, Button, Grid, Menu, MenuItem, Tooltip, Typography } from "@mui/material"
-import { iconos } from '../../data/iconos-data';
-import { LineaSeparadora } from "../components";
-
-
+import { Box, Menu, MenuItem, Typography, alpha, useMediaQuery } from "@mui/material";
+import { iconos } from "../../data/iconos-data";
+import { useTema } from "../../hooks";
+import { BotonAccion, LineaSeparadora } from "../components";
+import { layoutStyles } from "./layoutStyles";
 
 
+// ─── Types ────────────────────────────────────────────────────────────────────
+
+interface MenuOption {
+    title: string;
+    icon: string;
+    action?: () => void;
+}
+
+interface Props {
+    children: React.ReactNode;
+    titulo: string;
+    subtitulo?: string | null;
+    menu: MenuOption[];
+    despliegue?: boolean;
+}
 
 
+// ─── Component ────────────────────────────────────────────────────────────────
 
-export const DisenioDespliegue = ({ children, titulo, subtitulo=null, menu, disabled=true, url=-1 }: any) => {
+export const DisenioDespliegue = ({ children, titulo, subtitulo=null, menu, despliegue=true }: Props) => {
 
-
+    const { theme, secondary } = useTema();
+    const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
     const navigate = useNavigate();
-    const [anchorElUser, setAnchorElUser] = useState(null);
-
-
-
-    const handleOpenUserMenu = (event: any) => {
-        setAnchorElUser(event.currentTarget);
-    };
-
-
-
-    const handleCloseUserMenu = () => {
-        setAnchorElUser(null);
-    };
-
-
-
+    const anchorRef = useRef<HTMLSpanElement>(null);
+    const [menuOpen, setMenuOpen] = useState(false);
+    const handleOpen = () => setMenuOpen(true);
+    const handleClose = () => setMenuOpen(false);
+    const handleItem = (action?: () => void) => { handleClose(); action?.(); };
+    const iconSize = isMobile ? 18 : 20;
 
 
     return (
+        <Box sx={layoutStyles.root}>
 
+            {/* ── Fila título + acción ── */}
+            <Box sx={layoutStyles.headerRow}>
+                <Typography sx={layoutStyles.title}>{titulo}</Typography>
 
-        <Grid sx={{height:'calc(100% - 67px)', width:'100%', background:'white', p:4, mt:0.5}}>
-            <Grid item xs={12} sx={{display:'flex', alignItems:'center', mb:2, height:'5%'}}>
-                <Typography variant='h4'>{ titulo }</Typography>
-                <Box flex={ 1 } />
+                <Box sx={{ flex: 1 }} />
 
-                {
-                (disabled)
-                ?   <Box ml={2}>
-                        <Tooltip title="Opciones de Pagina">
-                            <Button variant="contained" onClick={handleOpenUserMenu} color='secondary'
-                                sx={{ color: '#fff', ':hover': { opacity: 0.5 }, py:1 }}>
-                                { iconos['menu'] }
-                            </Button>
-                        </Tooltip>
-                        <Menu
-                            sx={{ mt:'47px', width:'300px' }}
-                            anchorEl={anchorElUser}
-                            anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
-                            transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-                            open={Boolean(anchorElUser)}
-                            onClose={ handleCloseUserMenu }
-                        >
-                        {menu.map( (m:any) => (
-                            <MenuItem key={ m.title } onClick={ m?.action } >
-                                { m.icon }
-                                <Typography variant='body2' ml={1}>{ m.title }</Typography>
+                {despliegue ? 
+                    <>
+                    <span ref={anchorRef}>
+                        <BotonAccion
+                            tooltip="Opciones de página"
+                            icon={React.cloneElement(iconos["menu"], { sx: { fontSize: iconSize } })}
+                            onClick={handleOpen}
+                        />
+                    </span>
+
+                    <Menu
+                        anchorEl={anchorRef.current}
+                        open={menuOpen}
+                        onClose={handleClose}
+                        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+                        transformOrigin={{ vertical: "top", horizontal: "right" }}
+                        slotProps={{ paper: { elevation: 0, sx: {
+                            minWidth: 200, borderRadius: "14px", mt: 0.75,
+                            border: "1px solid rgba(0,0,0,0.07)",
+                            boxShadow: "0 8px 30px rgba(0,0,0,0.10)",
+                        }}}}
+                        disableScrollLock
+                    >
+                        {menu.map((item) => (
+                            <MenuItem key={item.title} onClick={() => handleItem(item.action)} disableRipple
+                                sx={{ display:"flex", alignItems:"center", gap:1.25, px:2, py:1, borderRadius:"8px", mx:0.75, my:0.25,
+                                    transition:"background 150ms ease", "&:hover": { bgcolor: alpha(secondary, 0.07) },
+                                }}
+                            >
+                                {React.cloneElement(iconos[item.icon], { sx: { fontSize: isMobile ? 17 : 19, color: secondary } })}
+                                <Typography sx={{ fontSize:"0.82rem", fontWeight:500, color:"dark.main" }}>{item.title}</Typography>
                             </MenuItem>
                         ))}
-                        </Menu>
-                    </Box>
-                :   <Button variant="contained" color='secondary'
-                        sx={{ color: '#fff', ':hover': { opacity: 0.5 }, py:1 }} onClick={ () => navigate(url) }>
-                        { iconos['back'] } 
-                    </Button>
+                    </Menu>
+                    </>
+
+                :   <BotonAccion tooltip="Volver" onClick={() => navigate(-1)}
+                        icon={React.cloneElement(iconos["back"], { sx: { fontSize: iconSize } })}
+                    />
                 }
-            </Grid>
+            </Box>
 
-            
-            {
-            (subtitulo) &&
-            <Grid container sx={{mb:2}}>
-                <Grid item xs={ 12 } sx={{display:'flex', alignItems:'center', justifyContent:'start', color:'#8B8B8B'}}>
-                    { iconos['setting'] } 
-                    <Typography variant='h5' sx={{color:'#8B8B8B'}} ml={0.5}>{ subtitulo }</Typography>
-                </Grid>
+            {/* ── Subtítulo (opcional) ── */}
+            {subtitulo && (
+                <Box sx={layoutStyles.subtitleRow}>
+                    {React.cloneElement(iconos["setting2"], { sx: { color: theme.palette.text.secondary, fontSize: isMobile ? 14 : 15 } })}
+                    <Box sx={layoutStyles.subtitleDot} />
+                    <Typography sx={layoutStyles.subtitleText}>{subtitulo}</Typography>
+                </Box>
+            )}
 
-                <LineaSeparadora />
-            </Grid>
-            }
+            {/* ── Separador ── */}
+            <LineaSeparadora top={1.25} bottom={1.5} />
 
-
-
-            <Grid item xs={12} sx={{height:'79%'}}>
-                { children }
-            </Grid>
-
-        </Grid>
-    )
-
-    
-}
+            {/* ── Contenido ── */}
+            <Box sx={layoutStyles.content}>{children}</Box>
+        </Box>
+    );
+};

@@ -1,48 +1,48 @@
 
 import React from "react";
-
-import { Box, Grid, Typography } from "@mui/material"
+import { Box, Typography, useMediaQuery } from "@mui/material";
 import { iconos } from "../../data";
+import { useTema } from "../../hooks";
+import { LineaSeparadora } from "../components";
+import { layoutStyles } from "./layoutStyles";
 
 
+interface Props {
+    children: React.ReactNode;
+    titulo: string;
+    subtitulo?: string | null;
+}
 
 
+// ─── Component ────────────────────────────────────────────────────────────────
+export const DisenioSinBotones = ({ children, titulo, subtitulo = null }: Props) => {
 
-
-export const DisenioSinBotones = ({ children, titulo, subtitulo=null, }: any) => {
-
+    const { theme } = useTema();
+    const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
 
     return (
+        <Box sx={layoutStyles.root}>
+            {/* ── Título centrado ── */}
+            <Box sx={{ ...layoutStyles.headerRow as object, justifyContent: "center" }}>
+                <Typography sx={{ ...layoutStyles.title as object, textAlign: "center" }}>
+                    {titulo}
+                </Typography>
+            </Box>
 
-        // calc(100vh - 67px)
-        <Grid sx={{minHeight:'100vh', width:'100%', background:'white', p:4, mt:0.5}}>
+            {/* ── Subtítulo (opcional) ── */}
+            {subtitulo && (
+                <Box sx={layoutStyles.subtitleRow}>
+                    {React.cloneElement(iconos["setting2"], { sx: { color: theme.palette.text.secondary, fontSize: isMobile ? 14 : 15 } })}
+                    <Box sx={layoutStyles.subtitleDot} />
+                    <Typography sx={layoutStyles.subtitleText}>{subtitulo}</Typography>
+                </Box>
+            )}
 
-            <Grid item xs={12} sx={{display:'flex', alignItems:'center', justifyContent:'center', mb:4}}>
-                <Typography variant='h1'>{ titulo }</Typography>
-            </Grid>
+            {/* ── Separador ── */}
+            <LineaSeparadora top={1.25} bottom={1.5} />
 
-            {
-            (subtitulo) &&
-            <Grid container>
-                <Grid item xs={ 12 } sx={{display:'flex', alignItems:'center', justifyContent:'start'}}>
-                    { React.cloneElement(iconos['setting'], {style:{ color:'#8B8B8B'} })}
-                    <Typography variant='h5' ml={0.5} sx={{color:'#8B8B8B'}}>{ subtitulo }</Typography>
-                </Grid>
-
-                <Grid item xs={12}>
-                    <Box sx={{ mb:3, mt:1, height:"1.3px", background:"#8B8B8B", width:"100%" }} />
-                </Grid>
-            </Grid>
-            }
-
-
-            <Grid item xs={12} sx={{height:'82%'}}>
-                { children }
-            </Grid>
-
-            <Box sx={{height:50}} />
-        </Grid>
-    )
-
-    
-}
+            {/* ── Contenido ── */}
+            <Box sx={layoutStyles.content}> {children} </Box>
+        </Box>
+    );
+};

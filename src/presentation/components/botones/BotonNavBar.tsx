@@ -1,14 +1,8 @@
 
 import React from "react";
-import { Box, IconButton, Tooltip, alpha, keyframes } from "@mui/material";
+import { Box, IconButton, Tooltip, alpha } from "@mui/material";
 import { useTema } from "../../../hooks";
-
-
-// TODO: pasar a theme/animaciones.ts (`crecer`) cuando se haga ese paso
-const crecer = keyframes`
-    from { transform: scale(0); }
-    to { transform: scale(1); }
-`;
+import { crecer } from "../../../theme";
 
 
 interface Props {

@@ -3,7 +3,6 @@ import { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { Box } from "@mui/material";
-import { iconos } from "../../../../data";
 import { CargandoMedio } from "../../../components";
 import { DisenioDespliegue } from "../../../layouts";
 import { CantidadDeportistasXBaterias, FormularioInicioCompetencia, GeneracionBaterias, GeneracionBateriasClasificatoria, GruposDeClasificatoria } from "../views";
@@ -61,10 +60,10 @@ export const DashboardDeInicioTemporada = () => {
     
 
     const menu = [ 
-        { title: 'Reportes Pruebas', action: handleVerReportes, icon: iconos['consultar'] },
-        { title: 'Reportes Clasificatoria', action: handleClasificatoria, icon: iconos['tree'] },
-        { title: 'Pantalla Completa', action: handleVerCarreraTiempoReal, icon: iconos['pantalla'] },
-        { title: 'Pagina Anterior', action: handleGoRoute, icon: iconos['back'] },
+        { title: 'Reportes Pruebas', action: handleVerReportes, icon: 'consultar' },
+        { title: 'Reportes Clasificatoria', action: handleClasificatoria, icon: 'tree' },
+        { title: 'Pantalla Completa', action: handleVerCarreraTiempoReal, icon: 'pantalla' },
+        { title: 'Pagina Anterior', action: handleGoRoute, icon: 'back' },
     ]
 
 
