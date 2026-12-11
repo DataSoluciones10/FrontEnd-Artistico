@@ -8,7 +8,7 @@ const { VITE_APP_API_URL: url } = getEnvVariables();
 
 
 // Token vencido o inválido (401): cerrar sesión una sola vez aunque fallen varias peticiones a la vez
-const cerrarSesionExpirada = (msg?: string) => {
+export const cerrarSesionExpirada = (msg?: string) => {
     const { token, status, startLogout } = useAuthStore.getState();
     if( !token ) return;
 
